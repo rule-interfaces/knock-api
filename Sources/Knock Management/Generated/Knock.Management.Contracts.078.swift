@@ -1,0 +1,38 @@
+public import Knock_Management_Contracts_1
+public import Knock_Management_Types
+
+extension Knock.Management.Path.V1 {
+    public struct EmailLayout: Sendable {
+        package let contract: KnockManagementContracts.API
+        package let emailLayoutKey: String
+    }
+}
+
+extension Knock.Management.Path.V1 {
+    public func emailLayout(_ emailLayoutKey: String) -> Knock.Management.Path.V1.EmailLayout { .init(contract: contract, emailLayoutKey: emailLayoutKey) }
+}
+
+extension Knock.Management.Path.V1.EmailLayout {
+    public func get(
+        environment: String? = nil,
+        branch: String? = nil,
+        annotate: Bool? = nil,
+        hideUncommittedChanges: Bool? = nil
+    ) async throws(Knock.Management.Failure) -> Knock.Management.EmailLayout {
+        try await self.contract.v1.emailLayouts.get(
+            emailLayoutKey: self.emailLayoutKey,
+            KnockManagementContracts1.V1.EmailLayouts.Request.GetQuery(environment: environment, branch: branch, annotate: annotate, hideUncommittedChanges: hideUncommittedChanges)
+        )
+    }
+
+    public func upsert(
+        _ query: KnockManagementContracts1.V1.EmailLayouts.Request.UpsertQuery,
+        _ request: KnockManagementContracts1.V1.EmailLayouts.Request.Upsert
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Reply.Upsert {
+        try await self.contract.v1.emailLayouts.upsert(emailLayoutKey: self.emailLayoutKey, query, request)
+    }
+
+    public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Reply.Archive {
+        try await self.contract.v1.emailLayouts.archive(emailLayoutKey: self.emailLayoutKey, KnockManagementContracts1.V1.EmailLayouts.Request.ArchiveQuery(environment: environment))
+    }
+}

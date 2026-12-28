@@ -1,0 +1,758 @@
+{
+  "namespace": "Knock",
+  "module": "Knock",
+  "corrections": {
+    "paths": {
+      "/v1/notify": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notify%20Request"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Notify%20Response"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/notify/cancel": {
+        "post": {
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cancel%20Request"
+                }
+              }
+            }
+          }
+        }
+      },
+      "/v1/objects/{collection}/{id}": null,
+      "/v1/objects/{collection}/{object_id}": {
+        "delete": {
+          "callbacks": {},
+          "description": "Permanently removes an object from the specified collection. This operation cannot be undone.",
+          "operationId": "deleteObject",
+          "parameters": [
+            {
+              "description": "The collection this object belongs to.",
+              "in": "path",
+              "name": "collection",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Unique identifier for the object.",
+              "in": "path",
+              "name": "object_id",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            }
+          ],
+          "responses": {
+            "204": {
+              "description": "No Content"
+            }
+          },
+          "summary": "Delete an object",
+          "tags": [
+            "Objects"
+          ],
+          "x-ratelimit-tier": 3,
+          "x-stainless-snippets": {
+            "typescript": "import Knock from '@knocklabs/node';\n\nconst client = new Knock({\n  apiKey: process.env['KNOCK_API_KEY'], // This is the default and can be omitted\n});\n\nawait client.objects.delete('collection', 'id');",
+            "python": "import os\nfrom knockapi import Knock\n\nclient = Knock(\n    api_key=os.environ.get(\"KNOCK_API_KEY\"),  # This is the default and can be omitted\n)\nclient.objects.delete(\n    collection=\"collection\",\n    id=\"id\",\n)",
+            "go": "package main\n\nimport (\n\t\"context\"\n\n\t\"github.com/knocklabs/knock-go\"\n\t\"github.com/knocklabs/knock-go/option\"\n)\n\nfunc main() {\n\tclient := knock.NewClient(\n\t\toption.WithAPIKey(\"My API Key\"),\n\t)\n\terr := client.Objects.Delete(\n\t\tcontext.TODO(),\n\t\t\"collection\",\n\t\t\"id\",\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n}\n",
+            "ruby": "require \"knockapi\"\n\nknock = Knockapi::Client.new(api_key: \"My API Key\")\n\nresult = knock.objects.delete(\"collection\", \"id\")\n\nputs(result)"
+          }
+        },
+        "get": {
+          "callbacks": {},
+          "description": "Retrieves a specific object by its ID from the specified collection. Returns the object with all its properties.",
+          "operationId": "getObject",
+          "parameters": [
+            {
+              "description": "The collection this object belongs to.",
+              "in": "path",
+              "name": "collection",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Unique identifier for the object.",
+              "in": "path",
+              "name": "object_id",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Object"
+                  }
+                }
+              },
+              "description": "OK"
+            }
+          },
+          "summary": "Get an object",
+          "tags": [
+            "Objects"
+          ],
+          "x-ratelimit-tier": 4,
+          "x-stainless-snippets": {
+            "typescript": "import Knock from '@knocklabs/node';\n\nconst client = new Knock({\n  apiKey: process.env['KNOCK_API_KEY'], // This is the default and can be omitted\n});\n\nconst object = await client.objects.get('collection', 'id');\n\nconsole.log(object.id);",
+            "python": "import os\nfrom knockapi import Knock\n\nclient = Knock(\n    api_key=os.environ.get(\"KNOCK_API_KEY\"),  # This is the default and can be omitted\n)\nobject = client.objects.get(\n    collection=\"collection\",\n    id=\"id\",\n)\nprint(object.id)",
+            "go": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\n\t\"github.com/knocklabs/knock-go\"\n\t\"github.com/knocklabs/knock-go/option\"\n)\n\nfunc main() {\n\tclient := knock.NewClient(\n\t\toption.WithAPIKey(\"My API Key\"),\n\t)\n\tobject, err := client.Objects.Get(\n\t\tcontext.TODO(),\n\t\t\"collection\",\n\t\t\"id\",\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf(\"%+v\\n\", object.ID)\n}\n",
+            "ruby": "require \"knockapi\"\n\nknock = Knockapi::Client.new(api_key: \"My API Key\")\n\nobject = knock.objects.get(\"collection\", \"id\")\n\nputs(object)"
+          }
+        },
+        "put": {
+          "callbacks": {},
+          "description": "Creates a new object or updates an existing one in the specified collection. This operation is used to identify objects with their properties, as well as optional preferences and channel data.",
+          "operationId": "setObject",
+          "parameters": [
+            {
+              "description": "The collection this object belongs to.",
+              "in": "path",
+              "name": "collection",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Unique identifier for the object.",
+              "in": "path",
+              "name": "object_id",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            }
+          ],
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "channel_data": {
+                    "97c5837d-c65c-4d54-aa39-080eeb81c69d": {
+                      "tokens": [
+                        "push_token_123"
+                      ]
+                    }
+                  },
+                  "description": "My product description",
+                  "locale": "en-US",
+                  "name": "My product",
+                  "preferences": {
+                    "default": {
+                      "channel_types": {
+                        "email": true
+                      },
+                      "workflows": {
+                        "dinosaurs-loose": {
+                          "channel_types": {
+                            "email": true
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "price": 100,
+                  "timezone": "America/New_York"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/SetObjectRequest"
+                }
+              }
+            },
+            "description": "Params",
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Object"
+                  }
+                }
+              },
+              "description": "OK"
+            }
+          },
+          "summary": "Set an object",
+          "tags": [
+            "Objects"
+          ],
+          "x-ratelimit-tier": 3,
+          "x-stainless-snippets": {
+            "typescript": "import Knock from '@knocklabs/node';\n\nconst client = new Knock({\n  apiKey: process.env['KNOCK_API_KEY'], // This is the default and can be omitted\n});\n\nconst object = await client.objects.set('collection', 'id', {\n  channel_data: { '97c5837d-c65c-4d54-aa39-080eeb81c69d': { tokens: ['push_token_123'] } },\n  locale: 'en-US',\n  name: 'My product',\n  preferences: {\n    default: {\n      channel_types: { email: true },\n      workflows: { 'dinosaurs-loose': { channel_types: { email: true } } },\n    },\n  },\n  timezone: 'America/New_York',\n});\n\nconsole.log(object.id);",
+            "python": "import os\nfrom knockapi import Knock\n\nclient = Knock(\n    api_key=os.environ.get(\"KNOCK_API_KEY\"),  # This is the default and can be omitted\n)\nobject = client.objects.set(\n    collection=\"collection\",\n    id=\"id\",\n    channel_data={\n        \"97c5837d-c65c-4d54-aa39-080eeb81c69d\": {\n            \"tokens\": [\"push_token_123\"]\n        }\n    },\n    locale=\"en-US\",\n    name=\"My product\",\n    preferences={\n        \"default\": {\n            \"channel_types\": {\n                \"email\": True\n            },\n            \"workflows\": {\n                \"dinosaurs-loose\": {\n                    \"channel_types\": {\n                        \"email\": True\n                    }\n                }\n            },\n        }\n    },\n    timezone=\"America/New_York\",\n)\nprint(object.id)",
+            "go": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\n\t\"github.com/knocklabs/knock-go\"\n\t\"github.com/knocklabs/knock-go/option\"\n\t\"github.com/knocklabs/knock-go/shared\"\n)\n\nfunc main() {\n\tclient := knock.NewClient(\n\t\toption.WithAPIKey(\"My API Key\"),\n\t)\n\tobject, err := client.Objects.Set(\n\t\tcontext.TODO(),\n\t\t\"collection\",\n\t\t\"id\",\n\t\tknock.ObjectSetParams{\n\t\t\tChannelData: knock.F(knock.InlineChannelDataRequestParam{\n\t\t\t\t\"97c5837d-c65c-4d54-aa39-080eeb81c69d\": knock.PushChannelDataTokensOnlyParam{\n\t\t\t\t\tTokens: knock.F([]string{\"push_token_123\"}),\n\t\t\t\t},\n\t\t\t}),\n\t\t\tLocale: knock.F(\"en-US\"),\n\t\t\tName:   knock.F(\"My product\"),\n\t\t\tPreferences: knock.F(knock.InlinePreferenceSetRequestParam{\n\t\t\t\t\"default\": knock.PreferenceSetRequestParam{\n\t\t\t\t\tChannelTypes: knock.F(knock.PreferenceSetChannelTypesParam{\n\t\t\t\t\t\tEmail: knock.F[knock.PreferenceSetChannelTypesEmailUnionParam](shared.UnionBool(true)),\n\t\t\t\t\t}),\n\t\t\t\t\tWorkflows: knock.F(map[string]knock.PreferenceSetRequestWorkflowsUnionParam{\n\t\t\t\t\t\t\"dinosaurs-loose\": knock.PreferenceSetRequestWorkflowsPreferenceSetWorkflowCategorySettingObjectParam{\n\t\t\t\t\t\t\tChannelTypes: knock.F(knock.PreferenceSetChannelTypesParam{\n\t\t\t\t\t\t\t\tEmail: knock.F[knock.PreferenceSetChannelTypesEmailUnionParam](shared.UnionBool(true)),\n\t\t\t\t\t\t\t}),\n\t\t\t\t\t\t},\n\t\t\t\t\t}),\n\t\t\t\t},\n\t\t\t}),\n\t\t\tTimezone: knock.F(\"America/New_York\"),\n\t\t},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf(\"%+v\\n\", object.ID)\n}\n",
+            "ruby": "require \"knockapi\"\n\nknock = Knockapi::Client.new(api_key: \"My API Key\")\n\nobject = knock.objects.set(\"collection\", \"id\")\n\nputs(object)"
+          }
+        }
+      },
+      "/v1/objects/{collection}/{id}/messages": null,
+      "/v1/objects/{collection}/{object_id}/messages": {
+        "get": {
+          "callbacks": {},
+          "description": "Returns a paginated list of messages for a specific object in the given collection. Allows filtering by message status and provides various sorting options.",
+          "operationId": "listMessagesForObject",
+          "parameters": [
+            {
+              "description": "The cursor to fetch entries after.",
+              "in": "query",
+              "name": "after",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "The cursor to fetch entries before.",
+              "in": "query",
+              "name": "before",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "The number of items per page (defaults to 50).",
+              "in": "query",
+              "name": "page_size",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to items with the corresponding tenant.",
+              "example": "tenant_123",
+              "in": "query",
+              "name": "tenant",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to items with the corresponding channel ID.",
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "in": "query",
+              "name": "channel_id",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to messages with the given delivery status.",
+              "example": [
+                "delivered"
+              ],
+              "in": "query",
+              "name": "status",
+              "required": false,
+              "schema": {
+                "items": {
+                  "enum": [
+                    "queued",
+                    "sent",
+                    "delivered",
+                    "delivery_attempted",
+                    "undelivered",
+                    "not_sent",
+                    "bounced"
+                  ],
+                  "type": "string",
+                  "x-struct": null,
+                  "x-validate": null
+                },
+                "type": "array",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to messages with the given engagement status.",
+              "example": [
+                "unread"
+              ],
+              "in": "query",
+              "name": "engagement_status",
+              "required": false,
+              "schema": {
+                "items": {
+                  "enum": [
+                    "seen",
+                    "unseen",
+                    "read",
+                    "unread",
+                    "archived",
+                    "unarchived",
+                    "link_clicked",
+                    "interacted"
+                  ],
+                  "type": "string",
+                  "x-struct": null,
+                  "x-validate": null
+                },
+                "type": "array",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to only the message IDs given (max 50). Note: when using this option, the results will be subject to any other filters applied to the query.",
+              "example": [
+                "1jNaXzB2RZX3LY8wVQnfCKyPnv7"
+              ],
+              "in": "query",
+              "name": "message_ids",
+              "required": false,
+              "schema": {
+                "items": {
+                  "type": "string",
+                  "x-struct": null,
+                  "x-validate": null
+                },
+                "type": "array",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to messages related to any of the provided categories.",
+              "example": [
+                "workflow_123"
+              ],
+              "in": "query",
+              "name": "workflow_categories",
+              "required": false,
+              "schema": {
+                "items": {
+                  "type": "string",
+                  "x-struct": null,
+                  "x-validate": null
+                },
+                "type": "array",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to messages triggered by the given workflow key.",
+              "example": "comment-created",
+              "in": "query",
+              "name": "source",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to messages associated with the top-level workflow run ID returned by the workflow trigger request.",
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "in": "query",
+              "name": "workflow_run_id",
+              "required": false,
+              "schema": {
+                "format": "uuid",
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to messages for a specific recipient's workflow run.",
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "in": "query",
+              "name": "workflow_recipient_run_id",
+              "required": false,
+              "schema": {
+                "format": "uuid",
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to only messages that were generated with the given data. See [trigger data filtering](/api-reference/overview/trigger-data-filtering) for more information.",
+              "example": "{\"comment_id\": \"123\"}",
+              "in": "query",
+              "name": "trigger_data",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to items inserted after the given date.",
+              "example": "2025-01-01T00:00:00Z",
+              "in": "query",
+              "name": "inserted_at.gt",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to items inserted after or on the given date.",
+              "example": "2025-01-01T00:00:00Z",
+              "in": "query",
+              "name": "inserted_at.gte",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to items inserted before the given date.",
+              "example": "2025-01-01T00:00:00Z",
+              "in": "query",
+              "name": "inserted_at.lt",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Limits the results to items inserted before or on the given date.",
+              "example": "2025-01-01T00:00:00Z",
+              "in": "query",
+              "name": "inserted_at.lte",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "The collection this object belongs to.",
+              "example": "projects",
+              "in": "path",
+              "name": "collection",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Unique identifier for the object.",
+              "example": "project-123",
+              "in": "path",
+              "name": "object_id",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListMessagesResponse"
+                  }
+                }
+              },
+              "description": "OK"
+            }
+          },
+          "summary": "List messages",
+          "tags": [
+            "Messages",
+            "Objects"
+          ],
+          "x-ratelimit-tier": 4,
+          "x-retention-policy": true,
+          "x-stainless-snippets": {
+            "typescript": "import Knock from '@knocklabs/node';\n\nconst client = new Knock({\n  apiKey: process.env['KNOCK_API_KEY'], // This is the default and can be omitted\n});\n\n// Automatically fetches more pages as needed.\nfor await (const message of client.objects.listMessages('projects', 'project-123')) {\n  console.log(message.id);\n}",
+            "python": "import os\nfrom knockapi import Knock\n\nclient = Knock(\n    api_key=os.environ.get(\"KNOCK_API_KEY\"),  # This is the default and can be omitted\n)\npage = client.objects.list_messages(\n    collection=\"projects\",\n    id=\"project-123\",\n)\npage = page.items[0]\nprint(page.id)",
+            "go": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\n\t\"github.com/knocklabs/knock-go\"\n\t\"github.com/knocklabs/knock-go/option\"\n)\n\nfunc main() {\n\tclient := knock.NewClient(\n\t\toption.WithAPIKey(\"My API Key\"),\n\t)\n\tpage, err := client.Objects.ListMessages(\n\t\tcontext.TODO(),\n\t\t\"projects\",\n\t\t\"project-123\",\n\t\tknock.ObjectListMessagesParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf(\"%+v\\n\", page)\n}\n",
+            "ruby": "require \"knockapi\"\n\nknock = Knockapi::Client.new(api_key: \"My API Key\")\n\npage = knock.objects.list_messages(\"projects\", \"project-123\")\n\nputs(page)"
+          }
+        }
+      },
+      "/v1/objects/{collection}/{id}/schedules": null,
+      "/v1/objects/{collection}/{object_id}/schedules": {
+        "get": {
+          "callbacks": {},
+          "description": "Returns a paginated list of schedules for an object.",
+          "operationId": "listObjectSchedules",
+          "parameters": [
+            {
+              "description": "The ID of the object to list schedules for.",
+              "in": "path",
+              "name": "object_id",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "The collection of the object to list schedules for.",
+              "in": "path",
+              "name": "collection",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Filter schedules by tenant id.",
+              "in": "query",
+              "name": "tenant",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "Filter schedules by workflow id.",
+              "in": "query",
+              "name": "workflow",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "The cursor to fetch entries after.",
+              "in": "query",
+              "name": "after",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "The cursor to fetch entries before.",
+              "in": "query",
+              "name": "before",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "x-struct": null,
+                "x-validate": null
+              }
+            },
+            {
+              "description": "The number of items per page (defaults to 50).",
+              "in": "query",
+              "name": "page_size",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "x-struct": null,
+                "x-validate": null
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ListSchedulesResponse"
+                  }
+                }
+              },
+              "description": "OK"
+            }
+          },
+          "summary": "List object schedules",
+          "tags": [
+            "Schedules",
+            "Objects"
+          ],
+          "x-ratelimit-tier": 4,
+          "x-stainless-snippets": {
+            "typescript": "import Knock from '@knocklabs/node';\n\nconst client = new Knock({\n  apiKey: process.env['KNOCK_API_KEY'], // This is the default and can be omitted\n});\n\n// Automatically fetches more pages as needed.\nfor await (const schedule of client.objects.listSchedules('collection', 'id')) {\n  console.log(schedule.id);\n}",
+            "python": "import os\nfrom knockapi import Knock\n\nclient = Knock(\n    api_key=os.environ.get(\"KNOCK_API_KEY\"),  # This is the default and can be omitted\n)\npage = client.objects.list_schedules(\n    collection=\"collection\",\n    id=\"id\",\n)\npage = page.entries[0]\nprint(page.id)",
+            "go": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\n\t\"github.com/knocklabs/knock-go\"\n\t\"github.com/knocklabs/knock-go/option\"\n)\n\nfunc main() {\n\tclient := knock.NewClient(\n\t\toption.WithAPIKey(\"My API Key\"),\n\t)\n\tpage, err := client.Objects.ListSchedules(\n\t\tcontext.TODO(),\n\t\t\"collection\",\n\t\t\"id\",\n\t\tknock.ObjectListSchedulesParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf(\"%+v\\n\", page)\n}\n",
+            "ruby": "require \"knockapi\"\n\nknock = Knockapi::Client.new(api_key: \"My API Key\")\n\npage = knock.objects.list_schedules(\"collection\", \"id\")\n\nputs(page)"
+          }
+        }
+      }
+    }
+  },
+  "steps": {
+    "/v1/objects/{collection}/{object_id}": "object",
+    "/v1/users/{user_id}": "user",
+    "/v1/workflows/{key}": "workflow",
+    "/v1/users/{user_id}/preferences/{id}": "preference",
+    "/v1/objects/{collection}/{object_id}/preferences/{id}": "preference",
+    "/v1/users/{user_id}/preferences/{id}/channel_types/{type}": "channelType",
+    "/v1/messages/{message_id}": "message",
+    "/v1/objects/{collection}/{object_id}/preferences/{id}/categories/{key}": "category",
+    "/v1/users/{user_id}/preferences/{id}/categories/{key}": "category",
+    "/v1/users/{user_id}/feeds/{id}": "feed",
+    "/v1/workflow_recipient_runs/{id}": "workflowRecipientRun",
+    "/v1/objects/{collection}/{object_id}/preferences/{id}/channel_types/{type}": "channelType",
+    "/v1/audiences/{key}": "audience",
+    "/v1/users/{user_id}/guides/messages/{message_id}": "message",
+    "/v1/tenants/{id}": "tenant",
+    "/v1/objects/{collection}/{object_id}/preferences/{id}/workflows/{key}": "workflow",
+    "/v1/users/{user_id}/preferences/{id}/workflows/{key}": "workflow",
+    "/v1/channels/{channel_id}": "channel",
+    "/v1/bulk_operations/{id}": "bulkOperation"
+  },
+  "operations": {
+    "PUT /v1/objects/{collection}/{object_id}": "set",
+    "PUT /v1/users/{user_id}/guides/messages/interacted": "mark",
+    "GET /v1/users/{user_id}/subscriptions": "list",
+    "PUT /v1/users/{user_id}/guides/messages/archived": "mark",
+    "PUT /v1/users/{user_id}/preferences/{id}/channel_types": "update",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/categories": "update",
+    "GET /v1/messages": "list",
+    "PUT /v1/users/{user_id}/preferences/{id}/channel_types/{type}": "update",
+    "GET /v1/providers/ms-teams/{channel_id}/channels": "list",
+    "PUT /v1/messages/{message_id}/interacted": "mark",
+    "GET /v1/messages/{message_id}/events": "list",
+    "GET /v1/users/{user_id}/messages": "list",
+    "PUT /v1/providers/slack/{channel_id}/revoke_access": "callAsFunction",
+    "POST /v1/objects/{collection}/bulk/delete": "callAsFunction",
+    "PUT /v1/users/{user_id}/preferences/{id}/workflows": "update",
+    "GET /v1/users/{user_id}/guides/{channel_id}": "list",
+    "GET /v1/users/{user_id}/schedules": "list",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/categories/{key}": "update",
+    "PUT /v1/users/{user_id}/preferences/{id}/categories/{key}": "update",
+    "PUT /v1/providers/ms-teams/{channel_id}/revoke_access": "callAsFunction",
+    "PUT /v1/users/{user_id}/guides/engagements/reset": "callAsFunction",
+    "GET /v1/objects/{collection}/{object_id}/preferences": "list",
+    "GET /v1/messages/{message_id}/activities": "list",
+    "GET /v1/tenants": "list",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/workflows": "update",
+    "GET /v1/objects/{collection}/{object_id}/messages": "list",
+    "POST /v1/messages/batch/archived": "mark",
+    "GET /v1/users/{user_id}/feeds/{id}": "list",
+    "POST /v1/messages/batch/unarchived": "mark",
+    "GET /v1/providers/ms-teams/{channel_id}/teams": "list",
+    "POST /v1/objects/{collection}/bulk/subscriptions/delete": "callAsFunction",
+    "PUT /v1/users/{user_id}/preferences/{id}/categories": "update",
+    "GET /v1/objects/{collection}": "list",
+    "GET /v1/users": "list",
+    "PUT /v1/messages/{message_id}/seen": "mark",
+    "POST /v1/users/bulk/delete": "callAsFunction",
+    "POST /v1/notify/cancel": "callAsFunction",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/channel_types/{type}": "update",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/channel_types": "update",
+    "POST /v1/users/bulk/identify": "callAsFunction",
+    "POST /v1/tenants/bulk/set": "callAsFunction",
+    "DELETE /v1/audiences/{key}/members": "remove",
+    "GET /v1/audiences/{key}/members": "list",
+    "POST /v1/audiences/{key}/members": "add",
+    "PUT /v1/messages/{message_id}/archived": "mark",
+    "PUT /v1/users/{user_id}/guides/messages/{message_id}/archived": "mark",
+    "POST /v1/tenants/bulk/delete": "callAsFunction",
+    "PUT /v1/users/{user_id}": "identify",
+    "POST /v1/messages/batch/interacted": "mark",
+    "PUT /v1/tenants/{id}": "set",
+    "PUT /v1/users/{user_id}/guides/messages/seen": "mark",
+    "GET /v1/objects/{collection}/{object_id}/subscriptions": "list",
+    "POST /v1/objects/{collection}/{object_id}/subscriptions": "add",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/workflows/{key}": "update",
+    "PUT /v1/messages/{message_id}/read": "mark",
+    "DELETE /v1/users/{user_id}/channel_data/{channel_id}": "unset",
+    "PUT /v1/users/{user_id}/channel_data/{channel_id}": "set",
+    "PUT /v1/users/{user_id}/preferences/{id}/workflows/{key}": "update",
+    "GET /v1/schedules": "list",
+    "PUT /v1/schedules": "update",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}": "update",
+    "PUT /v1/users/{user_id}/guides/messages/{message_id}/seen": "mark",
+    "POST /v1/objects/{collection}/bulk/set": "callAsFunction",
+    "POST /v1/messages/batch/unseen": "mark",
+    "GET /v1/objects/{collection}/{object_id}/schedules": "list",
+    "POST /v1/schedules/bulk/create": "callAsFunction",
+    "DELETE /v1/objects/{collection}/{object_id}/channel_data/{channel_id}": "unset",
+    "PUT /v1/objects/{collection}/{object_id}/channel_data/{channel_id}": "set",
+    "POST /v1/messages/batch/unread": "mark",
+    "GET /v1/providers/slack/{channel_id}/channels": "list",
+    "GET /v1/workflow_recipient_runs": "list",
+    "POST /v1/messages/batch/seen": "mark",
+    "POST /v1/users/bulk/preferences": "set",
+    "POST /v1/messages/batch/read": "mark",
+    "GET /v1/messages/{message_id}/delivery_logs": "list",
+    "PUT /v1/users/{user_id}/guides/messages/{message_id}/interacted": "mark",
+    "GET /v1/users/{user_id}/preferences": "list",
+    "PUT /v1/users/{user_id}/preferences/{id}": "update",
+    "POST /v1/objects/{collection}/bulk/subscriptions/add": "callAsFunction"
+  }
+}

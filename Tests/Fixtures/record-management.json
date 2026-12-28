@@ -1,0 +1,2787 @@
+{
+  "calls": {
+    "DELETE /v1/assets/{asset_id}": "v1.asset(_:).archive",
+    "DELETE /v1/audiences/{audience_key}": "v1.audience(_:).archive",
+    "DELETE /v1/branches/{branch_slug}": "v1.branch(_:).delete",
+    "DELETE /v1/broadcasts/{broadcast_key}": "v1.broadcast(_:).archive",
+    "DELETE /v1/channel_groups/{channel_group_key}": "v1.channelGroup(_:).delete",
+    "DELETE /v1/email_layouts/{email_layout_key}": "v1.emailLayout(_:).archive",
+    "DELETE /v1/environments/{environment_slug}": "v1.environment(_:).delete",
+    "DELETE /v1/goals/{goal_key}": "v1.goal(_:).archive",
+    "DELETE /v1/goals/{goal_key}/attachments/{resource_type}/{resource_key}": "v1.goal(_:).attachment(_:_:).detach",
+    "DELETE /v1/guides/{guide_key}": "v1.guide(_:).archive",
+    "DELETE /v1/members/{id}": "v1.member(_:).remove",
+    "DELETE /v1/partials/{partial_key}": "v1.partial(_:).archive",
+    "DELETE /v1/preference_categories/{name}": "v1.preferenceCategory(_:).delete",
+    "DELETE /v1/reusable_requests/{reusable_request_key}": "v1.reusableRequest(_:).archive",
+    "DELETE /v1/sources/{key}": "v1.source(_:).delete",
+    "DELETE /v1/tags/{name}": "v1.tag(_:).delete",
+    "DELETE /v1/translations/{locale_code}": "v1.translation(_:).archive",
+    "DELETE /v1/variables/{key}": "v1.variable(_:).delete",
+    "DELETE /v1/warehouse_syncs/{warehouse_sync_key}": "v1.warehouseSync(_:).archive",
+    "DELETE /v1/warehouses/{warehouse_key}": "v1.warehouse(_:).archive",
+    "DELETE /v1/webhooks/{id}": "v1.webhook(_:).archive",
+    "DELETE /v1/workflows/{workflow_key}": "v1.workflow(_:).archive",
+    "GET /v1/assets": "v1.assets.list",
+    "GET /v1/audiences": "v1.audiences.list",
+    "GET /v1/audiences/{audience_key}": "v1.audience(_:).get",
+    "GET /v1/audit_logs": "v1.auditLogs.list",
+    "GET /v1/billing/summary": "v1.billing.summary.get",
+    "GET /v1/branches": "v1.branches.list",
+    "GET /v1/branches/{branch_slug}": "v1.branch(_:).get",
+    "GET /v1/broadcasts": "v1.broadcasts.list",
+    "GET /v1/broadcasts/{broadcast_key}": "v1.broadcast(_:).get",
+    "GET /v1/channel_groups": "v1.channelGroups.list",
+    "GET /v1/channel_groups/{channel_group_key}": "v1.channelGroup(_:).get",
+    "GET /v1/channel_providers": "v1.channelProviders.list",
+    "GET /v1/channel_providers/{provider_id}": "v1.channelProvider(_:).get",
+    "GET /v1/channels": "v1.channels.list",
+    "GET /v1/channels/{channel_key}": "v1.channel(_:).get",
+    "GET /v1/commits": "v1.commits.list",
+    "GET /v1/commits/{id}": "v1.commit(_:).get",
+    "GET /v1/email_layouts": "v1.emailLayouts.list",
+    "GET /v1/email_layouts/{email_layout_key}": "v1.emailLayout(_:).get",
+    "GET /v1/environments": "v1.environments.list",
+    "GET /v1/environments/{environment_slug}": "v1.environment(_:).get",
+    "GET /v1/environments/{environment_slug}/defaults": "v1.environment(_:).defaults.get",
+    "GET /v1/goals": "v1.goals.list",
+    "GET /v1/goals/{goal_key}": "v1.goal(_:).get",
+    "GET /v1/goals/{goal_key}/attachments": "v1.goal(_:).attachments.list",
+    "GET /v1/guide_groups": "v1.guideGroups.list",
+    "GET /v1/guide_groups/{guide_group_key}": "v1.guideGroup(_:).get",
+    "GET /v1/guides": "v1.guides.list",
+    "GET /v1/guides/{guide_key}": "v1.guide(_:).get",
+    "GET /v1/headless_accounts/status": "v1.headlessAccounts.status.get",
+    "GET /v1/members": "v1.members.list",
+    "GET /v1/members/{id}": "v1.member(_:).get",
+    "GET /v1/message_types": "v1.messageTypes.list",
+    "GET /v1/message_types/{message_type_key}": "v1.messageType(_:).get",
+    "GET /v1/partials": "v1.partials.list",
+    "GET /v1/partials/{partial_key}": "v1.partial(_:).get",
+    "GET /v1/preference_categories": "v1.preferenceCategories.list",
+    "GET /v1/preference_center": "v1.preferenceCenter.get",
+    "GET /v1/reusable_requests": "v1.reusableRequests.list",
+    "GET /v1/reusable_requests/{reusable_request_key}": "v1.reusableRequest(_:).get",
+    "GET /v1/schemas": "v1.schemas.list",
+    "GET /v1/schemas/{item_type}": "v1.schema(_:).get",
+    "GET /v1/source_providers": "v1.sourceProviders.list",
+    "GET /v1/source_providers/{key}": "v1.sourceProvider(_:).get",
+    "GET /v1/sources": "v1.sources.list",
+    "GET /v1/sources/{key}": "v1.source(_:).get",
+    "GET /v1/sources/{key}/events": "v1.source(_:).events.list",
+    "GET /v1/sources/{key}/logs": "v1.source(_:).logs.list",
+    "GET /v1/sources/{key}/status": "v1.source(_:).status.get",
+    "GET /v1/tags": "v1.tags.list",
+    "GET /v1/translations": "v1.translations.list",
+    "GET /v1/translations/{locale_code}": "v1.translation(_:).get",
+    "GET /v1/variables": "v1.variables.list",
+    "GET /v1/variables/{key}": "v1.variable(_:).get",
+    "GET /v1/warehouse_syncs": "v1.warehouseSyncs.list",
+    "GET /v1/warehouse_syncs/{warehouse_sync_key}": "v1.warehouseSync(_:).get",
+    "GET /v1/warehouse_syncs/{warehouse_sync_key}/runs": "v1.warehouseSync(_:).runs.list",
+    "GET /v1/warehouses": "v1.warehouses.list",
+    "GET /v1/warehouses/{warehouse_key}": "v1.warehouse(_:).get",
+    "GET /v1/webhooks": "v1.webhooks.list",
+    "GET /v1/webhooks/{id}": "v1.webhook(_:).get",
+    "GET /v1/whoami": "v1.whoami.get",
+    "GET /v1/workflows": "v1.workflows.list",
+    "GET /v1/workflows/{workflow_key}": "v1.workflow(_:).get",
+    "POST /v1/api_keys/exchange": "v1.apiKeys.exchange.callAsFunction",
+    "POST /v1/assets": "v1.assets.create",
+    "POST /v1/assets/uploads": "v1.assets.uploads.create",
+    "POST /v1/branches/{branch_slug}": "v1.branch(_:).update",
+    "POST /v1/email_layouts/preview": "v1.emailLayouts.preview.callAsFunction",
+    "POST /v1/environments": "v1.environments.create",
+    "POST /v1/feedback": "v1.feedback.create",
+    "POST /v1/goals/{goal_key}/clone": "v1.goal(_:).clone",
+    "POST /v1/headless_accounts": "v1.headlessAccounts.create",
+    "POST /v1/headless_accounts/challenge": "v1.headlessAccounts.challenge.create",
+    "POST /v1/headless_accounts/claim": "v1.headlessAccounts.claim.callAsFunction",
+    "POST /v1/partials/preview": "v1.partials.preview.callAsFunction",
+    "POST /v1/sources/{key}/rehearse": "v1.source(_:).rehearse",
+    "POST /v1/templates/preview": "v1.templates.preview.callAsFunction",
+    "POST /v1/webhooks": "v1.webhooks.create",
+    "POST /v1/workflows/{workflow_key}/steps/{step_ref}/preview_template": "v1.workflow(_:).step(_:).previewTemplate",
+    "PUT /v1/audiences/{audience_key}": "v1.audience(_:).upsert",
+    "PUT /v1/audiences/{audience_key}/discard": "v1.audience(_:).discard.callAsFunction",
+    "PUT /v1/audiences/{audience_key}/unarchive": "v1.audience(_:).unarchive.callAsFunction",
+    "PUT /v1/audiences/{audience_key}/validate": "v1.audience(_:).validate.callAsFunction",
+    "PUT /v1/branches/{branch_slug}/rebase": "v1.branch(_:).rebase.callAsFunction",
+    "PUT /v1/broadcasts/{broadcast_key}": "v1.broadcast(_:).upsert",
+    "PUT /v1/broadcasts/{broadcast_key}/cancel": "v1.broadcast(_:).cancel.callAsFunction",
+    "PUT /v1/broadcasts/{broadcast_key}/run": "v1.broadcast(_:).run.callAsFunction",
+    "PUT /v1/broadcasts/{broadcast_key}/send": "v1.broadcast(_:).send.callAsFunction",
+    "PUT /v1/broadcasts/{broadcast_key}/unarchive": "v1.broadcast(_:).unarchive.callAsFunction",
+    "PUT /v1/broadcasts/{broadcast_key}/validate": "v1.broadcast(_:).validate.callAsFunction",
+    "PUT /v1/channel_groups/{channel_group_key}": "v1.channelGroup(_:).upsert",
+    "PUT /v1/commits": "v1.commits.commit",
+    "PUT /v1/commits/promote": "v1.commits.promote.callAsFunction",
+    "PUT /v1/commits/{id}/promote": "v1.commit(_:).promote.callAsFunction",
+    "PUT /v1/commits/{id}/revert": "v1.commit(_:).revert.callAsFunction",
+    "PUT /v1/email_layouts/{email_layout_key}": "v1.emailLayout(_:).upsert",
+    "PUT /v1/email_layouts/{email_layout_key}/default": "v1.emailLayout(_:).default.set",
+    "PUT /v1/email_layouts/{email_layout_key}/discard": "v1.emailLayout(_:).discard.callAsFunction",
+    "PUT /v1/email_layouts/{email_layout_key}/unarchive": "v1.emailLayout(_:).unarchive.callAsFunction",
+    "PUT /v1/email_layouts/{email_layout_key}/validate": "v1.emailLayout(_:).validate.callAsFunction",
+    "PUT /v1/environments/{environment_slug}": "v1.environment(_:).update",
+    "PUT /v1/environments/{environment_slug}/defaults": "v1.environment(_:).defaults.upsert",
+    "PUT /v1/goals/{goal_key}": "v1.goal(_:).upsert",
+    "PUT /v1/goals/{goal_key}/attachments/{resource_type}/{resource_key}": "v1.goal(_:).attachment(_:_:).attach",
+    "PUT /v1/goals/{goal_key}/validate": "v1.goal(_:).validate.callAsFunction",
+    "PUT /v1/guide_groups/{guide_group_key}": "v1.guideGroup(_:).update",
+    "PUT /v1/guides/{guide_key}": "v1.guide(_:).upsert",
+    "PUT /v1/guides/{guide_key}/activate": "v1.guide(_:).activate.callAsFunction",
+    "PUT /v1/guides/{guide_key}/discard": "v1.guide(_:).discard.callAsFunction",
+    "PUT /v1/guides/{guide_key}/unarchive": "v1.guide(_:).unarchive.callAsFunction",
+    "PUT /v1/guides/{guide_key}/validate": "v1.guide(_:).validate.callAsFunction",
+    "PUT /v1/message_types/{message_type_key}": "v1.messageType(_:).upsert",
+    "PUT /v1/message_types/{message_type_key}/validate": "v1.messageType(_:).validate.callAsFunction",
+    "PUT /v1/partials/{partial_key}": "v1.partial(_:).upsert",
+    "PUT /v1/partials/{partial_key}/discard": "v1.partial(_:).discard.callAsFunction",
+    "PUT /v1/partials/{partial_key}/unarchive": "v1.partial(_:).unarchive.callAsFunction",
+    "PUT /v1/partials/{partial_key}/validate": "v1.partial(_:).validate.callAsFunction",
+    "PUT /v1/preference_categories/{name}": "v1.preferenceCategory(_:).upsert",
+    "PUT /v1/preference_center": "v1.preferenceCenter.upsert",
+    "PUT /v1/preference_center/reset": "v1.preferenceCenter.reset.callAsFunction",
+    "PUT /v1/reusable_requests/{reusable_request_key}": "v1.reusableRequest(_:).upsert",
+    "PUT /v1/reusable_requests/{reusable_request_key}/discard": "v1.reusableRequest(_:).discard.callAsFunction",
+    "PUT /v1/reusable_requests/{reusable_request_key}/unarchive": "v1.reusableRequest(_:).unarchive.callAsFunction",
+    "PUT /v1/reusable_requests/{reusable_request_key}/validate": "v1.reusableRequest(_:).validate.callAsFunction",
+    "PUT /v1/schemas/{item_type}": "v1.schema(_:).upsert",
+    "PUT /v1/schemas/{item_type}/validate": "v1.schema(_:).validate.callAsFunction",
+    "PUT /v1/sources/{key}": "v1.source(_:).upsert",
+    "PUT /v1/tags/{name}": "v1.tag(_:).upsert",
+    "PUT /v1/translations/{locale_code}": "v1.translation(_:).upsert",
+    "PUT /v1/translations/{locale_code}/discard": "v1.translation(_:).discard.callAsFunction",
+    "PUT /v1/translations/{locale_code}/unarchive": "v1.translation(_:).unarchive.callAsFunction",
+    "PUT /v1/translations/{locale_code}/validate": "v1.translation(_:).validate.callAsFunction",
+    "PUT /v1/variables/{key}": "v1.variable(_:).upsert",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}": "v1.warehouseSync(_:).upsert",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}/retry_delivery": "v1.warehouseSync(_:).retryDelivery.callAsFunction",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}/run": "v1.warehouseSync(_:).run.callAsFunction",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}/settings": "v1.warehouseSync(_:).settings.update",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}/validate": "v1.warehouseSync(_:).validate.callAsFunction",
+    "PUT /v1/warehouses/{warehouse_key}": "v1.warehouse(_:).upsert",
+    "PUT /v1/warehouses/{warehouse_key}/test": "v1.warehouse(_:).test.callAsFunction",
+    "PUT /v1/webhooks/{id}": "v1.webhook(_:).update",
+    "PUT /v1/workflows/{workflow_key}": "v1.workflow(_:).upsert",
+    "PUT /v1/workflows/{workflow_key}/activate": "v1.workflow(_:).activate.callAsFunction",
+    "PUT /v1/workflows/{workflow_key}/discard": "v1.workflow(_:).discard.callAsFunction",
+    "PUT /v1/workflows/{workflow_key}/run": "v1.workflow(_:).run.callAsFunction",
+    "PUT /v1/workflows/{workflow_key}/unarchive": "v1.workflow(_:).unarchive.callAsFunction",
+    "PUT /v1/workflows/{workflow_key}/validate": "v1.workflow(_:).validate.callAsFunction"
+  },
+  "cases": {
+    "Knock.Management.API.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery.TypeValue": {
+      "public": "public",
+      "secret": "secret"
+    },
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.Action": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.ActorId": {
+      "string(uuid)": "text",
+      "string(uuid)[]": "list"
+    },
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.ResourceType": {
+      "string(enum)": "choice",
+      "string(enum)[]": "list"
+    },
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.ResourceType.Choice": {
+      "account": "account",
+      "account_user": "accountUser",
+      "api_key": "apiKey",
+      "asset": "asset",
+      "audience": "audience",
+      "broadcast": "broadcast",
+      "channel": "channel",
+      "channel_group": "channelGroup",
+      "email_layout": "emailLayout",
+      "environment": "environment",
+      "environment_defaults": "environmentDefaults",
+      "event_action_mapping": "eventActionMapping",
+      "external_audience": "externalAudience",
+      "goal": "goal",
+      "guide": "guide",
+      "guide_group": "guideGroup",
+      "invite": "invite",
+      "member": "member",
+      "message_type": "messageType",
+      "object": "object",
+      "partial": "partial",
+      "permission_group": "permissionGroup",
+      "preference_category": "preferenceCategory",
+      "preference_center": "preferenceCenter",
+      "preference_center_domain": "preferenceCenterDomain",
+      "reusable_request": "reusableRequest",
+      "service_token": "serviceToken",
+      "signing_key": "signingKey",
+      "source": "source",
+      "subscription": "subscription",
+      "tag": "tag",
+      "translation": "translation",
+      "user": "user",
+      "variable": "variable",
+      "view": "view",
+      "warehouse": "warehouse",
+      "webhook": "webhook",
+      "workflow": "workflow"
+    },
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.ResourceType.List": {
+      "account": "account",
+      "account_user": "accountUser",
+      "api_key": "apiKey",
+      "asset": "asset",
+      "audience": "audience",
+      "broadcast": "broadcast",
+      "channel": "channel",
+      "channel_group": "channelGroup",
+      "email_layout": "emailLayout",
+      "environment": "environment",
+      "environment_defaults": "environmentDefaults",
+      "event_action_mapping": "eventActionMapping",
+      "external_audience": "externalAudience",
+      "goal": "goal",
+      "guide": "guide",
+      "guide_group": "guideGroup",
+      "invite": "invite",
+      "member": "member",
+      "message_type": "messageType",
+      "object": "object",
+      "partial": "partial",
+      "permission_group": "permissionGroup",
+      "preference_category": "preferenceCategory",
+      "preference_center": "preferenceCenter",
+      "preference_center_domain": "preferenceCenterDomain",
+      "reusable_request": "reusableRequest",
+      "service_token": "serviceToken",
+      "signing_key": "signingKey",
+      "source": "source",
+      "subscription": "subscription",
+      "tag": "tag",
+      "translation": "translation",
+      "user": "user",
+      "variable": "variable",
+      "view": "view",
+      "warehouse": "warehouse",
+      "webhook": "webhook",
+      "workflow": "workflow"
+    },
+    "Knock.Management.API.V1.Commits.Promote.Reply.CallAsFunctionQuery.PromoteGroup.SourceType": {
+      "branch": "branch",
+      "environment": "environment"
+    },
+    "Knock.Management.API.V1.Commits.Promote.RequestValues.CallAsFunctionQuery.ResourceType": {
+      "string(enum)": "choice",
+      "string(enum)[]": "list"
+    },
+    "Knock.Management.API.V1.Commits.Promote.RequestValues.CallAsFunctionQuery.ResourceType.Choice": {
+      "audience": "audience",
+      "email_layout": "emailLayout",
+      "guide": "guide",
+      "message_type": "messageType",
+      "partial": "partial",
+      "reusable_request": "reusableRequest",
+      "translation": "translation",
+      "workflow": "workflow"
+    },
+    "Knock.Management.API.V1.Commits.Promote.RequestValues.CallAsFunctionQuery.ResourceType.List": {
+      "audience": "audience",
+      "email_layout": "emailLayout",
+      "guide": "guide",
+      "message_type": "messageType",
+      "partial": "partial",
+      "reusable_request": "reusableRequest",
+      "translation": "translation",
+      "workflow": "workflow"
+    },
+    "Knock.Management.API.V1.Commits.Request.CommitQuery.ResourceType": {
+      "string(enum)": "choice",
+      "string(enum)[]": "list"
+    },
+    "Knock.Management.API.V1.Commits.Request.CommitQuery.ResourceType.Choice": {
+      "audience": "audience",
+      "email_layout": "emailLayout",
+      "guide": "guide",
+      "message_type": "messageType",
+      "partial": "partial",
+      "reusable_request": "reusableRequest",
+      "translation": "translation",
+      "workflow": "workflow"
+    },
+    "Knock.Management.API.V1.Commits.Request.CommitQuery.ResourceType.List": {
+      "audience": "audience",
+      "email_layout": "emailLayout",
+      "guide": "guide",
+      "message_type": "messageType",
+      "partial": "partial",
+      "reusable_request": "reusableRequest",
+      "translation": "translation",
+      "workflow": "workflow"
+    },
+    "Knock.Management.API.V1.Commits.Request.ListQuery.ResourceType": {
+      "string(enum)": "choice",
+      "string(enum)[]": "list"
+    },
+    "Knock.Management.API.V1.Commits.Request.ListQuery.ResourceType.Choice": {
+      "audience": "audience",
+      "email_layout": "emailLayout",
+      "guide": "guide",
+      "message_type": "messageType",
+      "partial": "partial",
+      "reusable_request": "reusableRequest",
+      "translation": "translation",
+      "workflow": "workflow"
+    },
+    "Knock.Management.API.V1.Commits.Request.ListQuery.ResourceType.List": {
+      "audience": "audience",
+      "email_layout": "emailLayout",
+      "guide": "guide",
+      "message_type": "messageType",
+      "partial": "partial",
+      "reusable_request": "reusableRequest",
+      "translation": "translation",
+      "workflow": "workflow"
+    },
+    "Knock.Management.API.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Actor": {
+      "RecipientReference": "recipientReference",
+      "any": "any"
+    },
+    "Knock.Management.API.V1.SourceProviders.Request.GetQuery.Include": {
+      "branding": "branding",
+      "default_action_mappings": "defaultActionMappings",
+      "example_payloads": "examplePayloads",
+      "preprocessing_script": "preprocessingScript",
+      "static_fields": "staticFields"
+    },
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunction.Actor": {
+      "RecipientReference": "recipientReference",
+      "any": "any"
+    },
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunction.ChannelType": {
+      "chat": "chat",
+      "email": "email",
+      "in_app_feed": "inAppFeed",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunction.Template": {
+      "ChatTemplate": "chatTemplate",
+      "EmailTemplate": "emailTemplate",
+      "InAppFeedTemplate": "inAppFeedTemplate",
+      "PushTemplate": "pushTemplate",
+      "SmsTemplate": "smsTemplate"
+    },
+    "Knock.Management.API.V1.Translations.Discard.RequestValues.CallAsFunctionQuery.Format": {
+      "json": "json",
+      "po": "po"
+    },
+    "Knock.Management.API.V1.Translations.Request.GetQuery.Format": {
+      "json": "json",
+      "po": "po"
+    },
+    "Knock.Management.API.V1.Translations.Request.ListQuery.Format": {
+      "json": "json",
+      "po": "po"
+    },
+    "Knock.Management.API.V1.Translations.Request.UpsertQuery.Format": {
+      "json": "json",
+      "po": "po"
+    },
+    "Knock.Management.API.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery.Format": {
+      "json": "json",
+      "po": "po"
+    },
+    "Knock.Management.API.V1.Variables.Request.ListQuery.TypeValue": {
+      "public": "public",
+      "secret": "secret"
+    },
+    "Knock.Management.API.V1.Variables.Request.Upsert.TypeValue": {
+      "public": "public",
+      "secret": "secret"
+    },
+    "Knock.Management.API.V1.Workflows.Run.RequestValues.CallAsFunction.Actor": {
+      "InlineIdentifyUserRequest": "inlineIdentifyUserRequest",
+      "RecipientReference": "recipientReference",
+      "any": "any"
+    },
+    "Knock.Management.API.V1.Workflows.Run.RequestValues.CallAsFunction.Recipients": {
+      "InlineIdentifyUserRequest": "inlineIdentifyUserRequest",
+      "RecipientReference": "recipientReference"
+    },
+    "Knock.Management.API.V1.Workflows.Steps.Request.PreviewTemplate.Actor": {
+      "RecipientReference": "recipientReference",
+      "any": "any"
+    },
+    "Knock.Management.Audience": {
+      "DynamicAudience": "dynamicAudience",
+      "StaticAudience": "staticAudience"
+    },
+    "Knock.Management.AudienceCondition.Operator": {
+      "contains": "contains",
+      "contains_all": "containsAll",
+      "empty": "empty",
+      "equal_to": "equalTo",
+      "exists": "exists",
+      "greater_than": "greaterThan",
+      "greater_than_or_equal_to": "greaterThanOrEqualTo",
+      "is_audience_member": "isAudienceMember",
+      "is_between": "isBetween",
+      "is_not_audience_member": "isNotAudienceMember",
+      "is_timestamp": "isTimestamp",
+      "is_timestamp_before": "isTimestampBefore",
+      "is_timestamp_before_now": "isTimestampBeforeNow",
+      "is_timestamp_between": "isTimestampBetween",
+      "is_timestamp_on_or_after": "isTimestampOnOrAfter",
+      "is_timestamp_on_or_after_now": "isTimestampOnOrAfterNow",
+      "less_than": "lessThan",
+      "less_than_or_equal_to": "lessThanOrEqualTo",
+      "not_contains": "notContains",
+      "not_contains_all": "notContainsAll",
+      "not_empty": "notEmpty",
+      "not_equal_to": "notEqualTo",
+      "not_exists": "notExists"
+    },
+    "Knock.Management.AudienceRequest": {
+      "DynamicAudienceRequest": "dynamicAudienceRequest",
+      "StaticAudienceRequest": "staticAudienceRequest"
+    },
+    "Knock.Management.AudienceTrigger.AudienceActionType": {
+      "member_added": "memberAdded"
+    },
+    "Knock.Management.AudienceTrigger.TypeValue": {
+      "audience": "audience"
+    },
+    "Knock.Management.AuditLog.RequestSource": {
+      "agent": "agent",
+      "dashboard": "dashboard",
+      "integration": "integration",
+      "mapi": "mapi"
+    },
+    "Knock.Management.AuditLog.Resource.TypeValue": {
+      "account": "account",
+      "account_user": "accountUser",
+      "api_key": "apiKey",
+      "asset": "asset",
+      "audience": "audience",
+      "broadcast": "broadcast",
+      "channel": "channel",
+      "channel_group": "channelGroup",
+      "email_layout": "emailLayout",
+      "environment": "environment",
+      "environment_defaults": "environmentDefaults",
+      "event_action_mapping": "eventActionMapping",
+      "external_audience": "externalAudience",
+      "goal": "goal",
+      "guide": "guide",
+      "guide_group": "guideGroup",
+      "invite": "invite",
+      "member": "member",
+      "message_type": "messageType",
+      "object": "object",
+      "partial": "partial",
+      "permission_group": "permissionGroup",
+      "preference_category": "preferenceCategory",
+      "preference_center": "preferenceCenter",
+      "preference_center_domain": "preferenceCenterDomain",
+      "reusable_request": "reusableRequest",
+      "service_token": "serviceToken",
+      "signing_key": "signingKey",
+      "source": "source",
+      "subscription": "subscription",
+      "tag": "tag",
+      "translation": "translation",
+      "unknown": "unknown",
+      "user": "user",
+      "variable": "variable",
+      "view": "view",
+      "warehouse": "warehouse",
+      "webhook": "webhook",
+      "workflow": "workflow"
+    },
+    "Knock.Management.BillingCreditBlock.Status": {
+      "active": "active",
+      "depleted": "depleted",
+      "scheduled": "scheduled"
+    },
+    "Knock.Management.BillingSummary.Plan.TypeValue": {
+      "enterprise": "enterprise",
+      "free": "free",
+      "growth": "growth",
+      "starter": "starter"
+    },
+    "Knock.Management.BillingUsageRecord.QuantityType": {
+      "credits": "credits",
+      "usage": "usage"
+    },
+    "Knock.Management.Broadcast.Status": {
+      "draft": "draft",
+      "scheduled": "scheduled",
+      "sent": "sent"
+    },
+    "Knock.Management.Broadcast.Steps": {
+      "WorkflowBranchStep": "workflowBranchStep",
+      "WorkflowChatStep": "workflowChatStep",
+      "WorkflowDelayStep": "workflowDelayStep",
+      "WorkflowEmailStep": "workflowEmailStep",
+      "WorkflowInAppFeedStep": "workflowInAppFeedStep",
+      "WorkflowInAppGuideStep": "workflowInAppGuideStep",
+      "WorkflowPushStep": "workflowPushStep",
+      "WorkflowRandomCohortStep": "workflowRandomCohortStep",
+      "WorkflowSmsStep": "workflowSmsStep",
+      "WorkflowUpdateDataStep": "workflowUpdateDataStep",
+      "WorkflowUpdateObjectStep": "workflowUpdateObjectStep",
+      "WorkflowUpdateTenantStep": "workflowUpdateTenantStep",
+      "WorkflowUpdateUserStep": "workflowUpdateUserStep",
+      "WorkflowWaitForEventStep": "workflowWaitForEventStep",
+      "WorkflowWebhookStep": "workflowWebhookStep"
+    },
+    "Knock.Management.BroadcastRequest.Steps": {
+      "WorkflowBranchStep": "workflowBranchStep",
+      "WorkflowChatStep": "workflowChatStep",
+      "WorkflowDelayStep": "workflowDelayStep",
+      "WorkflowEmailStep": "workflowEmailStep",
+      "WorkflowInAppFeedStep": "workflowInAppFeedStep",
+      "WorkflowInAppGuideStep": "workflowInAppGuideStep",
+      "WorkflowPushStep": "workflowPushStep",
+      "WorkflowRandomCohortStep": "workflowRandomCohortStep",
+      "WorkflowSmsStep": "workflowSmsStep",
+      "WorkflowUpdateDataStep": "workflowUpdateDataStep",
+      "WorkflowUpdateObjectStep": "workflowUpdateObjectStep",
+      "WorkflowUpdateTenantStep": "workflowUpdateTenantStep",
+      "WorkflowUpdateUserStep": "workflowUpdateUserStep",
+      "WorkflowWaitForEventStep": "workflowWaitForEventStep",
+      "WorkflowWebhookStep": "workflowWebhookStep"
+    },
+    "Knock.Management.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.Management.Channel.Visibility": {
+      "system": "system",
+      "user": "user"
+    },
+    "Knock.Management.Channel.VisibleIn": {
+      "broadcast": "broadcast",
+      "workflow": "workflow"
+    },
+    "Knock.Management.ChannelEnvironmentSettings.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.ChannelGroup.ChannelType": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.Management.ChannelGroup.Operator": {
+      "all": "all",
+      "any": "any"
+    },
+    "Knock.Management.ChannelGroup.Source": {
+      "system": "system",
+      "user": "user"
+    },
+    "Knock.Management.ChannelGroup.VisibleIn": {
+      "broadcast": "broadcast",
+      "workflow": "workflow"
+    },
+    "Knock.Management.ChannelGroupRequest.ChannelType": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.Management.ChannelGroupRequest.Operator": {
+      "all": "all",
+      "any": "any"
+    },
+    "Knock.Management.ChannelGroupRequest.VisibleIn": {
+      "broadcast": "broadcast",
+      "workflow": "workflow"
+    },
+    "Knock.Management.ChannelGroupRule.Operator": {
+      "contains": "contains",
+      "contains_all": "containsAll",
+      "empty": "empty",
+      "equal_to": "equalTo",
+      "exists": "exists",
+      "greater_than": "greaterThan",
+      "greater_than_or_equal_to": "greaterThanOrEqualTo",
+      "is_audience_member": "isAudienceMember",
+      "is_between": "isBetween",
+      "is_in_random_cohort": "isInRandomCohort",
+      "is_not_audience_member": "isNotAudienceMember",
+      "is_timestamp": "isTimestamp",
+      "is_timestamp_before": "isTimestampBefore",
+      "is_timestamp_before_now": "isTimestampBeforeNow",
+      "is_timestamp_between": "isTimestampBetween",
+      "is_timestamp_on_or_after": "isTimestampOnOrAfter",
+      "is_timestamp_on_or_after_now": "isTimestampOnOrAfterNow",
+      "less_than": "lessThan",
+      "less_than_or_equal_to": "lessThanOrEqualTo",
+      "not_contains": "notContains",
+      "not_contains_all": "notContainsAll",
+      "not_empty": "notEmpty",
+      "not_equal_to": "notEqualTo",
+      "not_exists": "notExists"
+    },
+    "Knock.Management.ChannelGroupRule.RuleType": {
+      "always": "always",
+      "if": "if",
+      "unless": "unless"
+    },
+    "Knock.Management.ChannelGroupRuleRequest.Operator": {
+      "contains": "contains",
+      "contains_all": "containsAll",
+      "empty": "empty",
+      "equal_to": "equalTo",
+      "exists": "exists",
+      "greater_than": "greaterThan",
+      "greater_than_or_equal_to": "greaterThanOrEqualTo",
+      "is_audience_member": "isAudienceMember",
+      "is_between": "isBetween",
+      "is_in_random_cohort": "isInRandomCohort",
+      "is_not_audience_member": "isNotAudienceMember",
+      "is_timestamp": "isTimestamp",
+      "is_timestamp_before": "isTimestampBefore",
+      "is_timestamp_before_now": "isTimestampBeforeNow",
+      "is_timestamp_between": "isTimestampBetween",
+      "is_timestamp_on_or_after": "isTimestampOnOrAfter",
+      "is_timestamp_on_or_after_now": "isTimestampOnOrAfterNow",
+      "less_than": "lessThan",
+      "less_than_or_equal_to": "lessThanOrEqualTo",
+      "not_contains": "notContains",
+      "not_contains_all": "notContainsAll",
+      "not_empty": "notEmpty",
+      "not_equal_to": "notEqualTo",
+      "not_exists": "notExists"
+    },
+    "Knock.Management.ChannelGroupRuleRequest.RuleType": {
+      "always": "always",
+      "if": "if",
+      "unless": "unless"
+    },
+    "Knock.Management.ChannelProvider.ChannelType": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.Management.ChannelProviderSetting.TypeValue": {
+      "array": "array",
+      "boolean": "boolean",
+      "integer": "integer",
+      "number": "number",
+      "object": "object",
+      "string": "string"
+    },
+    "Knock.Management.Commit.Resource.TypeValue": {
+      "audience": "audience",
+      "email_layout": "emailLayout",
+      "guide": "guide",
+      "message_type": "messageType",
+      "partial": "partial",
+      "reusable_request": "reusableRequest",
+      "translation": "translation",
+      "workflow": "workflow"
+    },
+    "Knock.Management.Condition.Operator": {
+      "contains": "contains",
+      "contains_all": "containsAll",
+      "empty": "empty",
+      "equal_to": "equalTo",
+      "exists": "exists",
+      "greater_than": "greaterThan",
+      "greater_than_or_equal_to": "greaterThanOrEqualTo",
+      "is_audience_member": "isAudienceMember",
+      "is_between": "isBetween",
+      "is_not_audience_member": "isNotAudienceMember",
+      "is_timestamp": "isTimestamp",
+      "is_timestamp_before": "isTimestampBefore",
+      "is_timestamp_before_now": "isTimestampBeforeNow",
+      "is_timestamp_between": "isTimestampBetween",
+      "is_timestamp_on_or_after": "isTimestampOnOrAfter",
+      "is_timestamp_on_or_after_now": "isTimestampOnOrAfterNow",
+      "less_than": "lessThan",
+      "less_than_or_equal_to": "lessThanOrEqualTo",
+      "not_contains": "notContains",
+      "not_contains_all": "notContainsAll",
+      "not_empty": "notEmpty",
+      "not_equal_to": "notEqualTo",
+      "not_exists": "notExists"
+    },
+    "Knock.Management.ConditionGroup": {
+      "ConditionGroupAllMatch": "conditionGroupAllMatch",
+      "ConditionGroupAnyMatch": "conditionGroupAnyMatch"
+    },
+    "Knock.Management.ConditionGroupAnyMatch.Any": {
+      "Condition": "condition",
+      "ConditionGroupAllMatch": "conditionGroupAllMatch"
+    },
+    "Knock.Management.DelayTimeWindow.Day": {
+      "friday": "friday",
+      "monday": "monday",
+      "saturday": "saturday",
+      "sunday": "sunday",
+      "thursday": "thursday",
+      "tuesday": "tuesday",
+      "wednesday": "wednesday"
+    },
+    "Knock.Management.DelayTimeWindow.TypeValue": {
+      "closed": "closed",
+      "open": "open"
+    },
+    "Knock.Management.Duration.Unit": {
+      "days": "days",
+      "hours": "hours",
+      "minutes": "minutes",
+      "months": "months",
+      "weeks": "weeks"
+    },
+    "Knock.Management.DynamicAudience.TypeValue": {
+      "dynamic": "dynamic"
+    },
+    "Knock.Management.DynamicAudienceRequest.TypeValue": {
+      "dynamic": "dynamic"
+    },
+    "Knock.Management.EmailButtonSetBlock.LayoutAttrs.HorizontalAlign": {
+      "center": "center",
+      "left": "left",
+      "right": "right"
+    },
+    "Knock.Management.EmailButtonSetBlock.TypeValue": {
+      "button_set": "buttonSet"
+    },
+    "Knock.Management.EmailButtonSetBlockButton.SizeAttrs.Size": {
+      "lg": "lg",
+      "md": "md",
+      "sm": "sm"
+    },
+    "Knock.Management.EmailButtonSetBlockButton.Variant": {
+      "outline": "outline",
+      "solid": "solid"
+    },
+    "Knock.Management.EmailDividerBlock.TypeValue": {
+      "divider": "divider"
+    },
+    "Knock.Management.EmailHtmlBlock.TypeValue": {
+      "html": "html"
+    },
+    "Knock.Management.EmailImageBlock.LayoutAttrs.HorizontalAlign": {
+      "center": "center",
+      "left": "left",
+      "right": "right"
+    },
+    "Knock.Management.EmailImageBlock.TypeValue": {
+      "image": "image"
+    },
+    "Knock.Management.EmailMarkdownBlock.TypeValue": {
+      "markdown": "markdown"
+    },
+    "Knock.Management.EmailPartialBlock.TypeValue": {
+      "partial": "partial"
+    },
+    "Knock.Management.EmailTemplate.VisualBlocks": {
+      "EmailVisualBlocks": "list",
+      "any": "any"
+    },
+    "Knock.Management.EmailTemplate.VisualBlocks.List": {
+      "EmailButtonSetBlock": "emailButtonSetBlock",
+      "EmailDividerBlock": "emailDividerBlock",
+      "EmailHtmlBlock": "emailHtmlBlock",
+      "EmailImageBlock": "emailImageBlock",
+      "EmailMarkdownBlock": "emailMarkdownBlock",
+      "EmailPartialBlock": "emailPartialBlock"
+    },
+    "Knock.Management.Environment.Owner": {
+      "system": "system",
+      "user": "user"
+    },
+    "Knock.Management.Environment.Visibility": {
+      "hidden": "hidden",
+      "visible": "visible"
+    },
+    "Knock.Management.EnvironmentDefaultsPreferenceSet.CommercialSubscribed": {
+      "boolean": "flag",
+      "object": "object"
+    },
+    "Knock.Management.ExitCriteriaIntegrationSourceEvent.EventType": {
+      "integration_source": "integrationSource"
+    },
+    "Knock.Management.GoalCompletedEvent.EventType": {
+      "goal_completed": "goalCompleted"
+    },
+    "Knock.Management.GoalCondition.Event": {
+      "WorkflowWaitForEventAudienceEvent": "workflowWaitForEventAudienceEvent",
+      "WorkflowWaitForEventIntegrationSourceEvent": "workflowWaitForEventIntegrationSourceEvent"
+    },
+    "Knock.Management.GoalResourceAttachment.ResourceType": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.Management.Guide.GuideAudienceConditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.Guide.TargetPropertyConditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.GuideActivationParams": {
+      "object": "guideBooleanActivationParams",
+      "object 2": "guideScheduledActivationParams"
+    },
+    "Knock.Management.GuideActivationUrlPattern.Directive": {
+      "allow": "allow",
+      "block": "block"
+    },
+    "Knock.Management.GuideActivationUrlRule.Directive": {
+      "allow": "allow",
+      "block": "block"
+    },
+    "Knock.Management.GuideActivationUrlRule.Operator": {
+      "contains": "contains",
+      "equal_to": "equalTo"
+    },
+    "Knock.Management.GuideActivationUrlRule.Variable": {
+      "pathname": "pathname"
+    },
+    "Knock.Management.GuideGroup.DisplayInterval": {
+      "GuideGroupDisplayInterval": "guideGroupDisplayInterval",
+      "any": "any"
+    },
+    "Knock.Management.GuideGroupDisplayInterval.Unit": {
+      "days": "days",
+      "hours": "hours",
+      "minutes": "minutes"
+    },
+    "Knock.Management.GuideGroupRequest.DisplayInterval": {
+      "GuideGroupDisplayInterval": "guideGroupDisplayInterval",
+      "any": "any"
+    },
+    "Knock.Management.GuideRequest.GuideAudienceConditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.GuideRequest.TargetPropertyConditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.HeadlessAccount.Status": {
+      "provisioning": "provisioning"
+    },
+    "Knock.Management.HeadlessAccountChallenge.Algorithm": {
+      "sha256": "sha256"
+    },
+    "Knock.Management.HeadlessAccountStatus.Status": {
+      "claimed": "claimed",
+      "expired": "expired",
+      "provisioning": "provisioning",
+      "unclaimed": "unclaimed"
+    },
+    "Knock.Management.ItemSchema.ItemType": {
+      "object": "object",
+      "tenant": "tenant",
+      "user": "user"
+    },
+    "Knock.Management.Member.Role": {
+      "admin": "admin",
+      "billing": "billing",
+      "member": "member",
+      "owner": "owner",
+      "production_only_member": "productionOnlyMember",
+      "support": "support"
+    },
+    "Knock.Management.MessageType.Owner": {
+      "system": "system",
+      "user": "user"
+    },
+    "Knock.Management.MessageTypeBooleanField.TypeValue": {
+      "boolean": "boolean"
+    },
+    "Knock.Management.MessageTypeButtonField.TypeValue": {
+      "button": "button"
+    },
+    "Knock.Management.MessageTypeColorField.TypeValue": {
+      "color": "color"
+    },
+    "Knock.Management.MessageTypeImageField.TypeValue": {
+      "image": "image"
+    },
+    "Knock.Management.MessageTypeJsonField.TypeValue": {
+      "json": "json"
+    },
+    "Knock.Management.MessageTypeListField.TypeValue": {
+      "list": "list"
+    },
+    "Knock.Management.MessageTypeMarkdownField.TypeValue": {
+      "markdown": "markdown"
+    },
+    "Knock.Management.MessageTypeMultiSelectField.TypeValue": {
+      "multi_select": "multiSelect"
+    },
+    "Knock.Management.MessageTypeNumberField.TypeValue": {
+      "number": "number"
+    },
+    "Knock.Management.MessageTypeSelectField.TypeValue": {
+      "select": "select"
+    },
+    "Knock.Management.MessageTypeTextField.TypeValue": {
+      "text": "text"
+    },
+    "Knock.Management.MessageTypeTextareaField.TypeValue": {
+      "textarea": "textarea"
+    },
+    "Knock.Management.MessageTypeUrlField.TypeValue": {
+      "url": "url"
+    },
+    "Knock.Management.MessageTypeVariant.Fields": {
+      "MessageTypeBooleanField": "messageTypeBooleanField",
+      "MessageTypeButtonField": "messageTypeButtonField",
+      "MessageTypeColorField": "messageTypeColorField",
+      "MessageTypeImageField": "messageTypeImageField",
+      "MessageTypeJsonField": "messageTypeJsonField",
+      "MessageTypeListField": "messageTypeListField",
+      "MessageTypeMarkdownField": "messageTypeMarkdownField",
+      "MessageTypeMultiSelectField": "messageTypeMultiSelectField",
+      "MessageTypeNumberField": "messageTypeNumberField",
+      "MessageTypeSelectField": "messageTypeSelectField",
+      "MessageTypeTextField": "messageTypeTextField",
+      "MessageTypeTextareaField": "messageTypeTextareaField",
+      "MessageTypeUrlField": "messageTypeUrlField"
+    },
+    "Knock.Management.Partial.InputSchema": {
+      "MessageTypeBooleanField": "messageTypeBooleanField",
+      "MessageTypeButtonField": "messageTypeButtonField",
+      "MessageTypeColorField": "messageTypeColorField",
+      "MessageTypeImageField": "messageTypeImageField",
+      "MessageTypeJsonField": "messageTypeJsonField",
+      "MessageTypeListField": "messageTypeListField",
+      "MessageTypeMarkdownField": "messageTypeMarkdownField",
+      "MessageTypeMultiSelectField": "messageTypeMultiSelectField",
+      "MessageTypeNumberField": "messageTypeNumberField",
+      "MessageTypeSelectField": "messageTypeSelectField",
+      "MessageTypeTextField": "messageTypeTextField",
+      "MessageTypeTextareaField": "messageTypeTextareaField",
+      "MessageTypeUrlField": "messageTypeUrlField"
+    },
+    "Knock.Management.Partial.TypeValue": {
+      "html": "html",
+      "json": "json",
+      "markdown": "markdown",
+      "text": "text"
+    },
+    "Knock.Management.PartialRequest.InputSchema": {
+      "MessageTypeBooleanField": "messageTypeBooleanField",
+      "MessageTypeButtonField": "messageTypeButtonField",
+      "MessageTypeColorField": "messageTypeColorField",
+      "MessageTypeImageField": "messageTypeImageField",
+      "MessageTypeJsonField": "messageTypeJsonField",
+      "MessageTypeListField": "messageTypeListField",
+      "MessageTypeMarkdownField": "messageTypeMarkdownField",
+      "MessageTypeMultiSelectField": "messageTypeMultiSelectField",
+      "MessageTypeNumberField": "messageTypeNumberField",
+      "MessageTypeSelectField": "messageTypeSelectField",
+      "MessageTypeTextField": "messageTypeTextField",
+      "MessageTypeTextareaField": "messageTypeTextareaField",
+      "MessageTypeUrlField": "messageTypeUrlField"
+    },
+    "Knock.Management.PartialRequest.TypeValue": {
+      "html": "html",
+      "json": "json",
+      "markdown": "markdown",
+      "text": "text"
+    },
+    "Knock.Management.PreviewEmailLayoutResponse.Result": {
+      "error": "error",
+      "success": "success"
+    },
+    "Knock.Management.PreviewPartialResponse.Result": {
+      "error": "error",
+      "success": "success"
+    },
+    "Knock.Management.PreviewPartialResponse.TypeValue": {
+      "html": "html",
+      "json": "json",
+      "markdown": "markdown",
+      "text": "text"
+    },
+    "Knock.Management.PreviewTemplateResponse.ContentType": {
+      "chat": "chat",
+      "email": "email",
+      "in_app_feed": "inAppFeed",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.Management.PreviewTemplateResponse.Result": {
+      "error": "error",
+      "success": "success"
+    },
+    "Knock.Management.PreviewTemplateResponse.Template": {
+      "ChatTemplate": "chatTemplate",
+      "EmailTemplate": "emailTemplate",
+      "InAppFeedTemplate": "inAppFeedTemplate",
+      "PushTemplate": "pushTemplate",
+      "SmsTemplate": "smsTemplate"
+    },
+    "Knock.Management.PreviewWorkflowTemplateResponse.ContentType": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app_feed": "inAppFeed",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.Management.PreviewWorkflowTemplateResponse.Result": {
+      "error": "error",
+      "success": "success"
+    },
+    "Knock.Management.PreviewWorkflowTemplateResponse.Template": {
+      "ChatTemplate": "chatTemplate",
+      "EmailTemplate": "emailTemplate",
+      "InAppFeedTemplate": "inAppFeedTemplate",
+      "PushTemplate": "pushTemplate",
+      "RequestTemplate": "requestTemplate",
+      "SmsTemplate": "smsTemplate"
+    },
+    "Knock.Management.PromoteGroup.SourceType": {
+      "branch": "branch",
+      "environment": "environment"
+    },
+    "Knock.Management.PushTemplate.Settings.DeliveryType": {
+      "content": "content",
+      "silent": "silent"
+    },
+    "Knock.Management.RecipientReference": {
+      "object": "objectRecipientReference",
+      "string": "text"
+    },
+    "Knock.Management.RequestTemplate.Headers": {
+      "object[]": "list",
+      "string": "text"
+    },
+    "Knock.Management.RequestTemplate.Method": {
+      "delete": "delete",
+      "get": "get",
+      "patch": "patch",
+      "post": "post",
+      "put": "put"
+    },
+    "Knock.Management.RequestTemplate.QueryParams": {
+      "object[]": "list",
+      "string": "text"
+    },
+    "Knock.Management.ReusableRequest.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.ReusableRequest.TypeValue": {
+      "http_fetch": "httpFetch"
+    },
+    "Knock.Management.ReusableRequestRequest.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.ReusableRequestRequest.TypeValue": {
+      "http_fetch": "httpFetch"
+    },
+    "Knock.Management.ReusableRequestSettings.Headers": {
+      "object[]": "list",
+      "string": "text"
+    },
+    "Knock.Management.ReusableRequestSettings.Method": {
+      "delete": "delete",
+      "get": "get",
+      "patch": "patch",
+      "post": "post",
+      "put": "put"
+    },
+    "Knock.Management.ReusableRequestSettings.QueryParams": {
+      "object[]": "list",
+      "string": "text"
+    },
+    "Knock.Management.SendWindow.Day": {
+      "friday": "friday",
+      "monday": "monday",
+      "saturday": "saturday",
+      "sunday": "sunday",
+      "thursday": "thursday",
+      "tuesday": "tuesday",
+      "wednesday": "wednesday"
+    },
+    "Knock.Management.SendWindow.TypeValue": {
+      "do_not_send": "doNotSend",
+      "send": "send"
+    },
+    "Knock.Management.ShowWorkflowResponse.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.ShowWorkflowResponse.CreatedBy": {
+      "MemberUser": "memberUser",
+      "any": "any"
+    },
+    "Knock.Management.ShowWorkflowResponse.ExitCriteria.Event": {
+      "ExitCriteriaIntegrationSourceEvent": "exitCriteriaIntegrationSourceEvent",
+      "GoalCompletedEvent": "goalCompletedEvent",
+      "WorkflowWaitForEventAudienceEvent": "workflowWaitForEventAudienceEvent"
+    },
+    "Knock.Management.ShowWorkflowResponse.TriggerFrequency": {
+      "every_trigger": "everyTrigger",
+      "once_per_recipient": "oncePerRecipient",
+      "once_per_recipient_per_tenant": "oncePerRecipientPerTenant"
+    },
+    "Knock.Management.ShowWorkflowResponse.UpdatedBy": {
+      "MemberUser": "memberUser",
+      "any": "any"
+    },
+    "Knock.Management.SmsTemplate.Settings": {
+      "any": "any",
+      "object": "object"
+    },
+    "Knock.Management.SourceEventActionMapping.ActionType": {
+      "audiences_add_member": "audiencesAddMember",
+      "audiences_remove_member": "audiencesRemoveMember",
+      "objects_delete": "objectsDelete",
+      "objects_set": "objectsSet",
+      "objects_subscribe": "objectsSubscribe",
+      "objects_unsubscribe": "objectsUnsubscribe",
+      "tenants_delete": "tenantsDelete",
+      "tenants_set": "tenantsSet",
+      "users_delete": "usersDelete",
+      "users_identify": "usersIdentify",
+      "workflows_trigger": "workflowsTrigger"
+    },
+    "Knock.Management.SourceEventTrigger.EventType": {
+      "track": "track"
+    },
+    "Knock.Management.SourceEventTrigger.TypeValue": {
+      "source_event": "sourceEvent"
+    },
+    "Knock.Management.SourcePreprocessScript.Language": {
+      "javascript": "javascript"
+    },
+    "Knock.Management.SourceProviderResponse.DefaultActionMappings.ActionType": {
+      "audiences_add_member": "audiencesAddMember",
+      "audiences_remove_member": "audiencesRemoveMember",
+      "objects_delete": "objectsDelete",
+      "objects_set": "objectsSet",
+      "objects_subscribe": "objectsSubscribe",
+      "objects_unsubscribe": "objectsUnsubscribe",
+      "tenants_delete": "tenantsDelete",
+      "tenants_set": "tenantsSet",
+      "users_delete": "usersDelete",
+      "users_identify": "usersIdentify",
+      "workflows_trigger": "workflowsTrigger"
+    },
+    "Knock.Management.SourceProviderResponse.DefaultSettings.PreprocessingScript.Language": {
+      "javascript": "javascript"
+    },
+    "Knock.Management.SourceProviderResponse.Provider.Categories": {
+      "Analytics": "analytics",
+      "Billing": "billing",
+      "CRM": "crm",
+      "Communications": "communications",
+      "Ecommerce": "ecommerce",
+      "Identity": "identity",
+      "Infrastructure": "infrastructure"
+    },
+    "Knock.Management.SourceRehearseResponse.Status": {
+      "error": "error",
+      "ok": "ok"
+    },
+    "Knock.Management.SourceRequest.EnvironmentSettings.Mappings.ActionType": {
+      "audiences_add_member": "audiencesAddMember",
+      "audiences_remove_member": "audiencesRemoveMember",
+      "objects_delete": "objectsDelete",
+      "objects_set": "objectsSet",
+      "objects_subscribe": "objectsSubscribe",
+      "objects_unsubscribe": "objectsUnsubscribe",
+      "tenants_delete": "tenantsDelete",
+      "tenants_set": "tenantsSet",
+      "users_delete": "usersDelete",
+      "users_identify": "usersIdentify",
+      "workflows_trigger": "workflowsTrigger"
+    },
+    "Knock.Management.SourceStatusResponse.MappingsRequiringCommit.ActionType": {
+      "workflows_trigger": "workflowsTrigger"
+    },
+    "Knock.Management.SourceStatusResponse.MappingsRequiringCommit.Status": {
+      "deleted": "deleted",
+      "updated": "updated"
+    },
+    "Knock.Management.StaticAudience.TypeValue": {
+      "static": "static"
+    },
+    "Knock.Management.StaticAudienceRequest.TypeValue": {
+      "static": "static"
+    },
+    "Knock.Management.Translation.Format": {
+      "json": "json",
+      "po": "po"
+    },
+    "Knock.Management.TranslationRequest.Format": {
+      "json": "json",
+      "po": "po"
+    },
+    "Knock.Management.Variable.Owner": {
+      "system": "system",
+      "user": "user"
+    },
+    "Knock.Management.Variable.TypeValue": {
+      "public": "public",
+      "secret": "secret"
+    },
+    "Knock.Management.Warehouse.ConnectionStatus": {
+      "connected": "connected",
+      "connecting": "connecting",
+      "failed": "failed",
+      "key_not_installed": "keyNotInstalled",
+      "not_configured": "notConfigured",
+      "untested": "untested"
+    },
+    "Knock.Management.Warehouse.TypeValue": {
+      "bigquery": "bigquery",
+      "databricks": "databricks",
+      "postgres": "postgres",
+      "redshift": "redshift",
+      "snowflake": "snowflake"
+    },
+    "Knock.Management.WarehouseRequest.TypeValue": {
+      "bigquery": "bigquery",
+      "databricks": "databricks",
+      "postgres": "postgres",
+      "redshift": "redshift",
+      "snowflake": "snowflake"
+    },
+    "Knock.Management.WarehouseSync.LastFailure.Stage": {
+      "apply": "apply",
+      "extract": "extract",
+      "load": "load"
+    },
+    "Knock.Management.WarehouseSync.Status": {
+      "delivery_failed": "deliveryFailed",
+      "draft": "draft",
+      "live": "live",
+      "needs_attention": "needsAttention",
+      "paused": "paused",
+      "publishing": "publishing"
+    },
+    "Knock.Management.WarehouseSync.TargetType": {
+      "object": "object",
+      "static_audience_membership": "staticAudienceMembership",
+      "subscription": "subscription",
+      "tenant": "tenant",
+      "user": "user"
+    },
+    "Knock.Management.WarehouseSyncMapping.OnNull": {
+      "preserve": "preserve",
+      "set_null": "setNull"
+    },
+    "Knock.Management.WarehouseSyncRequest.TargetType": {
+      "object": "object",
+      "static_audience_membership": "staticAudienceMembership",
+      "subscription": "subscription",
+      "tenant": "tenant",
+      "user": "user"
+    },
+    "Knock.Management.WarehouseSyncRun.Error.Stage": {
+      "apply": "apply",
+      "extract": "extract",
+      "load": "load"
+    },
+    "Knock.Management.WarehouseSyncRun.Status": {
+      "completed": "completed",
+      "completed_with_errors": "completedWithErrors",
+      "did_not_finish": "didNotFinish",
+      "failed": "failed",
+      "running": "running",
+      "system_issue": "systemIssue"
+    },
+    "Knock.Management.WarehouseSyncSource.Mode": {
+      "relation": "relation",
+      "sql": "sql"
+    },
+    "Knock.Management.WebhookTemplate.Method": {
+      "delete": "delete",
+      "get": "get",
+      "patch": "patch",
+      "post": "post",
+      "put": "put"
+    },
+    "Knock.Management.WhoamiResponse.TypeValue": {
+      "oauth_context": "oauthContext",
+      "service_token": "serviceToken"
+    },
+    "Knock.Management.Workflow.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.Workflow.ExitCriteria.Event": {
+      "ExitCriteriaIntegrationSourceEvent": "exitCriteriaIntegrationSourceEvent",
+      "GoalCompletedEvent": "goalCompletedEvent",
+      "WorkflowWaitForEventAudienceEvent": "workflowWaitForEventAudienceEvent"
+    },
+    "Knock.Management.Workflow.TriggerFrequency": {
+      "every_trigger": "everyTrigger",
+      "once_per_recipient": "oncePerRecipient",
+      "once_per_recipient_per_tenant": "oncePerRecipientPerTenant"
+    },
+    "Knock.Management.WorkflowAIAgentStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowAIAgentStep.Settings.Model": {
+      "anthropic:claude-haiku-4-5": "anthropicClaudeHaiku45",
+      "anthropic:claude-opus-4-5": "anthropicClaudeOpus45",
+      "anthropic:claude-opus-4-6": "anthropicClaudeOpus46",
+      "anthropic:claude-opus-5": "anthropicClaudeOpus5",
+      "anthropic:claude-sonnet-4-5": "anthropicClaudeSonnet45",
+      "anthropic:claude-sonnet-4-6": "anthropicClaudeSonnet46",
+      "anthropic:claude-sonnet-5": "anthropicClaudeSonnet5",
+      "openai:gpt-5.2": "openaiGpt52",
+      "openai:gpt-5.2-chat-latest": "openaiGpt52ChatLatest",
+      "openai:gpt-5.2-pro": "openaiGpt52Pro",
+      "openai:gpt-5.6-luna": "openaiGpt56Luna",
+      "openai:gpt-5.6-sol": "openaiGpt56Sol",
+      "openai:gpt-5.6-terra": "openaiGpt56Terra"
+    },
+    "Knock.Management.WorkflowAIAgentStep.Settings.ResponseType": {
+      "json": "json",
+      "text": "text"
+    },
+    "Knock.Management.WorkflowAIAgentStep.TypeValue": {
+      "ai_agent": "aiAgent"
+    },
+    "Knock.Management.WorkflowBatchStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowBatchStep.Settings.BatchExecutionMode": {
+      "accumulate": "accumulate",
+      "flush_leading": "flushLeading"
+    },
+    "Knock.Management.WorkflowBatchStep.Settings.BatchOrder": {
+      "asc": "asc",
+      "desc": "desc"
+    },
+    "Knock.Management.WorkflowBatchStep.Settings.BatchWindow": {
+      "Duration": "duration",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowBatchStep.Settings.BatchWindowExtensionLimit": {
+      "Duration": "duration",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowBatchStep.Settings.BatchWindowType": {
+      "fixed": "fixed",
+      "sliding": "sliding"
+    },
+    "Knock.Management.WorkflowBatchStep.Settings.WorkflowVersionMode": {
+      "latest": "latest",
+      "pinned": "pinned"
+    },
+    "Knock.Management.WorkflowBatchStep.TypeValue": {
+      "batch": "batch"
+    },
+    "Knock.Management.WorkflowBranchStep.Branches.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowBranchStep.TypeValue": {
+      "branch": "branch"
+    },
+    "Knock.Management.WorkflowChatStep.ChannelOverrides": {
+      "ChatChannelSettings": "chatChannelSettings",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowChatStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowChatStep.TypeValue": {
+      "channel": "channel"
+    },
+    "Knock.Management.WorkflowDelayStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowDelayStep.Settings.DelayFor": {
+      "Duration": "duration",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowDelayStep.Settings.WorkflowVersionMode": {
+      "latest": "latest",
+      "pinned": "pinned"
+    },
+    "Knock.Management.WorkflowDelayStep.TypeValue": {
+      "delay": "delay"
+    },
+    "Knock.Management.WorkflowEmailStep.ChannelOverrides": {
+      "EmailChannelSettings": "emailChannelSettings",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowEmailStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowEmailStep.TypeValue": {
+      "channel": "channel"
+    },
+    "Knock.Management.WorkflowFetchStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowFetchStep.TypeValue": {
+      "http_fetch": "httpFetch"
+    },
+    "Knock.Management.WorkflowInAppFeedStep.ChannelOverrides": {
+      "InAppFeedChannelSettings": "inAppFeedChannelSettings",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowInAppFeedStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowInAppFeedStep.TypeValue": {
+      "channel": "channel"
+    },
+    "Knock.Management.WorkflowInAppGuideStep.ChannelType": {
+      "in_app_guide": "inAppGuide"
+    },
+    "Knock.Management.WorkflowInAppGuideStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowInAppGuideStep.TypeValue": {
+      "channel": "channel"
+    },
+    "Knock.Management.WorkflowPushStep.ChannelOverrides": {
+      "PushChannelSettings": "pushChannelSettings",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowPushStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowPushStep.TypeValue": {
+      "channel": "channel"
+    },
+    "Knock.Management.WorkflowRandomCohortStep.TypeValue": {
+      "random_cohort": "randomCohort"
+    },
+    "Knock.Management.WorkflowRequest.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowRequest.ExitCriteria.Event": {
+      "ExitCriteriaIntegrationSourceEvent": "exitCriteriaIntegrationSourceEvent",
+      "GoalCompletedEvent": "goalCompletedEvent",
+      "WorkflowWaitForEventAudienceEvent": "workflowWaitForEventAudienceEvent"
+    },
+    "Knock.Management.WorkflowRequest.TriggerFrequency": {
+      "every_trigger": "everyTrigger",
+      "once_per_recipient": "oncePerRecipient",
+      "once_per_recipient_per_tenant": "oncePerRecipientPerTenant"
+    },
+    "Knock.Management.WorkflowSmsStep.ChannelOverrides": {
+      "SmsChannelSettings": "smsChannelSettings",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowSmsStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowSmsStep.TypeValue": {
+      "channel": "channel"
+    },
+    "Knock.Management.WorkflowStep": {
+      "WorkflowAIAgentStep": "workflowAiAgentStep",
+      "WorkflowBatchStep": "workflowBatchStep",
+      "WorkflowBranchStep": "workflowBranchStep",
+      "WorkflowChatStep": "workflowChatStep",
+      "WorkflowDelayStep": "workflowDelayStep",
+      "WorkflowEmailStep": "workflowEmailStep",
+      "WorkflowFetchStep": "workflowFetchStep",
+      "WorkflowInAppFeedStep": "workflowInAppFeedStep",
+      "WorkflowInAppGuideStep": "workflowInAppGuideStep",
+      "WorkflowPushStep": "workflowPushStep",
+      "WorkflowRandomCohortStep": "workflowRandomCohortStep",
+      "WorkflowSmsStep": "workflowSmsStep",
+      "WorkflowThrottleStep": "workflowThrottleStep",
+      "WorkflowTriggerWorkflowStep": "workflowTriggerWorkflowStep",
+      "WorkflowUpdateAudienceStep": "workflowUpdateAudienceStep",
+      "WorkflowUpdateDataStep": "workflowUpdateDataStep",
+      "WorkflowUpdateObjectStep": "workflowUpdateObjectStep",
+      "WorkflowUpdateTenantStep": "workflowUpdateTenantStep",
+      "WorkflowUpdateUserStep": "workflowUpdateUserStep",
+      "WorkflowWaitForEventStep": "workflowWaitForEventStep",
+      "WorkflowWebhookStep": "workflowWebhookStep"
+    },
+    "Knock.Management.WorkflowThrottleStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowThrottleStep.Settings.ThrottleWindow": {
+      "Duration": "duration",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowThrottleStep.TypeValue": {
+      "throttle": "throttle"
+    },
+    "Knock.Management.WorkflowTriggerEvents": {
+      "AudienceTrigger": "audienceTrigger",
+      "SourceEventTrigger": "sourceEventTrigger"
+    },
+    "Knock.Management.WorkflowTriggerWorkflowStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowTriggerWorkflowStep.TypeValue": {
+      "trigger_workflow": "triggerWorkflow"
+    },
+    "Knock.Management.WorkflowUpdateAudienceStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowUpdateAudienceStep.Settings.Action": {
+      "add_to": "addTo",
+      "remove_from": "removeFrom"
+    },
+    "Knock.Management.WorkflowUpdateAudienceStep.TypeValue": {
+      "update_audience": "updateAudience"
+    },
+    "Knock.Management.WorkflowUpdateDataStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowUpdateDataStep.TypeValue": {
+      "update_data": "updateData"
+    },
+    "Knock.Management.WorkflowUpdateObjectStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowUpdateObjectStep.TypeValue": {
+      "update_object": "updateObject"
+    },
+    "Knock.Management.WorkflowUpdateTenantStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowUpdateTenantStep.Settings.RecipientMode": {
+      "current": "current",
+      "reference": "reference"
+    },
+    "Knock.Management.WorkflowUpdateTenantStep.TypeValue": {
+      "update_tenant": "updateTenant"
+    },
+    "Knock.Management.WorkflowUpdateUserStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowUpdateUserStep.Settings.RecipientMode": {
+      "current": "current",
+      "reference": "reference"
+    },
+    "Knock.Management.WorkflowUpdateUserStep.TypeValue": {
+      "update_user": "updateUser"
+    },
+    "Knock.Management.WorkflowWaitForEventAudienceEvent.EventKey": {
+      "enter": "enter",
+      "exit": "exit"
+    },
+    "Knock.Management.WorkflowWaitForEventAudienceEvent.EventType": {
+      "audience": "audience"
+    },
+    "Knock.Management.WorkflowWaitForEventIntegrationSourceEvent.EventType": {
+      "integration_source": "integrationSource"
+    },
+    "Knock.Management.WorkflowWaitForEventMessageEvent.EventKey": {
+      "archived": "archived",
+      "bounced": "bounced",
+      "complaint": "complaint",
+      "created": "created",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "read": "read",
+      "seen": "seen",
+      "sent": "sent",
+      "unarchived": "unarchived",
+      "undelivered": "undelivered",
+      "unread": "unread",
+      "unseen": "unseen"
+    },
+    "Knock.Management.WorkflowWaitForEventMessageEvent.EventType": {
+      "message": "message"
+    },
+    "Knock.Management.WorkflowWaitForEventMessageEvent.SourceType": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.Management.WorkflowWaitForEventRecipientEvent.EventType": {
+      "recipient": "recipient"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings": {
+      "object": "object",
+      "object 2": "object2",
+      "object 3": "object3",
+      "object 4": "object4",
+      "object 5": "object5"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object.ExpiresAfter": {
+      "Duration": "duration",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object.OnMatch": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object.OnTimeout": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object2.ExpiresAfter": {
+      "Duration": "duration",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object2.OnMatch": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object2.OnTimeout": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object3.ExpiresAfter": {
+      "Duration": "duration",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object3.OnMatch": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object3.OnTimeout": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object4.ExpiresAfter": {
+      "Duration": "duration",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object4.OnMatch": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object4.OnTimeout": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object5.ExpiresAfter": {
+      "Duration": "duration",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object5.OnMatch": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object5.OnTimeout": {
+      "continue": "continue",
+      "halt": "halt"
+    },
+    "Knock.Management.WorkflowWaitForEventStep.TypeValue": {
+      "wait_for_event": "waitForEvent"
+    },
+    "Knock.Management.WorkflowWaitForEventWorkflowEvent.EventKey": {
+      "completed": "completed",
+      "started": "started"
+    },
+    "Knock.Management.WorkflowWaitForEventWorkflowEvent.EventType": {
+      "workflow": "workflow"
+    },
+    "Knock.Management.WorkflowWebhookStep.Conditions": {
+      "ConditionGroup": "conditionGroup",
+      "any": "any"
+    },
+    "Knock.Management.WorkflowWebhookStep.TypeValue": {
+      "channel": "channel"
+    }
+  },
+  "nested": [
+    "Knock.Management.API.V1.ApiKeys.Exchange.Reply.CallAsFunction",
+    "Knock.Management.API.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery.TypeValue",
+    "Knock.Management.API.V1.Assets.Reply.Archive",
+    "Knock.Management.API.V1.Assets.Reply.List",
+    "Knock.Management.API.V1.Assets.Request.Create",
+    "Knock.Management.API.V1.Assets.Request.ListQuery",
+    "Knock.Management.API.V1.Assets.Uploads.Request.Create",
+    "Knock.Management.API.V1.Audiences.Discard.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Audiences.Discard.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Audiences.Reply.Archive",
+    "Knock.Management.API.V1.Audiences.Reply.List",
+    "Knock.Management.API.V1.Audiences.Reply.Upsert",
+    "Knock.Management.API.V1.Audiences.Request.ArchiveQuery",
+    "Knock.Management.API.V1.Audiences.Request.GetQuery",
+    "Knock.Management.API.V1.Audiences.Request.ListQuery",
+    "Knock.Management.API.V1.Audiences.Request.Upsert",
+    "Knock.Management.API.V1.Audiences.Request.UpsertQuery",
+    "Knock.Management.API.V1.Audiences.Unarchive.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Audiences.Unarchive.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Audiences.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Audiences.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Audiences.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.AuditLogs.Reply.List",
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery",
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.Action",
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.ActorId",
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.ResourceType",
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.ResourceType.Choice",
+    "Knock.Management.API.V1.AuditLogs.Request.ListQuery.ResourceType.List",
+    "Knock.Management.API.V1.Branches.Rebase.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Branches.Reply.List",
+    "Knock.Management.API.V1.Branches.Request.DeleteQuery",
+    "Knock.Management.API.V1.Branches.Request.GetQuery",
+    "Knock.Management.API.V1.Branches.Request.ListQuery",
+    "Knock.Management.API.V1.Branches.Request.UpdateQuery",
+    "Knock.Management.API.V1.Broadcasts.Cancel.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Broadcasts.Cancel.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Broadcasts.Reply.Archive",
+    "Knock.Management.API.V1.Broadcasts.Reply.List",
+    "Knock.Management.API.V1.Broadcasts.Reply.Upsert",
+    "Knock.Management.API.V1.Broadcasts.Request.ArchiveQuery",
+    "Knock.Management.API.V1.Broadcasts.Request.GetQuery",
+    "Knock.Management.API.V1.Broadcasts.Request.ListQuery",
+    "Knock.Management.API.V1.Broadcasts.Request.Upsert",
+    "Knock.Management.API.V1.Broadcasts.Request.UpsertQuery",
+    "Knock.Management.API.V1.Broadcasts.Run.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Broadcasts.Run.RequestValues.CallAsFunction.Recipient",
+    "Knock.Management.API.V1.Broadcasts.Run.RequestValues.CallAsFunction.Settings",
+    "Knock.Management.API.V1.Broadcasts.Run.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Broadcasts.Send.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Broadcasts.Send.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Broadcasts.Send.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Broadcasts.Unarchive.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Broadcasts.Unarchive.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Broadcasts.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Broadcasts.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Broadcasts.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.ChannelGroups.Reply.List",
+    "Knock.Management.API.V1.ChannelGroups.Reply.Upsert",
+    "Knock.Management.API.V1.ChannelGroups.Request.ListQuery",
+    "Knock.Management.API.V1.ChannelGroups.Request.Upsert",
+    "Knock.Management.API.V1.Channels.Reply.List",
+    "Knock.Management.API.V1.Channels.Request.ListQuery",
+    "Knock.Management.API.V1.Commits.Promote.Reply.CallAsFunctionId",
+    "Knock.Management.API.V1.Commits.Promote.Reply.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Commits.Promote.Reply.CallAsFunctionQuery.PromoteGroup",
+    "Knock.Management.API.V1.Commits.Promote.Reply.CallAsFunctionQuery.PromoteGroup.Actor",
+    "Knock.Management.API.V1.Commits.Promote.Reply.CallAsFunctionQuery.PromoteGroup.SourceType",
+    "Knock.Management.API.V1.Commits.Promote.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Commits.Promote.RequestValues.CallAsFunctionQuery.ResourceType",
+    "Knock.Management.API.V1.Commits.Promote.RequestValues.CallAsFunctionQuery.ResourceType.Choice",
+    "Knock.Management.API.V1.Commits.Promote.RequestValues.CallAsFunctionQuery.ResourceType.List",
+    "Knock.Management.API.V1.Commits.Reply.Commit",
+    "Knock.Management.API.V1.Commits.Reply.List",
+    "Knock.Management.API.V1.Commits.Request.CommitQuery",
+    "Knock.Management.API.V1.Commits.Request.CommitQuery.ResourceType",
+    "Knock.Management.API.V1.Commits.Request.CommitQuery.ResourceType.Choice",
+    "Knock.Management.API.V1.Commits.Request.CommitQuery.ResourceType.List",
+    "Knock.Management.API.V1.Commits.Request.ListQuery",
+    "Knock.Management.API.V1.Commits.Request.ListQuery.ResourceType",
+    "Knock.Management.API.V1.Commits.Request.ListQuery.ResourceType.Choice",
+    "Knock.Management.API.V1.Commits.Request.ListQuery.ResourceType.List",
+    "Knock.Management.API.V1.Commits.Revert.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Commits.Revert.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.EmailLayouts.Default.Reply.Set",
+    "Knock.Management.API.V1.EmailLayouts.Default.Request.SetQuery",
+    "Knock.Management.API.V1.EmailLayouts.Discard.Reply.CallAsFunction",
+    "Knock.Management.API.V1.EmailLayouts.Discard.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.EmailLayouts.Preview.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Actor",
+    "Knock.Management.API.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Workflow",
+    "Knock.Management.API.V1.EmailLayouts.Preview.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.EmailLayouts.Reply.Archive",
+    "Knock.Management.API.V1.EmailLayouts.Reply.List",
+    "Knock.Management.API.V1.EmailLayouts.Reply.Upsert",
+    "Knock.Management.API.V1.EmailLayouts.Request.ArchiveQuery",
+    "Knock.Management.API.V1.EmailLayouts.Request.GetQuery",
+    "Knock.Management.API.V1.EmailLayouts.Request.ListQuery",
+    "Knock.Management.API.V1.EmailLayouts.Request.Upsert",
+    "Knock.Management.API.V1.EmailLayouts.Request.UpsertQuery",
+    "Knock.Management.API.V1.EmailLayouts.Unarchive.Reply.CallAsFunction",
+    "Knock.Management.API.V1.EmailLayouts.Unarchive.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.EmailLayouts.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.EmailLayouts.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.EmailLayouts.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Environments.Defaults.Request.Upsert",
+    "Knock.Management.API.V1.Environments.Reply.List",
+    "Knock.Management.API.V1.Environments.Request.Create",
+    "Knock.Management.API.V1.Environments.Request.ListQuery",
+    "Knock.Management.API.V1.Environments.Request.Update",
+    "Knock.Management.API.V1.Feedback.Reply.Create",
+    "Knock.Management.API.V1.Feedback.Request.Create",
+    "Knock.Management.API.V1.Feedback.Request.Create.Context",
+    "Knock.Management.API.V1.Goals.Attachments.Reply.Attach",
+    "Knock.Management.API.V1.Goals.Attachments.Reply.Detach",
+    "Knock.Management.API.V1.Goals.Attachments.Reply.List",
+    "Knock.Management.API.V1.Goals.Attachments.Request.Attach",
+    "Knock.Management.API.V1.Goals.Attachments.Request.AttachQuery",
+    "Knock.Management.API.V1.Goals.Attachments.Request.DetachQuery",
+    "Knock.Management.API.V1.Goals.Attachments.Request.ListQuery",
+    "Knock.Management.API.V1.Goals.Reply.Archive",
+    "Knock.Management.API.V1.Goals.Reply.Clone",
+    "Knock.Management.API.V1.Goals.Reply.List",
+    "Knock.Management.API.V1.Goals.Reply.Upsert",
+    "Knock.Management.API.V1.Goals.Request.ArchiveQuery",
+    "Knock.Management.API.V1.Goals.Request.Clone",
+    "Knock.Management.API.V1.Goals.Request.CloneQuery",
+    "Knock.Management.API.V1.Goals.Request.GetQuery",
+    "Knock.Management.API.V1.Goals.Request.ListQuery",
+    "Knock.Management.API.V1.Goals.Request.Upsert",
+    "Knock.Management.API.V1.Goals.Request.UpsertQuery",
+    "Knock.Management.API.V1.Goals.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Goals.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Goals.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.GuideGroups.Reply.List",
+    "Knock.Management.API.V1.GuideGroups.Reply.Update",
+    "Knock.Management.API.V1.GuideGroups.Request.GetQuery",
+    "Knock.Management.API.V1.GuideGroups.Request.ListQuery",
+    "Knock.Management.API.V1.GuideGroups.Request.Update",
+    "Knock.Management.API.V1.GuideGroups.Request.UpdateQuery",
+    "Knock.Management.API.V1.Guides.Activate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Guides.Activate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Guides.Discard.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Guides.Discard.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Guides.Reply.Archive",
+    "Knock.Management.API.V1.Guides.Reply.List",
+    "Knock.Management.API.V1.Guides.Reply.Upsert",
+    "Knock.Management.API.V1.Guides.Request.ArchiveQuery",
+    "Knock.Management.API.V1.Guides.Request.GetQuery",
+    "Knock.Management.API.V1.Guides.Request.ListQuery",
+    "Knock.Management.API.V1.Guides.Request.Upsert",
+    "Knock.Management.API.V1.Guides.Request.UpsertQuery",
+    "Knock.Management.API.V1.Guides.Unarchive.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Guides.Unarchive.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Guides.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Guides.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Guides.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.HeadlessAccounts.Claim.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.HeadlessAccounts.Request.Create",
+    "Knock.Management.API.V1.HeadlessAccounts.Request.Create.ProofOfWork",
+    "Knock.Management.API.V1.Members.Reply.List",
+    "Knock.Management.API.V1.Members.Request.ListQuery",
+    "Knock.Management.API.V1.MessageTypes.Reply.List",
+    "Knock.Management.API.V1.MessageTypes.Reply.Upsert",
+    "Knock.Management.API.V1.MessageTypes.Request.GetQuery",
+    "Knock.Management.API.V1.MessageTypes.Request.ListQuery",
+    "Knock.Management.API.V1.MessageTypes.Request.Upsert",
+    "Knock.Management.API.V1.MessageTypes.Request.UpsertQuery",
+    "Knock.Management.API.V1.MessageTypes.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.MessageTypes.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.MessageTypes.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Partials.Discard.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Partials.Discard.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Partials.Preview.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Partials.Preview.RequestValues.CallAsFunction.Layout",
+    "Knock.Management.API.V1.Partials.Preview.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Partials.Reply.Archive",
+    "Knock.Management.API.V1.Partials.Reply.List",
+    "Knock.Management.API.V1.Partials.Reply.Upsert",
+    "Knock.Management.API.V1.Partials.Request.ArchiveQuery",
+    "Knock.Management.API.V1.Partials.Request.GetQuery",
+    "Knock.Management.API.V1.Partials.Request.ListQuery",
+    "Knock.Management.API.V1.Partials.Request.Upsert",
+    "Knock.Management.API.V1.Partials.Request.UpsertQuery",
+    "Knock.Management.API.V1.Partials.Unarchive.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Partials.Unarchive.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Partials.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Partials.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Partials.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.PreferenceCategories.Reply.Upsert",
+    "Knock.Management.API.V1.PreferenceCenter.Reply.Get",
+    "Knock.Management.API.V1.PreferenceCenter.Reply.Upsert",
+    "Knock.Management.API.V1.PreferenceCenter.Request.GetQuery",
+    "Knock.Management.API.V1.PreferenceCenter.Request.Upsert",
+    "Knock.Management.API.V1.PreferenceCenter.Request.UpsertQuery",
+    "Knock.Management.API.V1.PreferenceCenter.Reset.Reply.CallAsFunction",
+    "Knock.Management.API.V1.PreferenceCenter.Reset.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.ReusableRequests.Discard.Reply.CallAsFunction",
+    "Knock.Management.API.V1.ReusableRequests.Discard.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.ReusableRequests.Reply.Archive",
+    "Knock.Management.API.V1.ReusableRequests.Reply.List",
+    "Knock.Management.API.V1.ReusableRequests.Reply.Upsert",
+    "Knock.Management.API.V1.ReusableRequests.Request.ArchiveQuery",
+    "Knock.Management.API.V1.ReusableRequests.Request.GetQuery",
+    "Knock.Management.API.V1.ReusableRequests.Request.ListQuery",
+    "Knock.Management.API.V1.ReusableRequests.Request.Upsert",
+    "Knock.Management.API.V1.ReusableRequests.Request.UpsertQuery",
+    "Knock.Management.API.V1.ReusableRequests.Unarchive.Reply.CallAsFunction",
+    "Knock.Management.API.V1.ReusableRequests.Unarchive.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.ReusableRequests.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.ReusableRequests.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.ReusableRequests.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Schemas.Reply.Get",
+    "Knock.Management.API.V1.Schemas.Reply.List",
+    "Knock.Management.API.V1.Schemas.Reply.Upsert",
+    "Knock.Management.API.V1.Schemas.Request.GetQuery",
+    "Knock.Management.API.V1.Schemas.Request.ListQuery",
+    "Knock.Management.API.V1.Schemas.Request.Upsert",
+    "Knock.Management.API.V1.Schemas.Request.UpsertQuery",
+    "Knock.Management.API.V1.Schemas.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Schemas.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.SourceProviders.Request.GetQuery",
+    "Knock.Management.API.V1.SourceProviders.Request.GetQuery.Include",
+    "Knock.Management.API.V1.Sources.Events.Request.ListQuery",
+    "Knock.Management.API.V1.Sources.Logs.Request.ListQuery",
+    "Knock.Management.API.V1.Sources.Reply.Upsert",
+    "Knock.Management.API.V1.Sources.Request.DeleteQuery",
+    "Knock.Management.API.V1.Sources.Request.GetQuery",
+    "Knock.Management.API.V1.Sources.Request.ListQuery",
+    "Knock.Management.API.V1.Sources.Request.Rehearse",
+    "Knock.Management.API.V1.Sources.Request.RehearseQuery",
+    "Knock.Management.API.V1.Sources.Request.Upsert",
+    "Knock.Management.API.V1.Sources.Request.UpsertQuery",
+    "Knock.Management.API.V1.Sources.Status.Request.GetQuery",
+    "Knock.Management.API.V1.Tags.Reply.Upsert",
+    "Knock.Management.API.V1.Tags.Request.Upsert",
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunction.Actor",
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunction.ChannelType",
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunction.Layout",
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunction.Template",
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunction.Workflow",
+    "Knock.Management.API.V1.Templates.Preview.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Translations.Discard.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Translations.Discard.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Translations.Discard.RequestValues.CallAsFunctionQuery.Format",
+    "Knock.Management.API.V1.Translations.Reply.Archive",
+    "Knock.Management.API.V1.Translations.Reply.Get",
+    "Knock.Management.API.V1.Translations.Reply.List",
+    "Knock.Management.API.V1.Translations.Reply.Upsert",
+    "Knock.Management.API.V1.Translations.Request.ArchiveQuery",
+    "Knock.Management.API.V1.Translations.Request.GetQuery",
+    "Knock.Management.API.V1.Translations.Request.GetQuery.Format",
+    "Knock.Management.API.V1.Translations.Request.ListQuery",
+    "Knock.Management.API.V1.Translations.Request.ListQuery.Format",
+    "Knock.Management.API.V1.Translations.Request.Upsert",
+    "Knock.Management.API.V1.Translations.Request.UpsertQuery",
+    "Knock.Management.API.V1.Translations.Request.UpsertQuery.Format",
+    "Knock.Management.API.V1.Translations.Unarchive.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery.Format",
+    "Knock.Management.API.V1.Translations.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Translations.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Translations.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Variables.Reply.List",
+    "Knock.Management.API.V1.Variables.Request.DeleteQuery",
+    "Knock.Management.API.V1.Variables.Request.ListQuery",
+    "Knock.Management.API.V1.Variables.Request.ListQuery.TypeValue",
+    "Knock.Management.API.V1.Variables.Request.Upsert",
+    "Knock.Management.API.V1.Variables.Request.Upsert.TypeValue",
+    "Knock.Management.API.V1.WarehouseSyncs.Reply.Archive",
+    "Knock.Management.API.V1.WarehouseSyncs.Reply.List",
+    "Knock.Management.API.V1.WarehouseSyncs.Reply.Upsert",
+    "Knock.Management.API.V1.WarehouseSyncs.Request.ArchiveQuery",
+    "Knock.Management.API.V1.WarehouseSyncs.Request.GetQuery",
+    "Knock.Management.API.V1.WarehouseSyncs.Request.ListQuery",
+    "Knock.Management.API.V1.WarehouseSyncs.Request.Upsert",
+    "Knock.Management.API.V1.WarehouseSyncs.Request.UpsertQuery",
+    "Knock.Management.API.V1.WarehouseSyncs.RetryDelivery.Reply.CallAsFunction",
+    "Knock.Management.API.V1.WarehouseSyncs.RetryDelivery.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.WarehouseSyncs.Run.Reply.CallAsFunction",
+    "Knock.Management.API.V1.WarehouseSyncs.Run.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.WarehouseSyncs.Runs.Reply.List",
+    "Knock.Management.API.V1.WarehouseSyncs.Runs.Request.ListQuery",
+    "Knock.Management.API.V1.WarehouseSyncs.Settings.Reply.Update",
+    "Knock.Management.API.V1.WarehouseSyncs.Settings.Request.Update",
+    "Knock.Management.API.V1.WarehouseSyncs.Settings.Request.UpdateQuery",
+    "Knock.Management.API.V1.WarehouseSyncs.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Warehouses.Reply.Archive",
+    "Knock.Management.API.V1.Warehouses.Reply.List",
+    "Knock.Management.API.V1.Warehouses.Reply.Upsert",
+    "Knock.Management.API.V1.Warehouses.Request.ArchiveQuery",
+    "Knock.Management.API.V1.Warehouses.Request.GetQuery",
+    "Knock.Management.API.V1.Warehouses.Request.ListQuery",
+    "Knock.Management.API.V1.Warehouses.Request.Upsert",
+    "Knock.Management.API.V1.Warehouses.Request.UpsertQuery",
+    "Knock.Management.API.V1.Warehouses.Test.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Warehouses.Test.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Webhooks.Reply.Archive",
+    "Knock.Management.API.V1.Webhooks.Reply.Create",
+    "Knock.Management.API.V1.Webhooks.Reply.List",
+    "Knock.Management.API.V1.Webhooks.Reply.Update",
+    "Knock.Management.API.V1.Webhooks.Request.ArchiveQuery",
+    "Knock.Management.API.V1.Webhooks.Request.Create",
+    "Knock.Management.API.V1.Webhooks.Request.CreateQuery",
+    "Knock.Management.API.V1.Webhooks.Request.GetQuery",
+    "Knock.Management.API.V1.Webhooks.Request.ListQuery",
+    "Knock.Management.API.V1.Webhooks.Request.Update",
+    "Knock.Management.API.V1.Webhooks.Request.UpdateQuery",
+    "Knock.Management.API.V1.Workflows.Activate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Workflows.Activate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Workflows.Activate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Workflows.Discard.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Workflows.Discard.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Workflows.Reply.Archive",
+    "Knock.Management.API.V1.Workflows.Reply.List",
+    "Knock.Management.API.V1.Workflows.Reply.Upsert",
+    "Knock.Management.API.V1.Workflows.Request.ArchiveQuery",
+    "Knock.Management.API.V1.Workflows.Request.GetQuery",
+    "Knock.Management.API.V1.Workflows.Request.ListQuery",
+    "Knock.Management.API.V1.Workflows.Request.Upsert",
+    "Knock.Management.API.V1.Workflows.Request.UpsertQuery",
+    "Knock.Management.API.V1.Workflows.Run.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Workflows.Run.RequestValues.CallAsFunction.Actor",
+    "Knock.Management.API.V1.Workflows.Run.RequestValues.CallAsFunction.Recipients",
+    "Knock.Management.API.V1.Workflows.Run.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Workflows.Steps.Request.PreviewTemplate",
+    "Knock.Management.API.V1.Workflows.Steps.Request.PreviewTemplate.Actor",
+    "Knock.Management.API.V1.Workflows.Steps.Request.PreviewTemplateQuery",
+    "Knock.Management.API.V1.Workflows.Unarchive.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Workflows.Unarchive.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.API.V1.Workflows.Validate.Reply.CallAsFunction",
+    "Knock.Management.API.V1.Workflows.Validate.RequestValues.CallAsFunction",
+    "Knock.Management.API.V1.Workflows.Validate.RequestValues.CallAsFunctionQuery",
+    "Knock.Management.AudienceCondition.Operator",
+    "Knock.Management.AudienceTrigger.AudienceActionType",
+    "Knock.Management.AudienceTrigger.TypeValue",
+    "Knock.Management.AuditLog.Actor",
+    "Knock.Management.AuditLog.Location",
+    "Knock.Management.AuditLog.RequestSource",
+    "Knock.Management.AuditLog.Resource",
+    "Knock.Management.AuditLog.Resource.TypeValue",
+    "Knock.Management.BillingCreditBlock.Status",
+    "Knock.Management.BillingSummary.Plan",
+    "Knock.Management.BillingSummary.Plan.TypeValue",
+    "Knock.Management.BillingUsageRecord.QuantityType",
+    "Knock.Management.Broadcast.Settings",
+    "Knock.Management.Broadcast.Status",
+    "Knock.Management.Broadcast.Steps",
+    "Knock.Management.BroadcastRequest.Settings",
+    "Knock.Management.BroadcastRequest.Steps",
+    "Knock.Management.Channel.TypeValue",
+    "Knock.Management.Channel.Visibility",
+    "Knock.Management.Channel.VisibleIn",
+    "Knock.Management.ChannelEnvironmentSettings.Conditions",
+    "Knock.Management.ChannelGroup.ChannelType",
+    "Knock.Management.ChannelGroup.Operator",
+    "Knock.Management.ChannelGroup.Source",
+    "Knock.Management.ChannelGroup.VisibleIn",
+    "Knock.Management.ChannelGroupRequest.ChannelType",
+    "Knock.Management.ChannelGroupRequest.Operator",
+    "Knock.Management.ChannelGroupRequest.VisibleIn",
+    "Knock.Management.ChannelGroupRule.Operator",
+    "Knock.Management.ChannelGroupRule.RuleType",
+    "Knock.Management.ChannelGroupRuleRequest.Operator",
+    "Knock.Management.ChannelGroupRuleRequest.RuleType",
+    "Knock.Management.ChannelProvider.ChannelType",
+    "Knock.Management.ChannelProviderSetting.TypeValue",
+    "Knock.Management.ChatTemplate.Settings",
+    "Knock.Management.Commit.Author",
+    "Knock.Management.Commit.Resource",
+    "Knock.Management.Commit.Resource.TypeValue",
+    "Knock.Management.Condition.Operator",
+    "Knock.Management.ConditionGroupAnyMatch.Any",
+    "Knock.Management.DelayTimeWindow.Day",
+    "Knock.Management.DelayTimeWindow.TypeValue",
+    "Knock.Management.Duration.Unit",
+    "Knock.Management.DynamicAudience.Segments",
+    "Knock.Management.DynamicAudience.TypeValue",
+    "Knock.Management.DynamicAudienceRequest.Segments",
+    "Knock.Management.DynamicAudienceRequest.TypeValue",
+    "Knock.Management.EmailButtonSetBlock.LayoutAttrs",
+    "Knock.Management.EmailButtonSetBlock.LayoutAttrs.HorizontalAlign",
+    "Knock.Management.EmailButtonSetBlock.TypeValue",
+    "Knock.Management.EmailButtonSetBlockButton.SizeAttrs",
+    "Knock.Management.EmailButtonSetBlockButton.SizeAttrs.Size",
+    "Knock.Management.EmailButtonSetBlockButton.StyleAttrs",
+    "Knock.Management.EmailButtonSetBlockButton.Variant",
+    "Knock.Management.EmailDividerBlock.LayoutAttrs",
+    "Knock.Management.EmailDividerBlock.TypeValue",
+    "Knock.Management.EmailHtmlBlock.LayoutAttrs",
+    "Knock.Management.EmailHtmlBlock.TypeValue",
+    "Knock.Management.EmailImageBlock.LayoutAttrs",
+    "Knock.Management.EmailImageBlock.LayoutAttrs.HorizontalAlign",
+    "Knock.Management.EmailImageBlock.StyleAttrs",
+    "Knock.Management.EmailImageBlock.TypeValue",
+    "Knock.Management.EmailLayout.FooterLinks",
+    "Knock.Management.EmailLayoutRequest.FooterLinks",
+    "Knock.Management.EmailMarkdownBlock.LayoutAttrs",
+    "Knock.Management.EmailMarkdownBlock.TypeValue",
+    "Knock.Management.EmailPartialBlock.LayoutAttrs",
+    "Knock.Management.EmailPartialBlock.TypeValue",
+    "Knock.Management.EmailTemplate.Settings",
+    "Knock.Management.EmailTemplate.VisualBlocks",
+    "Knock.Management.EmailTemplate.VisualBlocks.List",
+    "Knock.Management.Environment.Owner",
+    "Knock.Management.Environment.Visibility",
+    "Knock.Management.EnvironmentDefaultsPreferenceSet.CommercialSubscribed",
+    "Knock.Management.ExitCriteriaIntegrationSourceEvent.EventType",
+    "Knock.Management.GoalCompletedEvent.EventType",
+    "Knock.Management.GoalCondition.Event",
+    "Knock.Management.GoalResourceAttachment.ResourceType",
+    "Knock.Management.Guide.GuideAudienceConditions",
+    "Knock.Management.Guide.TargetPropertyConditions",
+    "Knock.Management.GuideActivationParams.GuideBooleanActivationParams",
+    "Knock.Management.GuideActivationParams.GuideScheduledActivationParams",
+    "Knock.Management.GuideActivationUrlPattern.Directive",
+    "Knock.Management.GuideActivationUrlRule.Directive",
+    "Knock.Management.GuideActivationUrlRule.Operator",
+    "Knock.Management.GuideActivationUrlRule.Variable",
+    "Knock.Management.GuideGroup.DisplayInterval",
+    "Knock.Management.GuideGroupDisplayInterval.Unit",
+    "Knock.Management.GuideGroupRequest.DisplayInterval",
+    "Knock.Management.GuideRequest.GuideAudienceConditions",
+    "Knock.Management.GuideRequest.TargetPropertyConditions",
+    "Knock.Management.HeadlessAccount.Status",
+    "Knock.Management.HeadlessAccountChallenge.Algorithm",
+    "Knock.Management.HeadlessAccountStatus.Status",
+    "Knock.Management.HeadlessAccountStatus.UsageLimits",
+    "Knock.Management.InAppFeedTemplate.ActionButtons",
+    "Knock.Management.ItemSchema.ItemType",
+    "Knock.Management.Member.Role",
+    "Knock.Management.MessageType.Owner",
+    "Knock.Management.MessageTypeBooleanField.Settings",
+    "Knock.Management.MessageTypeBooleanField.TypeValue",
+    "Knock.Management.MessageTypeButtonField.Settings",
+    "Knock.Management.MessageTypeButtonField.TypeValue",
+    "Knock.Management.MessageTypeColorField.Settings",
+    "Knock.Management.MessageTypeColorField.TypeValue",
+    "Knock.Management.MessageTypeImageField.Settings",
+    "Knock.Management.MessageTypeImageField.TypeValue",
+    "Knock.Management.MessageTypeJsonField.Settings",
+    "Knock.Management.MessageTypeJsonField.TypeValue",
+    "Knock.Management.MessageTypeListField.Settings",
+    "Knock.Management.MessageTypeListField.TypeValue",
+    "Knock.Management.MessageTypeMarkdownField.Settings",
+    "Knock.Management.MessageTypeMarkdownField.TypeValue",
+    "Knock.Management.MessageTypeMultiSelectField.Settings",
+    "Knock.Management.MessageTypeMultiSelectField.Settings.Options",
+    "Knock.Management.MessageTypeMultiSelectField.TypeValue",
+    "Knock.Management.MessageTypeNumberField.Settings",
+    "Knock.Management.MessageTypeNumberField.TypeValue",
+    "Knock.Management.MessageTypeSelectField.Settings",
+    "Knock.Management.MessageTypeSelectField.Settings.Options",
+    "Knock.Management.MessageTypeSelectField.TypeValue",
+    "Knock.Management.MessageTypeTextField.Settings",
+    "Knock.Management.MessageTypeTextField.TypeValue",
+    "Knock.Management.MessageTypeTextareaField.Settings",
+    "Knock.Management.MessageTypeTextareaField.TypeValue",
+    "Knock.Management.MessageTypeUrlField.Settings",
+    "Knock.Management.MessageTypeUrlField.TypeValue",
+    "Knock.Management.MessageTypeVariant.Fields",
+    "Knock.Management.Partial.InputSchema",
+    "Knock.Management.Partial.TypeValue",
+    "Knock.Management.PartialRequest.InputSchema",
+    "Knock.Management.PartialRequest.TypeValue",
+    "Knock.Management.PreviewEmailLayoutResponse.Errors",
+    "Knock.Management.PreviewEmailLayoutResponse.Layout",
+    "Knock.Management.PreviewEmailLayoutResponse.Result",
+    "Knock.Management.PreviewPartialResponse.Errors",
+    "Knock.Management.PreviewPartialResponse.Result",
+    "Knock.Management.PreviewPartialResponse.TypeValue",
+    "Knock.Management.PreviewTemplateResponse.ContentType",
+    "Knock.Management.PreviewTemplateResponse.Errors",
+    "Knock.Management.PreviewTemplateResponse.Result",
+    "Knock.Management.PreviewTemplateResponse.Template",
+    "Knock.Management.PreviewWorkflowTemplateResponse.ContentType",
+    "Knock.Management.PreviewWorkflowTemplateResponse.Result",
+    "Knock.Management.PreviewWorkflowTemplateResponse.Template",
+    "Knock.Management.PromoteGroup.Actor",
+    "Knock.Management.PromoteGroup.SourceType",
+    "Knock.Management.PushTemplate.Settings",
+    "Knock.Management.PushTemplate.Settings.DeliveryType",
+    "Knock.Management.RecipientReference.ObjectRecipientReference",
+    "Knock.Management.RequestTemplate.Headers",
+    "Knock.Management.RequestTemplate.Headers.List",
+    "Knock.Management.RequestTemplate.Method",
+    "Knock.Management.RequestTemplate.QueryParams",
+    "Knock.Management.RequestTemplate.QueryParams.List",
+    "Knock.Management.ReusableRequest.Conditions",
+    "Knock.Management.ReusableRequest.TypeValue",
+    "Knock.Management.ReusableRequestRequest.Conditions",
+    "Knock.Management.ReusableRequestRequest.TypeValue",
+    "Knock.Management.ReusableRequestSettings.Headers",
+    "Knock.Management.ReusableRequestSettings.Headers.List",
+    "Knock.Management.ReusableRequestSettings.Method",
+    "Knock.Management.ReusableRequestSettings.QueryParams",
+    "Knock.Management.ReusableRequestSettings.QueryParams.List",
+    "Knock.Management.SendWindow.Day",
+    "Knock.Management.SendWindow.TypeValue",
+    "Knock.Management.ShowWorkflowResponse.Conditions",
+    "Knock.Management.ShowWorkflowResponse.CreatedBy",
+    "Knock.Management.ShowWorkflowResponse.ExitCriteria",
+    "Knock.Management.ShowWorkflowResponse.ExitCriteria.Event",
+    "Knock.Management.ShowWorkflowResponse.Settings",
+    "Knock.Management.ShowWorkflowResponse.TriggerFrequency",
+    "Knock.Management.ShowWorkflowResponse.UpdatedBy",
+    "Knock.Management.SmsTemplate.Settings",
+    "Knock.Management.SmsTemplate.Settings.Object",
+    "Knock.Management.SourceEnvironmentSettings.Settings",
+    "Knock.Management.SourceEventActionMapping.ActionType",
+    "Knock.Management.SourceEventTrigger.EventType",
+    "Knock.Management.SourceEventTrigger.TypeValue",
+    "Knock.Management.SourcePreprocessScript.Language",
+    "Knock.Management.SourceProviderResponse.DefaultActionMappings",
+    "Knock.Management.SourceProviderResponse.DefaultActionMappings.ActionType",
+    "Knock.Management.SourceProviderResponse.DefaultSettings",
+    "Knock.Management.SourceProviderResponse.DefaultSettings.PreprocessingScript",
+    "Knock.Management.SourceProviderResponse.DefaultSettings.PreprocessingScript.Language",
+    "Knock.Management.SourceProviderResponse.ExamplePayloads",
+    "Knock.Management.SourceProviderResponse.Provider",
+    "Knock.Management.SourceProviderResponse.Provider.Branding",
+    "Knock.Management.SourceProviderResponse.Provider.Branding.Colors",
+    "Knock.Management.SourceProviderResponse.Provider.Branding.WordmarkImages",
+    "Knock.Management.SourceProviderResponse.Provider.Categories",
+    "Knock.Management.SourceProvidersResponse.Entries",
+    "Knock.Management.SourceProvidersResponse.Entries.Provider",
+    "Knock.Management.SourceRehearseResponse.Errors",
+    "Knock.Management.SourceRehearseResponse.Status",
+    "Knock.Management.SourceRequest.EnvironmentSettings",
+    "Knock.Management.SourceRequest.EnvironmentSettings.Mappings",
+    "Knock.Management.SourceRequest.EnvironmentSettings.Mappings.ActionType",
+    "Knock.Management.SourceRequest.EnvironmentSettings.Settings",
+    "Knock.Management.SourceStatusResponse.MappingsRequiringCommit",
+    "Knock.Management.SourceStatusResponse.MappingsRequiringCommit.ActionType",
+    "Knock.Management.SourceStatusResponse.MappingsRequiringCommit.Status",
+    "Knock.Management.SourcesResponse.Entries",
+    "Knock.Management.StaticAudience.TypeValue",
+    "Knock.Management.StaticAudienceRequest.TypeValue",
+    "Knock.Management.Translation.Format",
+    "Knock.Management.TranslationRequest.Format",
+    "Knock.Management.Variable.Owner",
+    "Knock.Management.Variable.TypeValue",
+    "Knock.Management.Warehouse.ConnectionStatus",
+    "Knock.Management.Warehouse.TypeValue",
+    "Knock.Management.WarehouseRequest.TypeValue",
+    "Knock.Management.WarehouseSync.LastFailure",
+    "Knock.Management.WarehouseSync.LastFailure.Stage",
+    "Knock.Management.WarehouseSync.Status",
+    "Knock.Management.WarehouseSync.TargetType",
+    "Knock.Management.WarehouseSyncMapping.OnNull",
+    "Knock.Management.WarehouseSyncRequest.TargetType",
+    "Knock.Management.WarehouseSyncRun.Error",
+    "Knock.Management.WarehouseSyncRun.Error.Stage",
+    "Knock.Management.WarehouseSyncRun.Status",
+    "Knock.Management.WarehouseSyncSource.Mode",
+    "Knock.Management.WebhookTemplate.Headers",
+    "Knock.Management.WebhookTemplate.Method",
+    "Knock.Management.WebhookTemplate.QueryParams",
+    "Knock.Management.WhoamiResponse.AccountFeatures",
+    "Knock.Management.WhoamiResponse.TypeValue",
+    "Knock.Management.Workflow.Conditions",
+    "Knock.Management.Workflow.ExitCriteria",
+    "Knock.Management.Workflow.ExitCriteria.Event",
+    "Knock.Management.Workflow.Settings",
+    "Knock.Management.Workflow.TriggerFrequency",
+    "Knock.Management.WorkflowAIAgentStep.Conditions",
+    "Knock.Management.WorkflowAIAgentStep.Settings",
+    "Knock.Management.WorkflowAIAgentStep.Settings.Model",
+    "Knock.Management.WorkflowAIAgentStep.Settings.ResponseType",
+    "Knock.Management.WorkflowAIAgentStep.TypeValue",
+    "Knock.Management.WorkflowBatchStep.Conditions",
+    "Knock.Management.WorkflowBatchStep.Settings",
+    "Knock.Management.WorkflowBatchStep.Settings.BatchExecutionMode",
+    "Knock.Management.WorkflowBatchStep.Settings.BatchOrder",
+    "Knock.Management.WorkflowBatchStep.Settings.BatchWindow",
+    "Knock.Management.WorkflowBatchStep.Settings.BatchWindowExtensionLimit",
+    "Knock.Management.WorkflowBatchStep.Settings.BatchWindowType",
+    "Knock.Management.WorkflowBatchStep.Settings.WorkflowVersionMode",
+    "Knock.Management.WorkflowBatchStep.TypeValue",
+    "Knock.Management.WorkflowBranchStep.Branches",
+    "Knock.Management.WorkflowBranchStep.Branches.Conditions",
+    "Knock.Management.WorkflowBranchStep.TypeValue",
+    "Knock.Management.WorkflowChatStep.ChannelOverrides",
+    "Knock.Management.WorkflowChatStep.Conditions",
+    "Knock.Management.WorkflowChatStep.TypeValue",
+    "Knock.Management.WorkflowDelayStep.Conditions",
+    "Knock.Management.WorkflowDelayStep.Settings",
+    "Knock.Management.WorkflowDelayStep.Settings.DelayFor",
+    "Knock.Management.WorkflowDelayStep.Settings.WorkflowVersionMode",
+    "Knock.Management.WorkflowDelayStep.TypeValue",
+    "Knock.Management.WorkflowEmailStep.ChannelOverrides",
+    "Knock.Management.WorkflowEmailStep.Conditions",
+    "Knock.Management.WorkflowEmailStep.TypeValue",
+    "Knock.Management.WorkflowFetchStep.Conditions",
+    "Knock.Management.WorkflowFetchStep.TypeValue",
+    "Knock.Management.WorkflowInAppFeedStep.ChannelOverrides",
+    "Knock.Management.WorkflowInAppFeedStep.Conditions",
+    "Knock.Management.WorkflowInAppFeedStep.TypeValue",
+    "Knock.Management.WorkflowInAppGuideStep.ChannelType",
+    "Knock.Management.WorkflowInAppGuideStep.Conditions",
+    "Knock.Management.WorkflowInAppGuideStep.TypeValue",
+    "Knock.Management.WorkflowPushStep.ChannelOverrides",
+    "Knock.Management.WorkflowPushStep.Conditions",
+    "Knock.Management.WorkflowPushStep.TypeValue",
+    "Knock.Management.WorkflowRandomCohortStep.TypeValue",
+    "Knock.Management.WorkflowRequest.Conditions",
+    "Knock.Management.WorkflowRequest.ExitCriteria",
+    "Knock.Management.WorkflowRequest.ExitCriteria.Event",
+    "Knock.Management.WorkflowRequest.Settings",
+    "Knock.Management.WorkflowRequest.TriggerFrequency",
+    "Knock.Management.WorkflowSmsStep.ChannelOverrides",
+    "Knock.Management.WorkflowSmsStep.Conditions",
+    "Knock.Management.WorkflowSmsStep.TypeValue",
+    "Knock.Management.WorkflowThrottleStep.Conditions",
+    "Knock.Management.WorkflowThrottleStep.Settings",
+    "Knock.Management.WorkflowThrottleStep.Settings.ThrottleWindow",
+    "Knock.Management.WorkflowThrottleStep.TypeValue",
+    "Knock.Management.WorkflowTriggerWorkflowStep.Conditions",
+    "Knock.Management.WorkflowTriggerWorkflowStep.Settings",
+    "Knock.Management.WorkflowTriggerWorkflowStep.TypeValue",
+    "Knock.Management.WorkflowUpdateAudienceStep.Conditions",
+    "Knock.Management.WorkflowUpdateAudienceStep.Settings",
+    "Knock.Management.WorkflowUpdateAudienceStep.Settings.Action",
+    "Knock.Management.WorkflowUpdateAudienceStep.TypeValue",
+    "Knock.Management.WorkflowUpdateDataStep.Conditions",
+    "Knock.Management.WorkflowUpdateDataStep.Settings",
+    "Knock.Management.WorkflowUpdateDataStep.TypeValue",
+    "Knock.Management.WorkflowUpdateObjectStep.Conditions",
+    "Knock.Management.WorkflowUpdateObjectStep.Settings",
+    "Knock.Management.WorkflowUpdateObjectStep.TypeValue",
+    "Knock.Management.WorkflowUpdateTenantStep.Conditions",
+    "Knock.Management.WorkflowUpdateTenantStep.Settings",
+    "Knock.Management.WorkflowUpdateTenantStep.Settings.RecipientMode",
+    "Knock.Management.WorkflowUpdateTenantStep.TypeValue",
+    "Knock.Management.WorkflowUpdateUserStep.Conditions",
+    "Knock.Management.WorkflowUpdateUserStep.Settings",
+    "Knock.Management.WorkflowUpdateUserStep.Settings.RecipientMode",
+    "Knock.Management.WorkflowUpdateUserStep.TypeValue",
+    "Knock.Management.WorkflowWaitForEventAudienceEvent.EventKey",
+    "Knock.Management.WorkflowWaitForEventAudienceEvent.EventType",
+    "Knock.Management.WorkflowWaitForEventIntegrationSourceEvent.EventType",
+    "Knock.Management.WorkflowWaitForEventMessageEvent.EventKey",
+    "Knock.Management.WorkflowWaitForEventMessageEvent.EventType",
+    "Knock.Management.WorkflowWaitForEventMessageEvent.SourceType",
+    "Knock.Management.WorkflowWaitForEventRecipientEvent.EventType",
+    "Knock.Management.WorkflowWaitForEventStep.Conditions",
+    "Knock.Management.WorkflowWaitForEventStep.Settings",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object.ExpiresAfter",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object.MatchConditions",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object.OnMatch",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object.OnTimeout",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object2",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object2.ExpiresAfter",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object2.MatchConditions",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object2.OnMatch",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object2.OnTimeout",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object3",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object3.ExpiresAfter",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object3.MatchConditions",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object3.OnMatch",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object3.OnTimeout",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object4",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object4.ExpiresAfter",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object4.MatchConditions",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object4.OnMatch",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object4.OnTimeout",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object5",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object5.ExpiresAfter",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object5.MatchConditions",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object5.OnMatch",
+    "Knock.Management.WorkflowWaitForEventStep.Settings.Object5.OnTimeout",
+    "Knock.Management.WorkflowWaitForEventStep.TypeValue",
+    "Knock.Management.WorkflowWaitForEventWorkflowEvent.EventKey",
+    "Knock.Management.WorkflowWaitForEventWorkflowEvent.EventType",
+    "Knock.Management.WorkflowWebhookStep.Conditions",
+    "Knock.Management.WorkflowWebhookStep.TypeValue"
+  ],
+  "operations": {
+    "DELETE /v1/assets/{asset_id}": "v1.assets.archive(assetId:)",
+    "DELETE /v1/audiences/{audience_key}": "v1.audiences.archive(audienceKey:_:)",
+    "DELETE /v1/branches/{branch_slug}": "v1.branches.delete(branchSlug:_:)",
+    "DELETE /v1/broadcasts/{broadcast_key}": "v1.broadcasts.archive(broadcastKey:_:)",
+    "DELETE /v1/channel_groups/{channel_group_key}": "v1.channelGroups.delete(channelGroupKey:)",
+    "DELETE /v1/email_layouts/{email_layout_key}": "v1.emailLayouts.archive(emailLayoutKey:_:)",
+    "DELETE /v1/environments/{environment_slug}": "v1.environments.delete(environmentSlug:)",
+    "DELETE /v1/goals/{goal_key}": "v1.goals.archive(goalKey:_:)",
+    "DELETE /v1/goals/{goal_key}/attachments/{resource_type}/{resource_key}": "v1.goals.attachments.detach(goalKey:resourceType:resourceKey:_:)",
+    "DELETE /v1/guides/{guide_key}": "v1.guides.archive(guideKey:_:)",
+    "DELETE /v1/members/{id}": "v1.members.remove(id:)",
+    "DELETE /v1/partials/{partial_key}": "v1.partials.archive(partialKey:_:)",
+    "DELETE /v1/preference_categories/{name}": "v1.preferenceCategories.delete(name:)",
+    "DELETE /v1/reusable_requests/{reusable_request_key}": "v1.reusableRequests.archive(reusableRequestKey:_:)",
+    "DELETE /v1/sources/{key}": "v1.sources.delete(key:_:)",
+    "DELETE /v1/tags/{name}": "v1.tags.delete(name:)",
+    "DELETE /v1/translations/{locale_code}": "v1.translations.archive(localeCode:_:)",
+    "DELETE /v1/variables/{key}": "v1.variables.delete(key:_:)",
+    "DELETE /v1/warehouse_syncs/{warehouse_sync_key}": "v1.warehouseSyncs.archive(warehouseSyncKey:_:)",
+    "DELETE /v1/warehouses/{warehouse_key}": "v1.warehouses.archive(warehouseKey:_:)",
+    "DELETE /v1/webhooks/{id}": "v1.webhooks.archive(id:_:)",
+    "DELETE /v1/workflows/{workflow_key}": "v1.workflows.archive(workflowKey:_:)",
+    "GET /v1/assets": "v1.assets.list(_:)",
+    "GET /v1/audiences": "v1.audiences.list(_:)",
+    "GET /v1/audiences/{audience_key}": "v1.audiences.get(audienceKey:_:)",
+    "GET /v1/audit_logs": "v1.auditLogs.list(_:)",
+    "GET /v1/billing/summary": "v1.billing.summary.get()",
+    "GET /v1/branches": "v1.branches.list(_:)",
+    "GET /v1/branches/{branch_slug}": "v1.branches.get(branchSlug:_:)",
+    "GET /v1/broadcasts": "v1.broadcasts.list(_:)",
+    "GET /v1/broadcasts/{broadcast_key}": "v1.broadcasts.get(broadcastKey:_:)",
+    "GET /v1/channel_groups": "v1.channelGroups.list(_:)",
+    "GET /v1/channel_groups/{channel_group_key}": "v1.channelGroups.get(channelGroupKey:)",
+    "GET /v1/channel_providers": "v1.channelProviders.list()",
+    "GET /v1/channel_providers/{provider_id}": "v1.channelProviders.get(providerId:)",
+    "GET /v1/channels": "v1.channels.list(_:)",
+    "GET /v1/channels/{channel_key}": "v1.channels.get(channelKey:)",
+    "GET /v1/commits": "v1.commits.list(_:)",
+    "GET /v1/commits/{id}": "v1.commits.get(id:)",
+    "GET /v1/email_layouts": "v1.emailLayouts.list(_:)",
+    "GET /v1/email_layouts/{email_layout_key}": "v1.emailLayouts.get(emailLayoutKey:_:)",
+    "GET /v1/environments": "v1.environments.list(_:)",
+    "GET /v1/environments/{environment_slug}": "v1.environments.get(environmentSlug:)",
+    "GET /v1/environments/{environment_slug}/defaults": "v1.environments.defaults.get(environmentSlug:)",
+    "GET /v1/goals": "v1.goals.list(_:)",
+    "GET /v1/goals/{goal_key}": "v1.goals.get(goalKey:_:)",
+    "GET /v1/goals/{goal_key}/attachments": "v1.goals.attachments.list(goalKey:_:)",
+    "GET /v1/guide_groups": "v1.guideGroups.list(_:)",
+    "GET /v1/guide_groups/{guide_group_key}": "v1.guideGroups.get(guideGroupKey:_:)",
+    "GET /v1/guides": "v1.guides.list(_:)",
+    "GET /v1/guides/{guide_key}": "v1.guides.get(guideKey:_:)",
+    "GET /v1/headless_accounts/status": "v1.headlessAccounts.status.get()",
+    "GET /v1/members": "v1.members.list(_:)",
+    "GET /v1/members/{id}": "v1.members.get(id:)",
+    "GET /v1/message_types": "v1.messageTypes.list(_:)",
+    "GET /v1/message_types/{message_type_key}": "v1.messageTypes.get(messageTypeKey:_:)",
+    "GET /v1/partials": "v1.partials.list(_:)",
+    "GET /v1/partials/{partial_key}": "v1.partials.get(partialKey:_:)",
+    "GET /v1/preference_categories": "v1.preferenceCategories.list()",
+    "GET /v1/preference_center": "v1.preferenceCenter.get(_:)",
+    "GET /v1/reusable_requests": "v1.reusableRequests.list(_:)",
+    "GET /v1/reusable_requests/{reusable_request_key}": "v1.reusableRequests.get(reusableRequestKey:_:)",
+    "GET /v1/schemas": "v1.schemas.list(_:)",
+    "GET /v1/schemas/{item_type}": "v1.schemas.get(itemType:_:)",
+    "GET /v1/source_providers": "v1.sourceProviders.list()",
+    "GET /v1/source_providers/{key}": "v1.sourceProviders.get(key:_:)",
+    "GET /v1/sources": "v1.sources.list(_:)",
+    "GET /v1/sources/{key}": "v1.sources.get(key:_:)",
+    "GET /v1/sources/{key}/events": "v1.sources.events.list(key:_:)",
+    "GET /v1/sources/{key}/logs": "v1.sources.logs.list(key:_:)",
+    "GET /v1/sources/{key}/status": "v1.sources.status.get(key:_:)",
+    "GET /v1/tags": "v1.tags.list()",
+    "GET /v1/translations": "v1.translations.list(_:)",
+    "GET /v1/translations/{locale_code}": "v1.translations.get(localeCode:_:)",
+    "GET /v1/variables": "v1.variables.list(_:)",
+    "GET /v1/variables/{key}": "v1.variables.get(key:)",
+    "GET /v1/warehouse_syncs": "v1.warehouseSyncs.list(_:)",
+    "GET /v1/warehouse_syncs/{warehouse_sync_key}": "v1.warehouseSyncs.get(warehouseSyncKey:_:)",
+    "GET /v1/warehouse_syncs/{warehouse_sync_key}/runs": "v1.warehouseSyncs.runs.list(warehouseSyncKey:_:)",
+    "GET /v1/warehouses": "v1.warehouses.list(_:)",
+    "GET /v1/warehouses/{warehouse_key}": "v1.warehouses.get(warehouseKey:_:)",
+    "GET /v1/webhooks": "v1.webhooks.list(_:)",
+    "GET /v1/webhooks/{id}": "v1.webhooks.get(id:_:)",
+    "GET /v1/whoami": "v1.whoami.get()",
+    "GET /v1/workflows": "v1.workflows.list(_:)",
+    "GET /v1/workflows/{workflow_key}": "v1.workflows.get(workflowKey:_:)",
+    "POST /v1/api_keys/exchange": "v1.apiKeys.exchange.callAsFunction(_:)",
+    "POST /v1/assets": "v1.assets.create(_:)",
+    "POST /v1/assets/uploads": "v1.assets.uploads.create(_:)",
+    "POST /v1/branches/{branch_slug}": "v1.branches.update(branchSlug:_:)",
+    "POST /v1/email_layouts/preview": "v1.emailLayouts.preview.callAsFunction(_:_:)",
+    "POST /v1/environments": "v1.environments.create(_:)",
+    "POST /v1/feedback": "v1.feedback.create(_:)",
+    "POST /v1/goals/{goal_key}/clone": "v1.goals.clone(goalKey:_:_:)",
+    "POST /v1/headless_accounts": "v1.headlessAccounts.create(_:)",
+    "POST /v1/headless_accounts/challenge": "v1.headlessAccounts.challenge.create()",
+    "POST /v1/headless_accounts/claim": "v1.headlessAccounts.claim.callAsFunction(_:)",
+    "POST /v1/partials/preview": "v1.partials.preview.callAsFunction(_:_:)",
+    "POST /v1/sources/{key}/rehearse": "v1.sources.rehearse(key:_:_:)",
+    "POST /v1/templates/preview": "v1.templates.preview.callAsFunction(_:_:)",
+    "POST /v1/webhooks": "v1.webhooks.create(_:_:)",
+    "POST /v1/workflows/{workflow_key}/steps/{step_ref}/preview_template": "v1.workflows.steps.previewTemplate(workflowKey:stepRef:_:_:)",
+    "PUT /v1/audiences/{audience_key}": "v1.audiences.upsert(audienceKey:_:_:)",
+    "PUT /v1/audiences/{audience_key}/discard": "v1.audiences.discard.callAsFunction(audienceKey:_:)",
+    "PUT /v1/audiences/{audience_key}/unarchive": "v1.audiences.unarchive.callAsFunction(audienceKey:_:)",
+    "PUT /v1/audiences/{audience_key}/validate": "v1.audiences.validate.callAsFunction(audienceKey:_:_:)",
+    "PUT /v1/branches/{branch_slug}/rebase": "v1.branches.rebase.callAsFunction(branchSlug:_:)",
+    "PUT /v1/broadcasts/{broadcast_key}": "v1.broadcasts.upsert(broadcastKey:_:_:)",
+    "PUT /v1/broadcasts/{broadcast_key}/cancel": "v1.broadcasts.cancel.callAsFunction(broadcastKey:_:)",
+    "PUT /v1/broadcasts/{broadcast_key}/run": "v1.broadcasts.run.callAsFunction(broadcastKey:_:_:)",
+    "PUT /v1/broadcasts/{broadcast_key}/send": "v1.broadcasts.send.callAsFunction(broadcastKey:_:_:)",
+    "PUT /v1/broadcasts/{broadcast_key}/unarchive": "v1.broadcasts.unarchive.callAsFunction(broadcastKey:_:)",
+    "PUT /v1/broadcasts/{broadcast_key}/validate": "v1.broadcasts.validate.callAsFunction(broadcastKey:_:_:)",
+    "PUT /v1/channel_groups/{channel_group_key}": "v1.channelGroups.upsert(channelGroupKey:_:)",
+    "PUT /v1/commits": "v1.commits.commit(_:)",
+    "PUT /v1/commits/promote": "v1.commits.promote.callAsFunction(_:)",
+    "PUT /v1/commits/{id}/promote": "v1.commits.promote.callAsFunction(id:)",
+    "PUT /v1/commits/{id}/revert": "v1.commits.revert.callAsFunction(id:_:)",
+    "PUT /v1/email_layouts/{email_layout_key}": "v1.emailLayouts.upsert(emailLayoutKey:_:_:)",
+    "PUT /v1/email_layouts/{email_layout_key}/default": "v1.emailLayouts.default.set(emailLayoutKey:_:)",
+    "PUT /v1/email_layouts/{email_layout_key}/discard": "v1.emailLayouts.discard.callAsFunction(emailLayoutKey:_:)",
+    "PUT /v1/email_layouts/{email_layout_key}/unarchive": "v1.emailLayouts.unarchive.callAsFunction(emailLayoutKey:_:)",
+    "PUT /v1/email_layouts/{email_layout_key}/validate": "v1.emailLayouts.validate.callAsFunction(emailLayoutKey:_:_:)",
+    "PUT /v1/environments/{environment_slug}": "v1.environments.update(environmentSlug:_:)",
+    "PUT /v1/environments/{environment_slug}/defaults": "v1.environments.defaults.upsert(environmentSlug:_:)",
+    "PUT /v1/goals/{goal_key}": "v1.goals.upsert(goalKey:_:_:)",
+    "PUT /v1/goals/{goal_key}/attachments/{resource_type}/{resource_key}": "v1.goals.attachments.attach(goalKey:resourceType:resourceKey:_:_:)",
+    "PUT /v1/goals/{goal_key}/validate": "v1.goals.validate.callAsFunction(goalKey:_:_:)",
+    "PUT /v1/guide_groups/{guide_group_key}": "v1.guideGroups.update(guideGroupKey:_:_:)",
+    "PUT /v1/guides/{guide_key}": "v1.guides.upsert(guideKey:_:_:)",
+    "PUT /v1/guides/{guide_key}/activate": "v1.guides.activate.callAsFunction(guideKey:_:_:)",
+    "PUT /v1/guides/{guide_key}/discard": "v1.guides.discard.callAsFunction(guideKey:_:)",
+    "PUT /v1/guides/{guide_key}/unarchive": "v1.guides.unarchive.callAsFunction(guideKey:_:)",
+    "PUT /v1/guides/{guide_key}/validate": "v1.guides.validate.callAsFunction(guideKey:_:_:)",
+    "PUT /v1/message_types/{message_type_key}": "v1.messageTypes.upsert(messageTypeKey:_:_:)",
+    "PUT /v1/message_types/{message_type_key}/validate": "v1.messageTypes.validate.callAsFunction(messageTypeKey:_:_:)",
+    "PUT /v1/partials/{partial_key}": "v1.partials.upsert(partialKey:_:_:)",
+    "PUT /v1/partials/{partial_key}/discard": "v1.partials.discard.callAsFunction(partialKey:_:)",
+    "PUT /v1/partials/{partial_key}/unarchive": "v1.partials.unarchive.callAsFunction(partialKey:_:)",
+    "PUT /v1/partials/{partial_key}/validate": "v1.partials.validate.callAsFunction(partialKey:_:_:)",
+    "PUT /v1/preference_categories/{name}": "v1.preferenceCategories.upsert(name:)",
+    "PUT /v1/preference_center": "v1.preferenceCenter.upsert(_:_:)",
+    "PUT /v1/preference_center/reset": "v1.preferenceCenter.reset.callAsFunction(_:)",
+    "PUT /v1/reusable_requests/{reusable_request_key}": "v1.reusableRequests.upsert(reusableRequestKey:_:_:)",
+    "PUT /v1/reusable_requests/{reusable_request_key}/discard": "v1.reusableRequests.discard.callAsFunction(reusableRequestKey:_:)",
+    "PUT /v1/reusable_requests/{reusable_request_key}/unarchive": "v1.reusableRequests.unarchive.callAsFunction(reusableRequestKey:_:)",
+    "PUT /v1/reusable_requests/{reusable_request_key}/validate": "v1.reusableRequests.validate.callAsFunction(reusableRequestKey:_:_:)",
+    "PUT /v1/schemas/{item_type}": "v1.schemas.upsert(itemType:_:_:)",
+    "PUT /v1/schemas/{item_type}/validate": "v1.schemas.validate.callAsFunction(itemType:_:_:)",
+    "PUT /v1/sources/{key}": "v1.sources.upsert(key:_:_:)",
+    "PUT /v1/tags/{name}": "v1.tags.upsert(name:_:)",
+    "PUT /v1/translations/{locale_code}": "v1.translations.upsert(localeCode:_:_:)",
+    "PUT /v1/translations/{locale_code}/discard": "v1.translations.discard.callAsFunction(localeCode:_:)",
+    "PUT /v1/translations/{locale_code}/unarchive": "v1.translations.unarchive.callAsFunction(localeCode:_:)",
+    "PUT /v1/translations/{locale_code}/validate": "v1.translations.validate.callAsFunction(localeCode:_:_:)",
+    "PUT /v1/variables/{key}": "v1.variables.upsert(key:_:)",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}": "v1.warehouseSyncs.upsert(warehouseSyncKey:_:_:)",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}/retry_delivery": "v1.warehouseSyncs.retryDelivery.callAsFunction(warehouseSyncKey:_:)",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}/run": "v1.warehouseSyncs.run.callAsFunction(warehouseSyncKey:_:)",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}/settings": "v1.warehouseSyncs.settings.update(warehouseSyncKey:_:_:)",
+    "PUT /v1/warehouse_syncs/{warehouse_sync_key}/validate": "v1.warehouseSyncs.validate.callAsFunction(warehouseSyncKey:_:_:)",
+    "PUT /v1/warehouses/{warehouse_key}": "v1.warehouses.upsert(warehouseKey:_:_:)",
+    "PUT /v1/warehouses/{warehouse_key}/test": "v1.warehouses.test.callAsFunction(warehouseKey:_:)",
+    "PUT /v1/webhooks/{id}": "v1.webhooks.update(id:_:_:)",
+    "PUT /v1/workflows/{workflow_key}": "v1.workflows.upsert(workflowKey:_:_:)",
+    "PUT /v1/workflows/{workflow_key}/activate": "v1.workflows.activate.callAsFunction(workflowKey:_:_:)",
+    "PUT /v1/workflows/{workflow_key}/discard": "v1.workflows.discard.callAsFunction(workflowKey:_:)",
+    "PUT /v1/workflows/{workflow_key}/run": "v1.workflows.run.callAsFunction(workflowKey:_:_:)",
+    "PUT /v1/workflows/{workflow_key}/unarchive": "v1.workflows.unarchive.callAsFunction(workflowKey:_:)",
+    "PUT /v1/workflows/{workflow_key}/validate": "v1.workflows.validate.callAsFunction(workflowKey:_:_:)"
+  },
+  "types": {
+    "Asset": "Asset",
+    "AssetUpload": "AssetUpload",
+    "Audience": "Audience",
+    "AudienceCondition": "AudienceCondition",
+    "AudienceRequest": "AudienceRequest",
+    "AudienceTrigger": "AudienceTrigger",
+    "AuditLog": "AuditLog",
+    "BillingCreditBlock": "BillingCreditBlock",
+    "BillingSummary": "BillingSummary",
+    "BillingUsageRecord": "BillingUsageRecord",
+    "Branch": "Branch",
+    "BrandingOverrides": "BrandingOverrides",
+    "Broadcast": "Broadcast",
+    "BroadcastRequest": "BroadcastRequest",
+    "BroadcastRunResponse": "BroadcastRunResponse",
+    "Channel": "Channel",
+    "ChannelEnvironmentSettings": "ChannelEnvironmentSettings",
+    "ChannelGroup": "ChannelGroup",
+    "ChannelGroupRequest": "ChannelGroupRequest",
+    "ChannelGroupRule": "ChannelGroupRule",
+    "ChannelGroupRuleRequest": "ChannelGroupRuleRequest",
+    "ChannelProvider": "ChannelProvider",
+    "ChannelProviderSetting": "ChannelProviderSetting",
+    "ChannelProvidersResponse": "ChannelProvidersResponse",
+    "ChatChannelSettings": "ChatChannelSettings",
+    "ChatTemplate": "ChatTemplate",
+    "CloneGoalRequest": "CloneGoalRequest",
+    "Commit": "Commit",
+    "Condition": "Condition",
+    "ConditionGroup": "ConditionGroup",
+    "ConditionGroupAllMatch": "ConditionGroupAllMatch",
+    "ConditionGroupAnyMatch": "ConditionGroupAnyMatch",
+    "DelayTimeWindow": "DelayTimeWindow",
+    "Duration": "Duration",
+    "DynamicAudience": "DynamicAudience",
+    "DynamicAudienceRequest": "DynamicAudienceRequest",
+    "EmailButtonSetBlock": "EmailButtonSetBlock",
+    "EmailButtonSetBlockButton": "EmailButtonSetBlockButton",
+    "EmailChannelSettings": "EmailChannelSettings",
+    "EmailDividerBlock": "EmailDividerBlock",
+    "EmailHtmlBlock": "EmailHtmlBlock",
+    "EmailImageBlock": "EmailImageBlock",
+    "EmailLayout": "EmailLayout",
+    "EmailLayoutRequest": "EmailLayoutRequest",
+    "EmailMarkdownBlock": "EmailMarkdownBlock",
+    "EmailPartialBlock": "EmailPartialBlock",
+    "EmailTemplate": "EmailTemplate",
+    "Environment": "Environment",
+    "EnvironmentDefaults": "EnvironmentDefaults",
+    "EnvironmentDefaultsPreferenceSet": "EnvironmentDefaultsPreferenceSet",
+    "ExitCriteriaIntegrationSourceEvent": "ExitCriteriaIntegrationSourceEvent",
+    "Feedback": "Feedback",
+    "Goal": "Goal",
+    "GoalAttachmentRequest": "GoalAttachmentRequest",
+    "GoalCompletedEvent": "GoalCompletedEvent",
+    "GoalCondition": "GoalCondition",
+    "GoalRequest": "GoalRequest",
+    "GoalResourceAttachment": "GoalResourceAttachment",
+    "Guide": "Guide",
+    "GuideActivationParams": "GuideActivationParams",
+    "GuideActivationUrlPattern": "GuideActivationUrlPattern",
+    "GuideActivationUrlRule": "GuideActivationUrlRule",
+    "GuideGroup": "GuideGroup",
+    "GuideGroupDisplayInterval": "GuideGroupDisplayInterval",
+    "GuideGroupDisplaySequence": "GuideGroupDisplaySequence",
+    "GuideGroupRequest": "GuideGroupRequest",
+    "GuideRequest": "GuideRequest",
+    "GuideStep": "GuideStep",
+    "HeadlessAccount": "HeadlessAccount",
+    "HeadlessAccountChallenge": "HeadlessAccountChallenge",
+    "HeadlessAccountClaim": "HeadlessAccountClaim",
+    "HeadlessAccountStatus": "HeadlessAccountStatus",
+    "InAppFeedChannelSettings": "InAppFeedChannelSettings",
+    "InAppFeedTemplate": "InAppFeedTemplate",
+    "InlineIdentifyUserRequest": "InlineIdentifyUserRequest",
+    "ItemSchema": "ItemSchema",
+    "ItemSchemaProperty": "ItemSchemaProperty",
+    "ItemSchemaRequest": "ItemSchemaRequest",
+    "Member": "Member",
+    "MemberUser": "MemberUser",
+    "MessageType": "MessageType",
+    "MessageTypeBooleanField": "MessageTypeBooleanField",
+    "MessageTypeButtonField": "MessageTypeButtonField",
+    "MessageTypeColorField": "MessageTypeColorField",
+    "MessageTypeImageField": "MessageTypeImageField",
+    "MessageTypeJsonField": "MessageTypeJsonField",
+    "MessageTypeListField": "MessageTypeListField",
+    "MessageTypeMarkdownField": "MessageTypeMarkdownField",
+    "MessageTypeMultiSelectField": "MessageTypeMultiSelectField",
+    "MessageTypeNumberField": "MessageTypeNumberField",
+    "MessageTypeRequest": "MessageTypeRequest",
+    "MessageTypeSelectField": "MessageTypeSelectField",
+    "MessageTypeTextField": "MessageTypeTextField",
+    "MessageTypeTextareaField": "MessageTypeTextareaField",
+    "MessageTypeUrlField": "MessageTypeUrlField",
+    "MessageTypeVariant": "MessageTypeVariant",
+    "PageInfo": "PageInfo",
+    "Partial": "Partial",
+    "PartialRequest": "PartialRequest",
+    "PreferenceCategoriesResponse": "PreferenceCategoriesResponse",
+    "PreferenceCategory": "PreferenceCategory",
+    "PreviewEmailLayoutResponse": "PreviewEmailLayoutResponse",
+    "PreviewPartialResponse": "PreviewPartialResponse",
+    "PreviewTemplateResponse": "PreviewTemplateResponse",
+    "PreviewWorkflowTemplateResponse": "PreviewWorkflowTemplateResponse",
+    "PromoteGroup": "PromoteGroup",
+    "PushChannelSettings": "PushChannelSettings",
+    "PushTemplate": "PushTemplate",
+    "RecipientReference": "RecipientReference",
+    "RequestTemplate": "RequestTemplate",
+    "ReusableRequest": "ReusableRequest",
+    "ReusableRequestRequest": "ReusableRequestRequest",
+    "ReusableRequestSettings": "ReusableRequestSettings",
+    "RunWorkflowResponse": "RunWorkflowResponse",
+    "SendWindow": "SendWindow",
+    "ShowWorkflowResponse": "ShowWorkflowResponse",
+    "SmsChannelSettings": "SmsChannelSettings",
+    "SmsTemplate": "SmsTemplate",
+    "Source": "Source",
+    "SourceEnvironmentSettings": "SourceEnvironmentSettings",
+    "SourceEvent": "SourceEvent",
+    "SourceEventActionMapping": "SourceEventActionMapping",
+    "SourceEventTrigger": "SourceEventTrigger",
+    "SourceEventsResponse": "SourceEventsResponse",
+    "SourceLog": "SourceLog",
+    "SourceLogAction": "SourceLogAction",
+    "SourceLogsResponse": "SourceLogsResponse",
+    "SourcePreprocessScript": "SourcePreprocessScript",
+    "SourceProviderResponse": "SourceProviderResponse",
+    "SourceProvidersResponse": "SourceProvidersResponse",
+    "SourceRehearseResponse": "SourceRehearseResponse",
+    "SourceRequest": "SourceRequest",
+    "SourceStatusResponse": "SourceStatusResponse",
+    "SourcesResponse": "SourcesResponse",
+    "StaticAudience": "StaticAudience",
+    "StaticAudienceRequest": "StaticAudienceRequest",
+    "Tag": "Tag",
+    "TagRequest": "TagRequest",
+    "TagsResponse": "TagsResponse",
+    "Translation": "Translation",
+    "TranslationCommitResourceMetadata": "TranslationCommitResourceMetadata",
+    "TranslationRequest": "TranslationRequest",
+    "TriggerParameters": "TriggerParameters",
+    "ValidateItemSchemaResponse": "ValidateItemSchemaResponse",
+    "Variable": "Variable",
+    "Warehouse": "Warehouse",
+    "WarehouseRequest": "WarehouseRequest",
+    "WarehouseSync": "WarehouseSync",
+    "WarehouseSyncChangeTracking": "WarehouseSyncChangeTracking",
+    "WarehouseSyncMapping": "WarehouseSyncMapping",
+    "WarehouseSyncRequest": "WarehouseSyncRequest",
+    "WarehouseSyncRun": "WarehouseSyncRun",
+    "WarehouseSyncSource": "WarehouseSyncSource",
+    "WarehouseSyncTarget": "WarehouseSyncTarget",
+    "Webhook": "Webhook",
+    "WebhookRequest": "WebhookRequest",
+    "WebhookTemplate": "WebhookTemplate",
+    "WhoamiResponse": "WhoamiResponse",
+    "Workflow": "Workflow",
+    "WorkflowAIAgentStep": "WorkflowAIAgentStep",
+    "WorkflowBatchStep": "WorkflowBatchStep",
+    "WorkflowBranchStep": "WorkflowBranchStep",
+    "WorkflowChatStep": "WorkflowChatStep",
+    "WorkflowDelayStep": "WorkflowDelayStep",
+    "WorkflowEmailStep": "WorkflowEmailStep",
+    "WorkflowFetchStep": "WorkflowFetchStep",
+    "WorkflowInAppFeedStep": "WorkflowInAppFeedStep",
+    "WorkflowInAppGuideStep": "WorkflowInAppGuideStep",
+    "WorkflowPushStep": "WorkflowPushStep",
+    "WorkflowRandomCohortStep": "WorkflowRandomCohortStep",
+    "WorkflowRandomCohortStepBranch": "WorkflowRandomCohortStepBranch",
+    "WorkflowRequest": "WorkflowRequest",
+    "WorkflowSmsStep": "WorkflowSmsStep",
+    "WorkflowStep": "WorkflowStep",
+    "WorkflowThrottleStep": "WorkflowThrottleStep",
+    "WorkflowTriggerEvents": "WorkflowTriggerEvents",
+    "WorkflowTriggerWorkflowStep": "WorkflowTriggerWorkflowStep",
+    "WorkflowUpdateAudienceStep": "WorkflowUpdateAudienceStep",
+    "WorkflowUpdateDataStep": "WorkflowUpdateDataStep",
+    "WorkflowUpdateObjectStep": "WorkflowUpdateObjectStep",
+    "WorkflowUpdateTenantStep": "WorkflowUpdateTenantStep",
+    "WorkflowUpdateUserStep": "WorkflowUpdateUserStep",
+    "WorkflowWaitForEventAudienceEvent": "WorkflowWaitForEventAudienceEvent",
+    "WorkflowWaitForEventIntegrationSourceEvent": "WorkflowWaitForEventIntegrationSourceEvent",
+    "WorkflowWaitForEventMessageEvent": "WorkflowWaitForEventMessageEvent",
+    "WorkflowWaitForEventRecipientEvent": "WorkflowWaitForEventRecipientEvent",
+    "WorkflowWaitForEventStep": "WorkflowWaitForEventStep",
+    "WorkflowWaitForEventWorkflowEvent": "WorkflowWaitForEventWorkflowEvent",
+    "WorkflowWebhookStep": "WorkflowWebhookStep"
+  }
+}

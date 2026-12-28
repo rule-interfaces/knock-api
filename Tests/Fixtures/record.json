@@ -1,0 +1,1999 @@
+{
+  "calls": {
+    "DELETE /v1/audiences/{key}/members": "v1.audience(_:).members.remove",
+    "DELETE /v1/messages/{message_id}/archived": "v1.message(_:).archived.delete",
+    "DELETE /v1/messages/{message_id}/read": "v1.message(_:).read.delete",
+    "DELETE /v1/messages/{message_id}/seen": "v1.message(_:).seen.delete",
+    "DELETE /v1/messages/{message_id}/unarchived": "v1.message(_:).unarchived.delete",
+    "DELETE /v1/messages/{message_id}/unread": "v1.message(_:).unread.delete",
+    "DELETE /v1/messages/{message_id}/unseen": "v1.message(_:).unseen.delete",
+    "DELETE /v1/objects/{collection}/{object_id}": "v1.object(_:_:).delete",
+    "DELETE /v1/objects/{collection}/{object_id}/channel_data/{channel_id}": "v1.object(_:_:).channel(_:).unset",
+    "DELETE /v1/objects/{collection}/{object_id}/preferences/{id}": "v1.object(_:_:).preference(_:).delete",
+    "DELETE /v1/objects/{collection}/{object_id}/subscriptions": "v1.object(_:_:).subscriptions.delete",
+    "DELETE /v1/schedules": "v1.schedules.delete",
+    "DELETE /v1/tenants/{id}": "v1.tenant(_:).delete",
+    "DELETE /v1/users/{user_id}": "v1.user(_:).delete",
+    "DELETE /v1/users/{user_id}/channel_data/{channel_id}": "v1.user(_:).channelData(_:).unset",
+    "DELETE /v1/users/{user_id}/guides/messages/archived": "v1.user(_:).guides.messages.archived.delete",
+    "DELETE /v1/users/{user_id}/preferences/{id}": "v1.user(_:).preference(_:).delete",
+    "GET /v1/audiences/{key}/members": "v1.audience(_:).members.list",
+    "GET /v1/bulk_operations/{id}": "v1.bulkOperation(_:).get",
+    "GET /v1/messages": "v1.messages.list",
+    "GET /v1/messages/batch/content": "v1.messages.batch.content.list",
+    "GET /v1/messages/{message_id}": "v1.message(_:).get",
+    "GET /v1/messages/{message_id}/activities": "v1.message(_:).activities.list",
+    "GET /v1/messages/{message_id}/content": "v1.message(_:).content.get",
+    "GET /v1/messages/{message_id}/delivery_logs": "v1.message(_:).deliveryLogs.list",
+    "GET /v1/messages/{message_id}/events": "v1.message(_:).events.list",
+    "GET /v1/objects/{collection}": "v1.collection(_:).list",
+    "GET /v1/objects/{collection}/{object_id}": "v1.object(_:_:).get",
+    "GET /v1/objects/{collection}/{object_id}/channel_data/{channel_id}": "v1.object(_:_:).channel(_:).get",
+    "GET /v1/objects/{collection}/{object_id}/messages": "v1.object(_:_:).messages.list",
+    "GET /v1/objects/{collection}/{object_id}/preferences": "v1.object(_:_:).preferences.list",
+    "GET /v1/objects/{collection}/{object_id}/preferences/{id}": "v1.object(_:_:).preference(_:).get",
+    "GET /v1/objects/{collection}/{object_id}/schedules": "v1.object(_:_:).schedules.list",
+    "GET /v1/objects/{collection}/{object_id}/subscriptions": "v1.object(_:_:).subscriptions.list",
+    "GET /v1/providers/ms-teams/{channel_id}/auth_check": "v1.providers.msTeams(_:).authCheck.get",
+    "GET /v1/providers/ms-teams/{channel_id}/channels": "v1.providers.msTeams(_:).channels.list",
+    "GET /v1/providers/ms-teams/{channel_id}/teams": "v1.providers.msTeams(_:).teams.list",
+    "GET /v1/providers/slack/{channel_id}/auth_check": "v1.providers.slack(_:).authCheck.get",
+    "GET /v1/providers/slack/{channel_id}/channels": "v1.providers.slack(_:).channels.list",
+    "GET /v1/schedules": "v1.schedules.list",
+    "GET /v1/tenants": "v1.tenants.list",
+    "GET /v1/tenants/{id}": "v1.tenant(_:).get",
+    "GET /v1/users": "v1.users.list",
+    "GET /v1/users/{user_id}": "v1.user(_:).get",
+    "GET /v1/users/{user_id}/channel_data/{channel_id}": "v1.user(_:).channelData(_:).get",
+    "GET /v1/users/{user_id}/feeds/{id}": "v1.user(_:).feed(_:).list",
+    "GET /v1/users/{user_id}/feeds/{id}/settings": "v1.user(_:).feed(_:).settings.get",
+    "GET /v1/users/{user_id}/guides/{channel_id}": "v1.user(_:).guides(_:).list",
+    "GET /v1/users/{user_id}/messages": "v1.user(_:).messages.list",
+    "GET /v1/users/{user_id}/preference_center/config": "v1.user(_:).preferenceCenter.config.get",
+    "GET /v1/users/{user_id}/preferences": "v1.user(_:).preferences.list",
+    "GET /v1/users/{user_id}/preferences/{id}": "v1.user(_:).preference(_:).get",
+    "GET /v1/users/{user_id}/schedules": "v1.user(_:).schedules.list",
+    "GET /v1/users/{user_id}/subscriptions": "v1.user(_:).subscriptions.list",
+    "GET /v1/workflow_recipient_runs": "v1.workflowRecipientRuns.list",
+    "GET /v1/workflow_recipient_runs/{id}": "v1.workflowRecipientRun(_:).get",
+    "POST /v1/audiences/{key}/members": "v1.audience(_:).members.add",
+    "POST /v1/channels/{channel_id}/messages/bulk/{action}": "v1.channel(_:).messages.action(_:).update",
+    "POST /v1/integrations/census/custom-destination": "v1.integrations.census.customDestination.create",
+    "POST /v1/integrations/hightouch/embedded-destination": "v1.integrations.hightouch.embeddedDestination.create",
+    "POST /v1/messages/batch/archived": "v1.messages.batch.archived.mark",
+    "POST /v1/messages/batch/interacted": "v1.messages.batch.interacted.mark",
+    "POST /v1/messages/batch/read": "v1.messages.batch.read.mark",
+    "POST /v1/messages/batch/seen": "v1.messages.batch.seen.mark",
+    "POST /v1/messages/batch/unarchived": "v1.messages.batch.unarchived.mark",
+    "POST /v1/messages/batch/unread": "v1.messages.batch.unread.mark",
+    "POST /v1/messages/batch/unseen": "v1.messages.batch.unseen.mark",
+    "POST /v1/notify": "v1.notify.create",
+    "POST /v1/notify/cancel": "v1.notify.cancel.callAsFunction",
+    "POST /v1/objects/{collection}/bulk/delete": "v1.collection(_:).bulk.delete.callAsFunction",
+    "POST /v1/objects/{collection}/bulk/set": "v1.collection(_:).bulk.set.callAsFunction",
+    "POST /v1/objects/{collection}/bulk/subscriptions/add": "v1.collection(_:).bulk.subscriptions.add.callAsFunction",
+    "POST /v1/objects/{collection}/bulk/subscriptions/delete": "v1.collection(_:).bulk.subscriptions.delete.callAsFunction",
+    "POST /v1/objects/{collection}/{object_id}/subscriptions": "v1.object(_:_:).subscriptions.add",
+    "POST /v1/schedules": "v1.schedules.create",
+    "POST /v1/schedules/bulk/create": "v1.schedules.bulk.create.callAsFunction",
+    "POST /v1/tenants/bulk/delete": "v1.tenants.bulk.delete.callAsFunction",
+    "POST /v1/tenants/bulk/set": "v1.tenants.bulk.set.callAsFunction",
+    "POST /v1/users/bulk/delete": "v1.users.bulk.delete.callAsFunction",
+    "POST /v1/users/bulk/identify": "v1.users.bulk.identify.callAsFunction",
+    "POST /v1/users/bulk/preferences": "v1.users.bulk.preferences.set",
+    "POST /v1/users/{user_id}/merge": "v1.user(_:).merge",
+    "POST /v1/users/{user_id}/preference_center/signed_url": "v1.user(_:).preferenceCenter.signedUrl.create",
+    "POST /v1/workflows/{key}/cancel": "v1.workflow(_:).cancel",
+    "POST /v1/workflows/{key}/trigger": "v1.workflow(_:).trigger",
+    "PUT /v1/messages/{message_id}/archived": "v1.message(_:).archived.mark",
+    "PUT /v1/messages/{message_id}/interacted": "v1.message(_:).interacted.mark",
+    "PUT /v1/messages/{message_id}/read": "v1.message(_:).read.mark",
+    "PUT /v1/messages/{message_id}/seen": "v1.message(_:).seen.mark",
+    "PUT /v1/objects/{collection}/{object_id}": "v1.object(_:_:).set",
+    "PUT /v1/objects/{collection}/{object_id}/channel_data/{channel_id}": "v1.object(_:_:).channel(_:).set",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}": "v1.object(_:_:).preference(_:).update",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/categories": "v1.object(_:_:).preference(_:).categories.update",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/categories/{key}": "v1.object(_:_:).preference(_:).category(_:).update",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/channel_types": "v1.object(_:_:).preference(_:).channelTypes.update",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/channel_types/{type}": "v1.object(_:_:).preference(_:).channelType(_:).update",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/workflows": "v1.object(_:_:).preference(_:).workflows.update",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/workflows/{key}": "v1.object(_:_:).preference(_:).workflow(_:).update",
+    "PUT /v1/providers/ms-teams/{channel_id}/revoke_access": "v1.providers.msTeams(_:).revokeAccess.callAsFunction",
+    "PUT /v1/providers/slack/{channel_id}/revoke_access": "v1.providers.slack(_:).revokeAccess.callAsFunction",
+    "PUT /v1/schedules": "v1.schedules.update",
+    "PUT /v1/tenants/{id}": "v1.tenant(_:).set",
+    "PUT /v1/users/{user_id}": "v1.user(_:).identify",
+    "PUT /v1/users/{user_id}/channel_data/{channel_id}": "v1.user(_:).channelData(_:).set",
+    "PUT /v1/users/{user_id}/guides/engagements/reset": "v1.user(_:).guides.engagements.reset.callAsFunction",
+    "PUT /v1/users/{user_id}/guides/messages/archived": "v1.user(_:).guides.messages.archived.mark",
+    "PUT /v1/users/{user_id}/guides/messages/interacted": "v1.user(_:).guides.messages.interacted.mark",
+    "PUT /v1/users/{user_id}/guides/messages/seen": "v1.user(_:).guides.messages.seen.mark",
+    "PUT /v1/users/{user_id}/guides/messages/{message_id}/archived": "v1.user(_:).guides.message(_:).archived.mark",
+    "PUT /v1/users/{user_id}/guides/messages/{message_id}/interacted": "v1.user(_:).guides.message(_:).interacted.mark",
+    "PUT /v1/users/{user_id}/guides/messages/{message_id}/seen": "v1.user(_:).guides.message(_:).seen.mark",
+    "PUT /v1/users/{user_id}/preferences/{id}": "v1.user(_:).preference(_:).update",
+    "PUT /v1/users/{user_id}/preferences/{id}/categories": "v1.user(_:).preference(_:).categories.update",
+    "PUT /v1/users/{user_id}/preferences/{id}/categories/{key}": "v1.user(_:).preference(_:).category(_:).update",
+    "PUT /v1/users/{user_id}/preferences/{id}/channel_types": "v1.user(_:).preference(_:).channelTypes.update",
+    "PUT /v1/users/{user_id}/preferences/{id}/channel_types/{type}": "v1.user(_:).preference(_:).channelType(_:).update",
+    "PUT /v1/users/{user_id}/preferences/{id}/workflows": "v1.user(_:).preference(_:).workflows.update",
+    "PUT /v1/users/{user_id}/preferences/{id}/workflows/{key}": "v1.user(_:).preference(_:).workflow(_:).update"
+  },
+  "cases": {
+    "Knock.API.V1.Channels.Messages.Bulk.Request.Update.Archived": {
+      "exclude": "exclude",
+      "include": "include",
+      "only": "only"
+    },
+    "Knock.API.V1.Channels.Messages.Bulk.Request.Update.DeliveryStatus": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Channels.Messages.Bulk.Request.Update.EngagementStatus": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen",
+      "unarchived": "unarchived",
+      "unread": "unread",
+      "unseen": "unseen"
+    },
+    "Knock.API.V1.Messages.Archived.Reply.Delete.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Archived.Reply.Delete.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Archived.Reply.Delete.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Archived.Reply.Delete.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Archived.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Archived.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Archived.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Archived.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Read.Reply.Delete.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Read.Reply.Delete.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Read.Reply.Delete.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Read.Reply.Delete.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Read.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Read.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Read.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Read.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Request.ListQuery.EngagementStatus": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen",
+      "unarchived": "unarchived",
+      "unread": "unread",
+      "unseen": "unseen"
+    },
+    "Knock.API.V1.Messages.Request.ListQuery.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Seen.Reply.Delete.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Seen.Reply.Delete.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Seen.Reply.Delete.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Seen.Reply.Delete.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Seen.Reply.Mark.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Seen.Reply.Mark.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Seen.Reply.Mark.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Seen.Reply.Mark.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Unread.Reply.Delete.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Unread.Reply.Delete.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Unread.Reply.Delete.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Unread.Reply.Delete.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Objects.ChannelData.Request.Set.Data": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.API.V1.Objects.Messages.Request.ListQuery.EngagementStatus": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen",
+      "unarchived": "unarchived",
+      "unread": "unread",
+      "unseen": "unseen"
+    },
+    "Knock.API.V1.Objects.Messages.Request.ListQuery.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Objects.Preferences.Request.Update.Categories": {
+      "any": "any",
+      "object": "preferenceSetRequestCategories"
+    },
+    "Knock.API.V1.Objects.Preferences.Request.Update.ChannelTypes": {
+      "PreferenceSetChannelTypes": "preferenceSetChannelTypes",
+      "any": "any"
+    },
+    "Knock.API.V1.Objects.Preferences.Request.Update.Channels": {
+      "PreferenceSetChannels": "preferenceSetChannels",
+      "any": "any"
+    },
+    "Knock.API.V1.Objects.Preferences.Request.Update.Channels.PreferenceSetChannels": {
+      "PreferenceSetChannelSetting": "preferenceSetChannelSetting",
+      "boolean": "flag"
+    },
+    "Knock.API.V1.Objects.Preferences.Request.Update.CommercialSubscribed": {
+      "PreferenceSetCommercialSubscribedSetting": "preferenceSetCommercialSubscribedSetting",
+      "any": "any",
+      "boolean": "flag"
+    },
+    "Knock.API.V1.Objects.Preferences.Request.Update.PersistenceStrategy": {
+      "merge": "merge",
+      "replace": "replace"
+    },
+    "Knock.API.V1.Objects.Preferences.Request.Update.Workflows": {
+      "any": "any",
+      "object": "preferenceSetRequestWorkflows"
+    },
+    "Knock.API.V1.Objects.Request.Set.ChannelData": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.API.V1.Objects.Subscriptions.Request.ListQuery.Mode": {
+      "object": "object",
+      "recipient": "recipient"
+    },
+    "Knock.API.V1.Schedules.Bulk.Create.RequestValues.CallAsFunction.Schedules.Actor": {
+      "RecipientRequest": "recipientRequest",
+      "any": "any"
+    },
+    "Knock.API.V1.Schedules.Bulk.Create.RequestValues.CallAsFunction.Schedules.Tenant": {
+      "InlineTenantRequest": "inlineTenantRequest",
+      "any": "any"
+    },
+    "Knock.API.V1.Schedules.Request.Create.Actor": {
+      "RecipientRequest": "recipientRequest",
+      "any": "any"
+    },
+    "Knock.API.V1.Schedules.Request.Create.Tenant": {
+      "InlineTenantRequest": "inlineTenantRequest",
+      "any": "any"
+    },
+    "Knock.API.V1.Schedules.Request.Update.Actor": {
+      "RecipientReference": "recipientReference",
+      "any": "any"
+    },
+    "Knock.API.V1.Schedules.Request.Update.Tenant": {
+      "InlineTenantRequest": "inlineTenantRequest",
+      "any": "any"
+    },
+    "Knock.API.V1.Tenants.Request.Set.ChannelData": {
+      "InlineChannelDataRequest": "inlineChannelDataRequest",
+      "any": "any"
+    },
+    "Knock.API.V1.Tenants.Request.Set.ChannelData.InlineChannelDataRequest": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.API.V1.Tenants.Request.Set.Settings.PreferenceSet": {
+      "PreferenceSetRequest": "preferenceSetRequest",
+      "any": "any"
+    },
+    "Knock.API.V1.Users.ChannelData.Request.Set.Data": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.API.V1.Users.Feeds.Request.ListQuery.Archived": {
+      "exclude": "exclude",
+      "include": "include",
+      "only": "only"
+    },
+    "Knock.API.V1.Users.Feeds.Request.ListQuery.Mode": {
+      "compact": "compact",
+      "rich": "rich"
+    },
+    "Knock.API.V1.Users.Feeds.Request.ListQuery.Status": {
+      "all": "all",
+      "read": "read",
+      "seen": "seen",
+      "unread": "unread",
+      "unseen": "unseen"
+    },
+    "Knock.API.V1.Users.Messages.Request.ListQuery.EngagementStatus": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen",
+      "unarchived": "unarchived",
+      "unread": "unread",
+      "unseen": "unseen"
+    },
+    "Knock.API.V1.Users.Messages.Request.ListQuery.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.API.V1.Users.Preferences.Request.Update.Categories": {
+      "any": "any",
+      "object": "preferenceSetRequestCategories"
+    },
+    "Knock.API.V1.Users.Preferences.Request.Update.ChannelTypes": {
+      "PreferenceSetChannelTypes": "preferenceSetChannelTypes",
+      "any": "any"
+    },
+    "Knock.API.V1.Users.Preferences.Request.Update.Channels": {
+      "PreferenceSetChannels": "preferenceSetChannels",
+      "any": "any"
+    },
+    "Knock.API.V1.Users.Preferences.Request.Update.Channels.PreferenceSetChannels": {
+      "PreferenceSetChannelSetting": "preferenceSetChannelSetting",
+      "boolean": "flag"
+    },
+    "Knock.API.V1.Users.Preferences.Request.Update.CommercialSubscribed": {
+      "PreferenceSetCommercialSubscribedSetting": "preferenceSetCommercialSubscribedSetting",
+      "any": "any",
+      "boolean": "flag"
+    },
+    "Knock.API.V1.Users.Preferences.Request.Update.PersistenceStrategy": {
+      "merge": "merge",
+      "replace": "replace"
+    },
+    "Knock.API.V1.Users.Preferences.Request.Update.Workflows": {
+      "any": "any",
+      "object": "preferenceSetRequestWorkflows"
+    },
+    "Knock.API.V1.Users.Request.Identify.ChannelData": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.API.V1.Users.Request.ListQuery.Order": {
+      "asc": "asc",
+      "desc": "desc"
+    },
+    "Knock.API.V1.WorkflowRecipientRuns.Request.ListQuery.Status": {
+      "cancelled": "cancelled",
+      "completed": "completed",
+      "exited": "exited",
+      "paused": "paused",
+      "processing": "processing",
+      "queued": "queued"
+    },
+    "Knock.API.V1.Workflows.Request.Trigger.Actor": {
+      "RecipientRequest": "recipientRequest",
+      "any": "any"
+    },
+    "Knock.API.V1.Workflows.Request.Trigger.Tenant": {
+      "InlineTenantRequest": "inlineTenantRequest",
+      "any": "any"
+    },
+    "Knock.Activity.Actor": {
+      "Recipient": "recipient",
+      "any": "any"
+    },
+    "Knock.AudienceMemberRequest.User.ChannelData": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.Block.TypeValue": {
+      "markdown": "markdown",
+      "text": "text"
+    },
+    "Knock.BulkOperation.Status": {
+      "completed": "completed",
+      "failed": "failed",
+      "processing": "processing",
+      "queued": "queued"
+    },
+    "Knock.BulkPreferenceSetRequest.Categories": {
+      "any": "any",
+      "object": "preferenceSetRequestCategories"
+    },
+    "Knock.BulkPreferenceSetRequest.ChannelTypes": {
+      "PreferenceSetChannelTypes": "preferenceSetChannelTypes",
+      "any": "any"
+    },
+    "Knock.BulkPreferenceSetRequest.Channels": {
+      "PreferenceSetChannels": "preferenceSetChannels",
+      "any": "any"
+    },
+    "Knock.BulkPreferenceSetRequest.Channels.PreferenceSetChannels": {
+      "PreferenceSetChannelSetting": "preferenceSetChannelSetting",
+      "boolean": "flag"
+    },
+    "Knock.BulkPreferenceSetRequest.CommercialSubscribed": {
+      "PreferenceSetCommercialSubscribedSetting": "preferenceSetCommercialSubscribedSetting",
+      "any": "any",
+      "boolean": "flag"
+    },
+    "Knock.BulkPreferenceSetRequest.PersistenceStrategy": {
+      "merge": "merge",
+      "replace": "replace"
+    },
+    "Knock.BulkPreferenceSetRequest.Workflows": {
+      "any": "any",
+      "object": "preferenceSetRequestWorkflows"
+    },
+    "Knock.BulkSetObjectRequest.ChannelData": {
+      "InlineChannelDataRequest": "inlineChannelDataRequest",
+      "any": "any"
+    },
+    "Knock.BulkSetObjectRequest.ChannelData.InlineChannelDataRequest": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.BulkSetObjectRequest.Preferences": {
+      "InlinePreferenceSetRequest": "inlinePreferenceSetRequest",
+      "any": "any"
+    },
+    "Knock.ChannelData.Data": {
+      "AWSSNSPushChannelDataFull": "awssnsPushChannelDataFull",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataFull": "pushChannelDataFull",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.ChannelData.Provider": {
+      "chat_discord": "chatDiscord",
+      "chat_ms_teams": "chatMsTeams",
+      "chat_slack": "chatSlack",
+      "http_knock_webhook": "httpKnockWebhook",
+      "push_apns": "pushApns",
+      "push_aws_sns": "pushAwsSns",
+      "push_expo": "pushExpo",
+      "push_fcm": "pushFcm",
+      "push_one_signal": "pushOneSignal"
+    },
+    "Knock.Condition.Operator": {
+      "contains": "contains",
+      "contains_all": "containsAll",
+      "empty": "empty",
+      "equal_to": "equalTo",
+      "exists": "exists",
+      "greater_than": "greaterThan",
+      "greater_than_or_equal_to": "greaterThanOrEqualTo",
+      "is_audience_member": "isAudienceMember",
+      "is_between": "isBetween",
+      "is_not_audience_member": "isNotAudienceMember",
+      "is_not_timestamp": "isNotTimestamp",
+      "is_timestamp": "isTimestamp",
+      "is_timestamp_before": "isTimestampBefore",
+      "is_timestamp_before_date": "isTimestampBeforeDate",
+      "is_timestamp_between": "isTimestampBetween",
+      "is_timestamp_on_or_after": "isTimestampOnOrAfter",
+      "is_timestamp_on_or_after_date": "isTimestampOnOrAfterDate",
+      "less_than": "lessThan",
+      "less_than_or_equal_to": "lessThanOrEqualTo",
+      "not_contains": "notContains",
+      "not_contains_all": "notContainsAll",
+      "not_empty": "notEmpty",
+      "not_equal_to": "notEqualTo",
+      "not_exists": "notExists"
+    },
+    "Knock.DiscordChannelData.Connections": {
+      "DiscordChannelConnection": "discordChannelConnection",
+      "DiscordIncomingWebhookConnection": "discordIncomingWebhookConnection"
+    },
+    "Knock.GuidesResponse.IneligibleGuides.Reason": {
+      "guide_not_active": "guideNotActive",
+      "marked_as_archived": "markedAsArchived",
+      "not_in_target_audience": "notInTargetAudience",
+      "target_conditions_not_met": "targetConditionsNotMet"
+    },
+    "Knock.InAppFeedItem.Blocks": {
+      "MessageInAppFeedButtonSetBlock": "messageInAppFeedButtonSetBlock",
+      "MessageInAppFeedContentBlock": "messageInAppFeedContentBlock"
+    },
+    "Knock.InlineIdentifyObjectRequest.ChannelData": {
+      "InlineChannelDataRequest": "inlineChannelDataRequest",
+      "any": "any"
+    },
+    "Knock.InlineIdentifyObjectRequest.ChannelData.InlineChannelDataRequest": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.InlineIdentifyObjectRequest.Preferences": {
+      "InlinePreferenceSetRequest": "inlinePreferenceSetRequest",
+      "any": "any"
+    },
+    "Knock.InlineIdentifyUserRequest.ChannelData": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.InlineTenantRequest": {
+      "TenantRequest": "tenantRequest",
+      "string": "text"
+    },
+    "Knock.Message.Channel.TypeValue": {
+      "chat": "chat",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.Message.EngagementStatuses": {
+      "archived": "archived",
+      "interacted": "interacted",
+      "link_clicked": "linkClicked",
+      "read": "read",
+      "seen": "seen"
+    },
+    "Knock.Message.Source.TypeValue": {
+      "broadcast": "broadcast",
+      "guide": "guide",
+      "workflow": "workflow"
+    },
+    "Knock.Message.Status": {
+      "bounced": "bounced",
+      "delivered": "delivered",
+      "delivery_attempted": "deliveryAttempted",
+      "not_sent": "notSent",
+      "queued": "queued",
+      "sent": "sent",
+      "undelivered": "undelivered"
+    },
+    "Knock.MessageContents.Data": {
+      "MessageChatContent": "messageChatContent",
+      "MessageEmailContent": "messageEmailContent",
+      "MessageInAppFeedContent": "messageInAppFeedContent",
+      "MessagePushContent": "messagePushContent",
+      "MessageSmsContent": "messageSmsContent"
+    },
+    "Knock.MessageDeliveryLogRequest.Body": {
+      "object": "object",
+      "string": "text"
+    },
+    "Knock.MessageDeliveryLogRequest.Method": {
+      "DELETE": "delete",
+      "GET": "get",
+      "PATCH": "patch",
+      "POST": "post",
+      "PUT": "put"
+    },
+    "Knock.MessageDeliveryLogResponse.Body": {
+      "object": "object",
+      "string": "text"
+    },
+    "Knock.MessageEvent.TypeValue": {
+      "message.archived": "messageArchived",
+      "message.bounced": "messageBounced",
+      "message.complaint": "messageComplaint",
+      "message.created": "messageCreated",
+      "message.delivered": "messageDelivered",
+      "message.delivery_attempted": "messageDeliveryAttempted",
+      "message.interacted": "messageInteracted",
+      "message.link_clicked": "messageLinkClicked",
+      "message.not_sent": "messageNotSent",
+      "message.queued": "messageQueued",
+      "message.read": "messageRead",
+      "message.seen": "messageSeen",
+      "message.sent": "messageSent",
+      "message.unarchived": "messageUnarchived",
+      "message.undelivered": "messageUndelivered",
+      "message.unread": "messageUnread",
+      "message.unseen": "messageUnseen"
+    },
+    "Knock.MessageInAppFeedButtonSetBlock.TypeValue": {
+      "button_set": "buttonSet"
+    },
+    "Knock.MessageInAppFeedContent.Blocks": {
+      "MessageInAppFeedButtonSetBlock": "messageInAppFeedButtonSetBlock",
+      "MessageInAppFeedContentBlock": "messageInAppFeedContentBlock"
+    },
+    "Knock.MessageInAppFeedContentBlock.TypeValue": {
+      "markdown": "markdown",
+      "text": "text"
+    },
+    "Knock.MsTeamsChannelData.Connections": {
+      "MsTeamsIncomingWebhookConnection": "msTeamsIncomingWebhookConnection",
+      "MsTeamsTokenConnection": "msTeamsTokenConnection"
+    },
+    "Knock.PreferenceCenterConfigRow.ChannelTypes": {
+      "chat": "chat",
+      "deferred_log": "deferredLog",
+      "email": "email",
+      "http": "http",
+      "in_app": "inApp",
+      "in_app_feed": "inAppFeed",
+      "in_app_guide": "inAppGuide",
+      "log": "log",
+      "push": "push",
+      "sms": "sms"
+    },
+    "Knock.PreferenceCenterConfigRow.TypeValue": {
+      "category": "category",
+      "channel": "channel",
+      "channel_types": "channelTypes",
+      "commercial_subscribed": "commercialSubscribed",
+      "workflow": "workflow"
+    },
+    "Knock.PreferenceSet.Categories": {
+      "any": "any",
+      "object": "preferenceSetCategories"
+    },
+    "Knock.PreferenceSet.ChannelTypes": {
+      "PreferenceSetChannelTypes": "preferenceSetChannelTypes",
+      "any": "any"
+    },
+    "Knock.PreferenceSet.Channels": {
+      "PreferenceSetChannels": "preferenceSetChannels",
+      "any": "any"
+    },
+    "Knock.PreferenceSet.Channels.PreferenceSetChannels": {
+      "PreferenceSetChannelSetting": "preferenceSetChannelSetting",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSet.CommercialSubscribed": {
+      "PreferenceSetCommercialSubscribedSetting": "preferenceSetCommercialSubscribedSetting",
+      "any": "any",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSet.Workflows": {
+      "any": "any",
+      "object": "preferenceSetWorkflows"
+    },
+    "Knock.PreferenceSetChannelTypes.Chat": {
+      "PreferenceSetChannelTypeSetting": "preferenceSetChannelTypeSetting",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSetChannelTypes.Email": {
+      "PreferenceSetChannelTypeSetting": "preferenceSetChannelTypeSetting",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSetChannelTypes.Http": {
+      "PreferenceSetChannelTypeSetting": "preferenceSetChannelTypeSetting",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSetChannelTypes.InAppFeed": {
+      "PreferenceSetChannelTypeSetting": "preferenceSetChannelTypeSetting",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSetChannelTypes.Push": {
+      "PreferenceSetChannelTypeSetting": "preferenceSetChannelTypeSetting",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSetChannelTypes.Sms": {
+      "PreferenceSetChannelTypeSetting": "preferenceSetChannelTypeSetting",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSetRequest.Categories": {
+      "any": "any",
+      "object": "preferenceSetRequestCategories"
+    },
+    "Knock.PreferenceSetRequest.ChannelTypes": {
+      "PreferenceSetChannelTypes": "preferenceSetChannelTypes",
+      "any": "any"
+    },
+    "Knock.PreferenceSetRequest.Channels": {
+      "PreferenceSetChannels": "preferenceSetChannels",
+      "any": "any"
+    },
+    "Knock.PreferenceSetRequest.Channels.PreferenceSetChannels": {
+      "PreferenceSetChannelSetting": "preferenceSetChannelSetting",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSetRequest.CommercialSubscribed": {
+      "PreferenceSetCommercialSubscribedSetting": "preferenceSetCommercialSubscribedSetting",
+      "any": "any",
+      "boolean": "flag"
+    },
+    "Knock.PreferenceSetRequest.PersistenceStrategy": {
+      "merge": "merge",
+      "replace": "replace"
+    },
+    "Knock.PreferenceSetRequest.Workflows": {
+      "any": "any",
+      "object": "preferenceSetRequestWorkflows"
+    },
+    "Knock.PreferenceSetWorkflowCategorySetting": {
+      "boolean": "flag",
+      "object": "preferenceSetWorkflowCategorySettingObject"
+    },
+    "Knock.PreferenceSetWorkflowCategorySetting.PreferenceSetWorkflowCategorySettingObject.ChannelTypes": {
+      "PreferenceSetChannelTypes": "preferenceSetChannelTypes",
+      "any": "any"
+    },
+    "Knock.PreferenceSetWorkflowCategorySetting.PreferenceSetWorkflowCategorySettingObject.Channels": {
+      "PreferenceSetChannels": "preferenceSetChannels",
+      "any": "any"
+    },
+    "Knock.PreferenceSetWorkflowCategorySetting.PreferenceSetWorkflowCategorySettingObject.Channels.PreferenceSetChannels": {
+      "PreferenceSetChannelSetting": "preferenceSetChannelSetting",
+      "boolean": "flag"
+    },
+    "Knock.Recipient": {
+      "Object": "object",
+      "User": "user"
+    },
+    "Knock.RecipientReference": {
+      "object": "objectReference",
+      "string": "text"
+    },
+    "Knock.RecipientReferenceForm": {
+      "object": "objectReference",
+      "string": "text"
+    },
+    "Knock.RecipientRequest": {
+      "InlineIdentifyObjectRequest": "inlineIdentifyObjectRequest",
+      "InlineIdentifyUserRequest": "inlineIdentifyUserRequest",
+      "string": "text"
+    },
+    "Knock.Schedule.Actor": {
+      "Recipient": "recipient",
+      "any": "any"
+    },
+    "Knock.ScheduleRepeatRule.Days": {
+      "fri": "fri",
+      "mon": "mon",
+      "sat": "sat",
+      "sun": "sun",
+      "thu": "thu",
+      "tue": "tue",
+      "wed": "wed"
+    },
+    "Knock.ScheduleRepeatRule.Frequency": {
+      "daily": "daily",
+      "hourly": "hourly",
+      "monthly": "monthly",
+      "weekly": "weekly"
+    },
+    "Knock.SlackChannelData.Connections": {
+      "SlackIncomingWebhookConnection": "slackIncomingWebhookConnection",
+      "SlackTokenConnection": "slackTokenConnection"
+    },
+    "Knock.Tenant.Settings.PreferenceSet": {
+      "PreferenceSet": "preferenceSet",
+      "any": "any"
+    },
+    "Knock.TenantRequest.ChannelData": {
+      "InlineChannelDataRequest": "inlineChannelDataRequest",
+      "any": "any"
+    },
+    "Knock.TenantRequest.ChannelData.InlineChannelDataRequest": {
+      "AWSSNSPushChannelDataDevicesOnly": "awssnsPushChannelDataDevicesOnly",
+      "AWSSNSPushChannelDataTargetARNsOnly": "awssnsPushChannelDataTargetArnsOnly",
+      "DiscordChannelData": "discordChannelData",
+      "MsTeamsChannelData": "msTeamsChannelData",
+      "OneSignalChannelDataPlayerIdsOnly": "oneSignalChannelDataPlayerIdsOnly",
+      "PushChannelDataDevicesOnly": "pushChannelDataDevicesOnly",
+      "PushChannelDataTokensOnly": "pushChannelDataTokensOnly",
+      "SlackChannelData": "slackChannelData"
+    },
+    "Knock.TenantRequest.Preferences": {
+      "InlinePreferenceSetRequest": "inlinePreferenceSetRequest",
+      "any": "any"
+    },
+    "Knock.TenantRequest.Settings.PreferenceSet": {
+      "PreferenceSetRequest": "preferenceSetRequest",
+      "any": "any"
+    },
+    "Knock.WorkflowRecipientRun.Actor": {
+      "RecipientReference": "recipientReference",
+      "any": "any"
+    },
+    "Knock.WorkflowRecipientRun.Status": {
+      "cancelled": "cancelled",
+      "completed": "completed",
+      "exited": "exited",
+      "paused": "paused",
+      "processing": "processing",
+      "queued": "queued"
+    },
+    "Knock.WorkflowRecipientRunDetail.Actor": {
+      "RecipientReference": "recipientReference",
+      "any": "any"
+    },
+    "Knock.WorkflowRecipientRunDetail.Status": {
+      "cancelled": "cancelled",
+      "completed": "completed",
+      "exited": "exited",
+      "paused": "paused",
+      "processing": "processing",
+      "queued": "queued"
+    },
+    "Knock.WorkflowRecipientRunEvent.Status": {
+      "error": "error",
+      "ok": "ok"
+    },
+    "Knock.WorkflowRecipientRunTriggerSource.TypeValue": {
+      "api": "api",
+      "audience": "audience",
+      "broadcast": "broadcast",
+      "integration": "integration",
+      "rehearsal": "rehearsal",
+      "schedule": "schedule",
+      "workflow_step": "workflowStep"
+    }
+  },
+  "nested": [
+    "Knock.API.V1.Audiences.Members.Request.Add",
+    "Knock.API.V1.Audiences.Members.Request.AddQuery",
+    "Knock.API.V1.Audiences.Members.Request.ListQuery",
+    "Knock.API.V1.Audiences.Members.Request.Remove",
+    "Knock.API.V1.Channels.Messages.Bulk.Request.Update",
+    "Knock.API.V1.Channels.Messages.Bulk.Request.Update.Archived",
+    "Knock.API.V1.Channels.Messages.Bulk.Request.Update.DeliveryStatus",
+    "Knock.API.V1.Channels.Messages.Bulk.Request.Update.EngagementStatus",
+    "Knock.API.V1.Integrations.Census.CustomDestination.Reply.Create",
+    "Knock.API.V1.Integrations.Census.CustomDestination.Request.Create",
+    "Knock.API.V1.Integrations.Hightouch.EmbeddedDestination.Reply.Create",
+    "Knock.API.V1.Integrations.Hightouch.EmbeddedDestination.Request.Create",
+    "Knock.API.V1.Messages.Activities.Request.ListQuery",
+    "Knock.API.V1.Messages.Archived.Reply.Delete",
+    "Knock.API.V1.Messages.Archived.Reply.Delete.Channel",
+    "Knock.API.V1.Messages.Archived.Reply.Delete.Channel.TypeValue",
+    "Knock.API.V1.Messages.Archived.Reply.Delete.EngagementStatuses",
+    "Knock.API.V1.Messages.Archived.Reply.Delete.RecipientSnapshot",
+    "Knock.API.V1.Messages.Archived.Reply.Delete.Source",
+    "Knock.API.V1.Messages.Archived.Reply.Delete.Source.BranchPath",
+    "Knock.API.V1.Messages.Archived.Reply.Delete.Source.TypeValue",
+    "Knock.API.V1.Messages.Archived.Reply.Delete.Status",
+    "Knock.API.V1.Messages.Archived.Reply.Mark",
+    "Knock.API.V1.Messages.Archived.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Archived.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Archived.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Archived.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Archived.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Archived.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Archived.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Archived.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark",
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Batch.Archived.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Batch.Archived.Request.Mark",
+    "Knock.API.V1.Messages.Batch.Content.Request.ListQuery",
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark",
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Batch.Interacted.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Batch.Interacted.Request.Mark",
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark",
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Batch.Read.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Batch.Read.Request.Mark",
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark",
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Batch.Seen.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Batch.Seen.Request.Mark",
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark",
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Batch.Unarchived.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Batch.Unarchived.Request.Mark",
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark",
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Batch.Unread.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Batch.Unread.Request.Mark",
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark",
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Batch.Unseen.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Batch.Unseen.Request.Mark",
+    "Knock.API.V1.Messages.DeliveryLogs.Request.ListQuery",
+    "Knock.API.V1.Messages.Events.Request.ListQuery",
+    "Knock.API.V1.Messages.Interacted.Reply.Mark",
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Interacted.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Interacted.Request.Mark",
+    "Knock.API.V1.Messages.Read.Reply.Delete",
+    "Knock.API.V1.Messages.Read.Reply.Delete.Channel",
+    "Knock.API.V1.Messages.Read.Reply.Delete.Channel.TypeValue",
+    "Knock.API.V1.Messages.Read.Reply.Delete.EngagementStatuses",
+    "Knock.API.V1.Messages.Read.Reply.Delete.RecipientSnapshot",
+    "Knock.API.V1.Messages.Read.Reply.Delete.Source",
+    "Knock.API.V1.Messages.Read.Reply.Delete.Source.BranchPath",
+    "Knock.API.V1.Messages.Read.Reply.Delete.Source.TypeValue",
+    "Knock.API.V1.Messages.Read.Reply.Delete.Status",
+    "Knock.API.V1.Messages.Read.Reply.Mark",
+    "Knock.API.V1.Messages.Read.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Read.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Read.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Read.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Read.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Read.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Read.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Read.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Request.ListQuery",
+    "Knock.API.V1.Messages.Request.ListQuery.EngagementStatus",
+    "Knock.API.V1.Messages.Request.ListQuery.Status",
+    "Knock.API.V1.Messages.Seen.Reply.Delete",
+    "Knock.API.V1.Messages.Seen.Reply.Delete.Channel",
+    "Knock.API.V1.Messages.Seen.Reply.Delete.Channel.TypeValue",
+    "Knock.API.V1.Messages.Seen.Reply.Delete.EngagementStatuses",
+    "Knock.API.V1.Messages.Seen.Reply.Delete.RecipientSnapshot",
+    "Knock.API.V1.Messages.Seen.Reply.Delete.Source",
+    "Knock.API.V1.Messages.Seen.Reply.Delete.Source.BranchPath",
+    "Knock.API.V1.Messages.Seen.Reply.Delete.Source.TypeValue",
+    "Knock.API.V1.Messages.Seen.Reply.Delete.Status",
+    "Knock.API.V1.Messages.Seen.Reply.Mark",
+    "Knock.API.V1.Messages.Seen.Reply.Mark.Channel",
+    "Knock.API.V1.Messages.Seen.Reply.Mark.Channel.TypeValue",
+    "Knock.API.V1.Messages.Seen.Reply.Mark.EngagementStatuses",
+    "Knock.API.V1.Messages.Seen.Reply.Mark.RecipientSnapshot",
+    "Knock.API.V1.Messages.Seen.Reply.Mark.Source",
+    "Knock.API.V1.Messages.Seen.Reply.Mark.Source.BranchPath",
+    "Knock.API.V1.Messages.Seen.Reply.Mark.Source.TypeValue",
+    "Knock.API.V1.Messages.Seen.Reply.Mark.Status",
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete",
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.Channel",
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.Channel.TypeValue",
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.EngagementStatuses",
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.RecipientSnapshot",
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.Source",
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.Source.BranchPath",
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.Source.TypeValue",
+    "Knock.API.V1.Messages.Unarchived.Reply.Delete.Status",
+    "Knock.API.V1.Messages.Unread.Reply.Delete",
+    "Knock.API.V1.Messages.Unread.Reply.Delete.Channel",
+    "Knock.API.V1.Messages.Unread.Reply.Delete.Channel.TypeValue",
+    "Knock.API.V1.Messages.Unread.Reply.Delete.EngagementStatuses",
+    "Knock.API.V1.Messages.Unread.Reply.Delete.RecipientSnapshot",
+    "Knock.API.V1.Messages.Unread.Reply.Delete.Source",
+    "Knock.API.V1.Messages.Unread.Reply.Delete.Source.BranchPath",
+    "Knock.API.V1.Messages.Unread.Reply.Delete.Source.TypeValue",
+    "Knock.API.V1.Messages.Unread.Reply.Delete.Status",
+    "Knock.API.V1.Messages.Unseen.Reply.Delete",
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.Channel",
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.Channel.TypeValue",
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.EngagementStatuses",
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.RecipientSnapshot",
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.Source",
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.Source.BranchPath",
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.Source.TypeValue",
+    "Knock.API.V1.Messages.Unseen.Reply.Delete.Status",
+    "Knock.API.V1.Notify.Cancel.RequestValues.CallAsFunction",
+    "Knock.API.V1.Notify.Request.Create",
+    "Knock.API.V1.Notify.Request.CreateHeaders",
+    "Knock.API.V1.Notify.Request.CreateHeaders.Values",
+    "Knock.API.V1.Objects.Bulk.Delete.RequestValues.CallAsFunction",
+    "Knock.API.V1.Objects.Bulk.Set.RequestValues.CallAsFunction",
+    "Knock.API.V1.Objects.Bulk.Subscriptions.Add.RequestValues.CallAsFunction",
+    "Knock.API.V1.Objects.Bulk.Subscriptions.Add.RequestValues.CallAsFunction.Subscriptions",
+    "Knock.API.V1.Objects.Bulk.Subscriptions.Delete.RequestValues.CallAsFunction",
+    "Knock.API.V1.Objects.Bulk.Subscriptions.Delete.RequestValues.CallAsFunction.Subscriptions",
+    "Knock.API.V1.Objects.ChannelData.Request.Set",
+    "Knock.API.V1.Objects.ChannelData.Request.Set.Data",
+    "Knock.API.V1.Objects.Messages.Request.ListQuery",
+    "Knock.API.V1.Objects.Messages.Request.ListQuery.EngagementStatus",
+    "Knock.API.V1.Objects.Messages.Request.ListQuery.Status",
+    "Knock.API.V1.Objects.Preferences.Request.Update",
+    "Knock.API.V1.Objects.Preferences.Request.Update.Categories",
+    "Knock.API.V1.Objects.Preferences.Request.Update.ChannelTypes",
+    "Knock.API.V1.Objects.Preferences.Request.Update.Channels",
+    "Knock.API.V1.Objects.Preferences.Request.Update.Channels.PreferenceSetChannels",
+    "Knock.API.V1.Objects.Preferences.Request.Update.CommercialSubscribed",
+    "Knock.API.V1.Objects.Preferences.Request.Update.PersistenceStrategy",
+    "Knock.API.V1.Objects.Preferences.Request.Update.Workflows",
+    "Knock.API.V1.Objects.Request.ListQuery",
+    "Knock.API.V1.Objects.Request.Set",
+    "Knock.API.V1.Objects.Request.Set.ChannelData",
+    "Knock.API.V1.Objects.Schedules.Request.ListQuery",
+    "Knock.API.V1.Objects.Subscriptions.Request.Add",
+    "Knock.API.V1.Objects.Subscriptions.Request.Delete",
+    "Knock.API.V1.Objects.Subscriptions.Request.ListQuery",
+    "Knock.API.V1.Objects.Subscriptions.Request.ListQuery.Mode",
+    "Knock.API.V1.Providers.MsTeams.AuthCheck.Request.GetQuery",
+    "Knock.API.V1.Providers.MsTeams.Channels.Request.ListQuery",
+    "Knock.API.V1.Providers.MsTeams.RevokeAccess.Reply.CallAsFunction",
+    "Knock.API.V1.Providers.MsTeams.RevokeAccess.RequestValues.CallAsFunctionQuery",
+    "Knock.API.V1.Providers.MsTeams.Teams.Request.ListQuery",
+    "Knock.API.V1.Providers.Slack.AuthCheck.Request.GetQuery",
+    "Knock.API.V1.Providers.Slack.Channels.Request.ListQuery",
+    "Knock.API.V1.Providers.Slack.RevokeAccess.Reply.CallAsFunction",
+    "Knock.API.V1.Providers.Slack.RevokeAccess.RequestValues.CallAsFunctionQuery",
+    "Knock.API.V1.Schedules.Bulk.Create.RequestValues.CallAsFunction",
+    "Knock.API.V1.Schedules.Bulk.Create.RequestValues.CallAsFunction.Schedules",
+    "Knock.API.V1.Schedules.Bulk.Create.RequestValues.CallAsFunction.Schedules.Actor",
+    "Knock.API.V1.Schedules.Bulk.Create.RequestValues.CallAsFunction.Schedules.Tenant",
+    "Knock.API.V1.Schedules.Request.Create",
+    "Knock.API.V1.Schedules.Request.Create.Actor",
+    "Knock.API.V1.Schedules.Request.Create.Tenant",
+    "Knock.API.V1.Schedules.Request.Delete",
+    "Knock.API.V1.Schedules.Request.ListQuery",
+    "Knock.API.V1.Schedules.Request.Update",
+    "Knock.API.V1.Schedules.Request.Update.Actor",
+    "Knock.API.V1.Schedules.Request.Update.Tenant",
+    "Knock.API.V1.Tenants.Bulk.Delete.RequestValues.CallAsFunctionQuery",
+    "Knock.API.V1.Tenants.Bulk.Set.RequestValues.CallAsFunction",
+    "Knock.API.V1.Tenants.Request.GetQuery",
+    "Knock.API.V1.Tenants.Request.ListQuery",
+    "Knock.API.V1.Tenants.Request.Set",
+    "Knock.API.V1.Tenants.Request.Set.ChannelData",
+    "Knock.API.V1.Tenants.Request.Set.ChannelData.InlineChannelDataRequest",
+    "Knock.API.V1.Tenants.Request.Set.Settings",
+    "Knock.API.V1.Tenants.Request.Set.Settings.Branding",
+    "Knock.API.V1.Tenants.Request.Set.Settings.PreferenceSet",
+    "Knock.API.V1.Tenants.Request.SetQuery",
+    "Knock.API.V1.Users.Bulk.Delete.RequestValues.CallAsFunction",
+    "Knock.API.V1.Users.Bulk.Identify.RequestValues.CallAsFunction",
+    "Knock.API.V1.Users.Bulk.Preferences.Request.Set",
+    "Knock.API.V1.Users.ChannelData.Request.Set",
+    "Knock.API.V1.Users.ChannelData.Request.Set.Data",
+    "Knock.API.V1.Users.Feeds.Request.ListQuery",
+    "Knock.API.V1.Users.Feeds.Request.ListQuery.Archived",
+    "Knock.API.V1.Users.Feeds.Request.ListQuery.Mode",
+    "Knock.API.V1.Users.Feeds.Request.ListQuery.Status",
+    "Knock.API.V1.Users.Guides.Engagements.Reset.RequestValues.CallAsFunction",
+    "Knock.API.V1.Users.Guides.Messages.Archived.Request.Delete",
+    "Knock.API.V1.Users.Guides.Messages.Archived.Request.MarkUserIdMessageId",
+    "Knock.API.V1.Users.Guides.Messages.Archived.Request.MarkUserIdRequest",
+    "Knock.API.V1.Users.Guides.Messages.Interacted.Request.MarkUserIdMessageId",
+    "Knock.API.V1.Users.Guides.Messages.Interacted.Request.MarkUserIdRequest",
+    "Knock.API.V1.Users.Guides.Messages.Seen.Request.MarkUserIdMessageId",
+    "Knock.API.V1.Users.Guides.Messages.Seen.Request.MarkUserIdRequest",
+    "Knock.API.V1.Users.Guides.Request.ListQuery",
+    "Knock.API.V1.Users.Messages.Request.ListQuery",
+    "Knock.API.V1.Users.Messages.Request.ListQuery.EngagementStatus",
+    "Knock.API.V1.Users.Messages.Request.ListQuery.Status",
+    "Knock.API.V1.Users.Preferences.Request.GetQuery",
+    "Knock.API.V1.Users.Preferences.Request.Update",
+    "Knock.API.V1.Users.Preferences.Request.Update.Categories",
+    "Knock.API.V1.Users.Preferences.Request.Update.ChannelTypes",
+    "Knock.API.V1.Users.Preferences.Request.Update.Channels",
+    "Knock.API.V1.Users.Preferences.Request.Update.Channels.PreferenceSetChannels",
+    "Knock.API.V1.Users.Preferences.Request.Update.CommercialSubscribed",
+    "Knock.API.V1.Users.Preferences.Request.Update.PersistenceStrategy",
+    "Knock.API.V1.Users.Preferences.Request.Update.Workflows",
+    "Knock.API.V1.Users.Request.Identify",
+    "Knock.API.V1.Users.Request.Identify.ChannelData",
+    "Knock.API.V1.Users.Request.ListQuery",
+    "Knock.API.V1.Users.Request.ListQuery.Order",
+    "Knock.API.V1.Users.Request.Merge",
+    "Knock.API.V1.Users.Schedules.Request.ListQuery",
+    "Knock.API.V1.Users.Subscriptions.Request.ListQuery",
+    "Knock.API.V1.WorkflowRecipientRuns.Request.ListQuery",
+    "Knock.API.V1.WorkflowRecipientRuns.Request.ListQuery.Status",
+    "Knock.API.V1.Workflows.Request.Cancel",
+    "Knock.API.V1.Workflows.Request.Trigger",
+    "Knock.API.V1.Workflows.Request.Trigger.Actor",
+    "Knock.API.V1.Workflows.Request.Trigger.Settings",
+    "Knock.API.V1.Workflows.Request.Trigger.Tenant",
+    "Knock.API.V1.Workflows.Request.TriggerHeaders",
+    "Knock.API.V1.Workflows.Request.TriggerHeaders.Values",
+    "Knock.AWSSNSPushChannelDataDevicesOnly.Devices",
+    "Knock.AWSSNSPushChannelDataFull.Devices",
+    "Knock.Activity.Actor",
+    "Knock.AudienceMemberRequest.User",
+    "Knock.AudienceMemberRequest.User.ChannelData",
+    "Knock.Block.TypeValue",
+    "Knock.BulkOperation.ErrorItems",
+    "Knock.BulkOperation.Status",
+    "Knock.BulkPreferenceSetRequest.Categories",
+    "Knock.BulkPreferenceSetRequest.ChannelTypes",
+    "Knock.BulkPreferenceSetRequest.Channels",
+    "Knock.BulkPreferenceSetRequest.Channels.PreferenceSetChannels",
+    "Knock.BulkPreferenceSetRequest.CommercialSubscribed",
+    "Knock.BulkPreferenceSetRequest.PersistenceStrategy",
+    "Knock.BulkPreferenceSetRequest.Workflows",
+    "Knock.BulkSetObjectRequest.ChannelData",
+    "Knock.BulkSetObjectRequest.ChannelData.InlineChannelDataRequest",
+    "Knock.BulkSetObjectRequest.Preferences",
+    "Knock.ChannelData.Data",
+    "Knock.ChannelData.Provider",
+    "Knock.ChannelsForMsTeamsProviderResponse.MsTeamsChannels",
+    "Knock.ChannelsForSlackProviderResponse.SlackChannels",
+    "Knock.Condition.Operator",
+    "Knock.DiscordChannelData.Connections",
+    "Knock.DiscordIncomingWebhookConnection.IncomingWebhook",
+    "Knock.GuidesResponse.Entries",
+    "Knock.GuidesResponse.Entries.ActivationUrlPatterns",
+    "Knock.GuidesResponse.Entries.ActivationUrlRules",
+    "Knock.GuidesResponse.Entries.Steps",
+    "Knock.GuidesResponse.Entries.Steps.Message",
+    "Knock.GuidesResponse.GuideGroups",
+    "Knock.GuidesResponse.IneligibleGuides",
+    "Knock.GuidesResponse.IneligibleGuides.Reason",
+    "Knock.InAppFeedItem.Blocks",
+    "Knock.InAppFeedItem.Source",
+    "Knock.InlineIdentifyObjectRequest.ChannelData",
+    "Knock.InlineIdentifyObjectRequest.ChannelData.InlineChannelDataRequest",
+    "Knock.InlineIdentifyObjectRequest.Preferences",
+    "Knock.InlineIdentifyUserRequest.ChannelData",
+    "Knock.ListAudienceMembersResponse.PageInfo",
+    "Knock.Message.Channel",
+    "Knock.Message.Channel.TypeValue",
+    "Knock.Message.EngagementStatuses",
+    "Knock.Message.RecipientSnapshot",
+    "Knock.Message.Source",
+    "Knock.Message.Source.BranchPath",
+    "Knock.Message.Source.TypeValue",
+    "Knock.Message.Status",
+    "Knock.MessageChatContent.Template",
+    "Knock.MessageContents.Data",
+    "Knock.MessageDeliveryLogRequest.Body",
+    "Knock.MessageDeliveryLogRequest.Method",
+    "Knock.MessageDeliveryLogResponse.Body",
+    "Knock.MessageEvent.TypeValue",
+    "Knock.MessageInAppFeedButtonSetBlock.Buttons",
+    "Knock.MessageInAppFeedButtonSetBlock.TypeValue",
+    "Knock.MessageInAppFeedContent.Blocks",
+    "Knock.MessageInAppFeedContentBlock.TypeValue",
+    "Knock.MsTeamsAuthCheckResponse.Connection",
+    "Knock.MsTeamsChannelData.Connections",
+    "Knock.MsTeamsIncomingWebhookConnection.IncomingWebhook",
+    "Knock.PreferenceCenterConfigRow.ChannelTypes",
+    "Knock.PreferenceCenterConfigRow.TypeValue",
+    "Knock.PreferenceCenterConfigWithMetadata.Branding",
+    "Knock.PreferenceCenterConfigWithMetadata.Branding.Dark",
+    "Knock.PreferenceSet.Categories",
+    "Knock.PreferenceSet.ChannelTypes",
+    "Knock.PreferenceSet.Channels",
+    "Knock.PreferenceSet.Channels.PreferenceSetChannels",
+    "Knock.PreferenceSet.CommercialSubscribed",
+    "Knock.PreferenceSet.Workflows",
+    "Knock.PreferenceSetChannelTypes.Chat",
+    "Knock.PreferenceSetChannelTypes.Email",
+    "Knock.PreferenceSetChannelTypes.Http",
+    "Knock.PreferenceSetChannelTypes.InAppFeed",
+    "Knock.PreferenceSetChannelTypes.Push",
+    "Knock.PreferenceSetChannelTypes.Sms",
+    "Knock.PreferenceSetRequest.Categories",
+    "Knock.PreferenceSetRequest.ChannelTypes",
+    "Knock.PreferenceSetRequest.Channels",
+    "Knock.PreferenceSetRequest.Channels.PreferenceSetChannels",
+    "Knock.PreferenceSetRequest.CommercialSubscribed",
+    "Knock.PreferenceSetRequest.PersistenceStrategy",
+    "Knock.PreferenceSetRequest.Workflows",
+    "Knock.PreferenceSetWorkflowCategorySetting.PreferenceSetWorkflowCategorySettingObject",
+    "Knock.PreferenceSetWorkflowCategorySetting.PreferenceSetWorkflowCategorySettingObject.ChannelTypes",
+    "Knock.PreferenceSetWorkflowCategorySetting.PreferenceSetWorkflowCategorySettingObject.Channels",
+    "Knock.PreferenceSetWorkflowCategorySetting.PreferenceSetWorkflowCategorySettingObject.Channels.PreferenceSetChannels",
+    "Knock.PushChannelDataDevicesOnly.Devices",
+    "Knock.PushChannelDataFull.Devices",
+    "Knock.RecipientReference.ObjectReference",
+    "Knock.RecipientReferenceForm.ObjectReference",
+    "Knock.Schedule.Actor",
+    "Knock.ScheduleRepeatRule.Days",
+    "Knock.ScheduleRepeatRule.Frequency",
+    "Knock.SlackAuthCheckResponse.Connection",
+    "Knock.SlackChannelData.Connections",
+    "Knock.SlackChannelData.Token",
+    "Knock.SlackIncomingWebhookConnection.IncomingWebhook",
+    "Knock.TeamsForMsTeamsProviderResponse.MsTeamsTeams",
+    "Knock.Tenant.Settings",
+    "Knock.Tenant.Settings.Branding",
+    "Knock.Tenant.Settings.PreferenceSet",
+    "Knock.TenantRequest.ChannelData",
+    "Knock.TenantRequest.ChannelData.InlineChannelDataRequest",
+    "Knock.TenantRequest.Preferences",
+    "Knock.TenantRequest.Settings",
+    "Knock.TenantRequest.Settings.Branding",
+    "Knock.TenantRequest.Settings.PreferenceSet",
+    "Knock.UserInAppFeedResponse.Meta",
+    "Knock.UserInAppFeedSettingsResponse.Features",
+    "Knock.WorkflowRecipientRun.Actor",
+    "Knock.WorkflowRecipientRun.Status",
+    "Knock.WorkflowRecipientRunDetail.Actor",
+    "Knock.WorkflowRecipientRunDetail.Status",
+    "Knock.WorkflowRecipientRunEvent.Status",
+    "Knock.WorkflowRecipientRunTriggerSource.TypeValue"
+  ],
+  "operations": {
+    "DELETE /v1/audiences/{key}/members": "v1.audiences.members.remove(key:_:)",
+    "DELETE /v1/messages/{message_id}/archived": "v1.messages.archived.delete(messageId:)",
+    "DELETE /v1/messages/{message_id}/read": "v1.messages.read.delete(messageId:)",
+    "DELETE /v1/messages/{message_id}/seen": "v1.messages.seen.delete(messageId:)",
+    "DELETE /v1/messages/{message_id}/unarchived": "v1.messages.unarchived.delete(messageId:)",
+    "DELETE /v1/messages/{message_id}/unread": "v1.messages.unread.delete(messageId:)",
+    "DELETE /v1/messages/{message_id}/unseen": "v1.messages.unseen.delete(messageId:)",
+    "DELETE /v1/objects/{collection}/{object_id}": "v1.objects.delete(collection:objectId:)",
+    "DELETE /v1/objects/{collection}/{object_id}/channel_data/{channel_id}": "v1.objects.channelData.unset(collection:objectId:channelId:)",
+    "DELETE /v1/objects/{collection}/{object_id}/preferences/{id}": "v1.objects.preferences.delete(collection:objectId:id:)",
+    "DELETE /v1/objects/{collection}/{object_id}/subscriptions": "v1.objects.subscriptions.delete(collection:objectId:_:)",
+    "DELETE /v1/schedules": "v1.schedules.delete(_:)",
+    "DELETE /v1/tenants/{id}": "v1.tenants.delete(id:)",
+    "DELETE /v1/users/{user_id}": "v1.users.delete(userId:)",
+    "DELETE /v1/users/{user_id}/channel_data/{channel_id}": "v1.users.channelData.unset(userId:channelId:)",
+    "DELETE /v1/users/{user_id}/guides/messages/archived": "v1.users.guides.messages.archived.delete(userId:_:)",
+    "DELETE /v1/users/{user_id}/preferences/{id}": "v1.users.preferences.delete(userId:id:)",
+    "GET /v1/audiences/{key}/members": "v1.audiences.members.list(key:_:)",
+    "GET /v1/bulk_operations/{id}": "v1.bulkOperations.get(id:)",
+    "GET /v1/messages": "v1.messages.list(_:)",
+    "GET /v1/messages/batch/content": "v1.messages.batch.content.list(_:)",
+    "GET /v1/messages/{message_id}": "v1.messages.get(messageId:)",
+    "GET /v1/messages/{message_id}/activities": "v1.messages.activities.list(messageId:_:)",
+    "GET /v1/messages/{message_id}/content": "v1.messages.content.get(messageId:)",
+    "GET /v1/messages/{message_id}/delivery_logs": "v1.messages.deliveryLogs.list(messageId:_:)",
+    "GET /v1/messages/{message_id}/events": "v1.messages.events.list(messageId:_:)",
+    "GET /v1/objects/{collection}": "v1.objects.list(collection:_:)",
+    "GET /v1/objects/{collection}/{object_id}": "v1.objects.get(collection:objectId:)",
+    "GET /v1/objects/{collection}/{object_id}/channel_data/{channel_id}": "v1.objects.channelData.get(collection:objectId:channelId:)",
+    "GET /v1/objects/{collection}/{object_id}/messages": "v1.objects.messages.list(collection:objectId:_:)",
+    "GET /v1/objects/{collection}/{object_id}/preferences": "v1.objects.preferences.list(collection:objectId:)",
+    "GET /v1/objects/{collection}/{object_id}/preferences/{id}": "v1.objects.preferences.get(collection:objectId:id:)",
+    "GET /v1/objects/{collection}/{object_id}/schedules": "v1.objects.schedules.list(collection:objectId:_:)",
+    "GET /v1/objects/{collection}/{object_id}/subscriptions": "v1.objects.subscriptions.list(collection:objectId:_:)",
+    "GET /v1/providers/ms-teams/{channel_id}/auth_check": "v1.providers.msTeams.authCheck.get(channelId:_:)",
+    "GET /v1/providers/ms-teams/{channel_id}/channels": "v1.providers.msTeams.channels.list(channelId:_:)",
+    "GET /v1/providers/ms-teams/{channel_id}/teams": "v1.providers.msTeams.teams.list(channelId:_:)",
+    "GET /v1/providers/slack/{channel_id}/auth_check": "v1.providers.slack.authCheck.get(channelId:_:)",
+    "GET /v1/providers/slack/{channel_id}/channels": "v1.providers.slack.channels.list(channelId:_:)",
+    "GET /v1/schedules": "v1.schedules.list(_:)",
+    "GET /v1/tenants": "v1.tenants.list(_:)",
+    "GET /v1/tenants/{id}": "v1.tenants.get(id:_:)",
+    "GET /v1/users": "v1.users.list(_:)",
+    "GET /v1/users/{user_id}": "v1.users.get(userId:)",
+    "GET /v1/users/{user_id}/channel_data/{channel_id}": "v1.users.channelData.get(userId:channelId:)",
+    "GET /v1/users/{user_id}/feeds/{id}": "v1.users.feeds.list(userId:id:_:)",
+    "GET /v1/users/{user_id}/feeds/{id}/settings": "v1.users.feeds.settings.get(userId:id:)",
+    "GET /v1/users/{user_id}/guides/{channel_id}": "v1.users.guides.list(userId:channelId:_:)",
+    "GET /v1/users/{user_id}/messages": "v1.users.messages.list(userId:_:)",
+    "GET /v1/users/{user_id}/preference_center/config": "v1.users.preferenceCenter.config.get(userId:)",
+    "GET /v1/users/{user_id}/preferences": "v1.users.preferences.list(userId:)",
+    "GET /v1/users/{user_id}/preferences/{id}": "v1.users.preferences.get(userId:id:_:)",
+    "GET /v1/users/{user_id}/schedules": "v1.users.schedules.list(userId:_:)",
+    "GET /v1/users/{user_id}/subscriptions": "v1.users.subscriptions.list(userId:_:)",
+    "GET /v1/workflow_recipient_runs": "v1.workflowRecipientRuns.list(_:)",
+    "GET /v1/workflow_recipient_runs/{id}": "v1.workflowRecipientRuns.get(id:)",
+    "POST /v1/audiences/{key}/members": "v1.audiences.members.add(key:_:_:)",
+    "POST /v1/channels/{channel_id}/messages/bulk/{action}": "v1.channels.messages.bulk.update(channelId:action:_:)",
+    "POST /v1/integrations/census/custom-destination": "v1.integrations.census.customDestination.create(_:)",
+    "POST /v1/integrations/hightouch/embedded-destination": "v1.integrations.hightouch.embeddedDestination.create(_:)",
+    "POST /v1/messages/batch/archived": "v1.messages.batch.archived.mark(_:)",
+    "POST /v1/messages/batch/interacted": "v1.messages.batch.interacted.mark(_:)",
+    "POST /v1/messages/batch/read": "v1.messages.batch.read.mark(_:)",
+    "POST /v1/messages/batch/seen": "v1.messages.batch.seen.mark(_:)",
+    "POST /v1/messages/batch/unarchived": "v1.messages.batch.unarchived.mark(_:)",
+    "POST /v1/messages/batch/unread": "v1.messages.batch.unread.mark(_:)",
+    "POST /v1/messages/batch/unseen": "v1.messages.batch.unseen.mark(_:)",
+    "POST /v1/notify": "v1.notify.create(_:_:)",
+    "POST /v1/notify/cancel": "v1.notify.cancel.callAsFunction(_:)",
+    "POST /v1/objects/{collection}/bulk/delete": "v1.objects.bulk.delete.callAsFunction(collection:_:)",
+    "POST /v1/objects/{collection}/bulk/set": "v1.objects.bulk.set.callAsFunction(collection:_:)",
+    "POST /v1/objects/{collection}/bulk/subscriptions/add": "v1.objects.bulk.subscriptions.add.callAsFunction(collection:_:)",
+    "POST /v1/objects/{collection}/bulk/subscriptions/delete": "v1.objects.bulk.subscriptions.delete.callAsFunction(collection:_:)",
+    "POST /v1/objects/{collection}/{object_id}/subscriptions": "v1.objects.subscriptions.add(collection:objectId:_:)",
+    "POST /v1/schedules": "v1.schedules.create(_:)",
+    "POST /v1/schedules/bulk/create": "v1.schedules.bulk.create.callAsFunction(_:)",
+    "POST /v1/tenants/bulk/delete": "v1.tenants.bulk.delete.callAsFunction(_:)",
+    "POST /v1/tenants/bulk/set": "v1.tenants.bulk.set.callAsFunction(_:)",
+    "POST /v1/users/bulk/delete": "v1.users.bulk.delete.callAsFunction(_:)",
+    "POST /v1/users/bulk/identify": "v1.users.bulk.identify.callAsFunction(_:)",
+    "POST /v1/users/bulk/preferences": "v1.users.bulk.preferences.set(_:)",
+    "POST /v1/users/{user_id}/merge": "v1.users.merge(userId:_:)",
+    "POST /v1/users/{user_id}/preference_center/signed_url": "v1.users.preferenceCenter.signedUrl.create(userId:)",
+    "POST /v1/workflows/{key}/cancel": "v1.workflows.cancel(key:_:)",
+    "POST /v1/workflows/{key}/trigger": "v1.workflows.trigger(key:_:_:)",
+    "PUT /v1/messages/{message_id}/archived": "v1.messages.archived.mark(messageId:)",
+    "PUT /v1/messages/{message_id}/interacted": "v1.messages.interacted.mark(messageId:_:)",
+    "PUT /v1/messages/{message_id}/read": "v1.messages.read.mark(messageId:)",
+    "PUT /v1/messages/{message_id}/seen": "v1.messages.seen.mark(messageId:)",
+    "PUT /v1/objects/{collection}/{object_id}": "v1.objects.set(collection:objectId:_:)",
+    "PUT /v1/objects/{collection}/{object_id}/channel_data/{channel_id}": "v1.objects.channelData.set(collection:objectId:channelId:_:)",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}": "v1.objects.preferences.update(collection:objectId:id:_:)",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/categories": "v1.objects.preferences.categories.update(collection:objectId:id:)",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/categories/{key}": "v1.objects.preferences.categories.update(collection:objectId:id:key:)",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/channel_types": "v1.objects.preferences.channelTypes.update(collection:objectId:id:)",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/channel_types/{type}": "v1.objects.preferences.channelTypes.update(collection:objectId:id:type:)",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/workflows": "v1.objects.preferences.workflows.update(collection:objectId:id:)",
+    "PUT /v1/objects/{collection}/{object_id}/preferences/{id}/workflows/{key}": "v1.objects.preferences.workflows.update(collection:objectId:id:key:)",
+    "PUT /v1/providers/ms-teams/{channel_id}/revoke_access": "v1.providers.msTeams.revokeAccess.callAsFunction(channelId:_:)",
+    "PUT /v1/providers/slack/{channel_id}/revoke_access": "v1.providers.slack.revokeAccess.callAsFunction(channelId:_:)",
+    "PUT /v1/schedules": "v1.schedules.update(_:)",
+    "PUT /v1/tenants/{id}": "v1.tenants.set(id:_:_:)",
+    "PUT /v1/users/{user_id}": "v1.users.identify(userId:_:)",
+    "PUT /v1/users/{user_id}/channel_data/{channel_id}": "v1.users.channelData.set(userId:channelId:_:)",
+    "PUT /v1/users/{user_id}/guides/engagements/reset": "v1.users.guides.engagements.reset.callAsFunction(userId:_:)",
+    "PUT /v1/users/{user_id}/guides/messages/archived": "v1.users.guides.messages.archived.mark(userId:_:)",
+    "PUT /v1/users/{user_id}/guides/messages/interacted": "v1.users.guides.messages.interacted.mark(userId:_:)",
+    "PUT /v1/users/{user_id}/guides/messages/seen": "v1.users.guides.messages.seen.mark(userId:_:)",
+    "PUT /v1/users/{user_id}/guides/messages/{message_id}/archived": "v1.users.guides.messages.archived.mark(userId:messageId:_:)",
+    "PUT /v1/users/{user_id}/guides/messages/{message_id}/interacted": "v1.users.guides.messages.interacted.mark(userId:messageId:_:)",
+    "PUT /v1/users/{user_id}/guides/messages/{message_id}/seen": "v1.users.guides.messages.seen.mark(userId:messageId:_:)",
+    "PUT /v1/users/{user_id}/preferences/{id}": "v1.users.preferences.update(userId:id:_:)",
+    "PUT /v1/users/{user_id}/preferences/{id}/categories": "v1.users.preferences.categories.update(userId:id:)",
+    "PUT /v1/users/{user_id}/preferences/{id}/categories/{key}": "v1.users.preferences.categories.update(userId:id:key:)",
+    "PUT /v1/users/{user_id}/preferences/{id}/channel_types": "v1.users.preferences.channelTypes.update(userId:id:)",
+    "PUT /v1/users/{user_id}/preferences/{id}/channel_types/{type}": "v1.users.preferences.channelTypes.update(userId:id:type:)",
+    "PUT /v1/users/{user_id}/preferences/{id}/workflows": "v1.users.preferences.workflows.update(userId:id:)",
+    "PUT /v1/users/{user_id}/preferences/{id}/workflows/{key}": "v1.users.preferences.workflows.update(userId:id:key:)"
+  },
+  "types": {
+    "AWSSNSPushChannelDataDevicesOnly": "AWSSNSPushChannelDataDevicesOnly",
+    "AWSSNSPushChannelDataFull": "AWSSNSPushChannelDataFull",
+    "AWSSNSPushChannelDataTargetARNsOnly": "AWSSNSPushChannelDataTargetARNsOnly",
+    "Activity": "Activity",
+    "AudienceMember": "AudienceMember",
+    "AudienceMemberRequest": "AudienceMemberRequest",
+    "Block": "Block",
+    "BulkOperation": "BulkOperation",
+    "BulkPreferenceSetRequest": "BulkPreferenceSetRequest",
+    "BulkSetObjectRequest": "BulkSetObjectRequest",
+    "ChannelData": "ChannelData",
+    "ChannelsForMsTeamsProviderResponse": "ChannelsForMsTeamsProviderResponse",
+    "ChannelsForSlackProviderResponse": "ChannelsForSlackProviderResponse",
+    "Condition": "Condition",
+    "DiscordChannelConnection": "DiscordChannelConnection",
+    "DiscordChannelData": "DiscordChannelData",
+    "DiscordIncomingWebhookConnection": "DiscordIncomingWebhookConnection",
+    "GuideActionResponse": "GuideActionResponse",
+    "GuidesResponse": "GuidesResponse",
+    "InAppFeedItem": "InAppFeedItem",
+    "InlineIdentifyObjectRequest": "InlineIdentifyObjectRequest",
+    "InlineIdentifyUserRequest": "InlineIdentifyUserRequest",
+    "InlineTenantRequest": "InlineTenantRequest",
+    "ListActivitiesResponse": "ListActivitiesResponse",
+    "ListAudienceMembersResponse": "ListAudienceMembersResponse",
+    "ListMessageDeliveryLogsResponse": "ListMessageDeliveryLogsResponse",
+    "ListMessageEventsResponse": "ListMessageEventsResponse",
+    "ListMessagesResponse": "ListMessagesResponse",
+    "ListObjectsResponse": "ListObjectsResponse",
+    "ListSchedulesResponse": "ListSchedulesResponse",
+    "ListSubscriptionsResponse": "ListSubscriptionsResponse",
+    "ListTenantsResponse": "ListTenantsResponse",
+    "ListUsersResponse": "ListUsersResponse",
+    "ListWorkflowRecipientRunsResponse": "ListWorkflowRecipientRunsResponse",
+    "Message": "Message",
+    "MessageChatContent": "MessageChatContent",
+    "MessageContents": "MessageContents",
+    "MessageDeliveryLog": "MessageDeliveryLog",
+    "MessageDeliveryLogRequest": "MessageDeliveryLogRequest",
+    "MessageDeliveryLogResponse": "MessageDeliveryLogResponse",
+    "MessageEmailContent": "MessageEmailContent",
+    "MessageEvent": "MessageEvent",
+    "MessageInAppFeedButtonSetBlock": "MessageInAppFeedButtonSetBlock",
+    "MessageInAppFeedContent": "MessageInAppFeedContent",
+    "MessageInAppFeedContentBlock": "MessageInAppFeedContentBlock",
+    "MessagePushContent": "MessagePushContent",
+    "MessageSmsContent": "MessageSmsContent",
+    "MsTeamsAuthCheckResponse": "MsTeamsAuthCheckResponse",
+    "MsTeamsChannelData": "MsTeamsChannelData",
+    "MsTeamsIncomingWebhookConnection": "MsTeamsIncomingWebhookConnection",
+    "MsTeamsTokenConnection": "MsTeamsTokenConnection",
+    "Notify Response": "NotifyResponse",
+    "Object": "Object",
+    "ObjectReference (Form)": "ObjectReferenceForm",
+    "OneSignalChannelDataPlayerIdsOnly": "OneSignalChannelDataPlayerIdsOnly",
+    "PageInfo": "PageInfo",
+    "PreferenceCenterConfigData": "PreferenceCenterConfigData",
+    "PreferenceCenterConfigRow": "PreferenceCenterConfigRow",
+    "PreferenceCenterConfigWithMetadata": "PreferenceCenterConfigWithMetadata",
+    "PreferenceCenterSignedUrlResponse": "PreferenceCenterSignedUrlResponse",
+    "PreferenceSet": "PreferenceSet",
+    "PreferenceSetChannelSetting": "PreferenceSetChannelSetting",
+    "PreferenceSetChannelTypeSetting": "PreferenceSetChannelTypeSetting",
+    "PreferenceSetChannelTypes": "PreferenceSetChannelTypes",
+    "PreferenceSetCommercialSubscribedSetting": "PreferenceSetCommercialSubscribedSetting",
+    "PreferenceSetRequest": "PreferenceSetRequest",
+    "PreferenceSetWorkflowCategorySetting": "PreferenceSetWorkflowCategorySetting",
+    "PushChannelDataDevicesOnly": "PushChannelDataDevicesOnly",
+    "PushChannelDataFull": "PushChannelDataFull",
+    "PushChannelDataTokensOnly": "PushChannelDataTokensOnly",
+    "Recipient": "Recipient",
+    "RecipientReference": "RecipientReference",
+    "RecipientReference (Form)": "RecipientReferenceForm",
+    "RecipientRequest": "RecipientRequest",
+    "Schedule": "Schedule",
+    "ScheduleRepeatRule": "ScheduleRepeatRule",
+    "SlackAuthCheckResponse": "SlackAuthCheckResponse",
+    "SlackChannelData": "SlackChannelData",
+    "SlackIncomingWebhookConnection": "SlackIncomingWebhookConnection",
+    "SlackTokenConnection": "SlackTokenConnection",
+    "Subscription": "Subscription",
+    "TeamsForMsTeamsProviderResponse": "TeamsForMsTeamsProviderResponse",
+    "Tenant": "Tenant",
+    "TenantRequest": "TenantRequest",
+    "TriggerWorkflowResponse": "TriggerWorkflowResponse",
+    "User": "User",
+    "UserInAppFeedResponse": "UserInAppFeedResponse",
+    "UserInAppFeedSettingsResponse": "UserInAppFeedSettingsResponse",
+    "WorkflowRecipientRun": "WorkflowRecipientRun",
+    "WorkflowRecipientRunDetail": "WorkflowRecipientRunDetail",
+    "WorkflowRecipientRunEvent": "WorkflowRecipientRunEvent",
+    "WorkflowRecipientRunTriggerSource": "WorkflowRecipientRunTriggerSource"
+  }
+}
