@@ -1,0 +1,15 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/knocklabs/docs/main/data/specs/api/openapi.yml",
+    "file": "Tests/Fixtures/api.yml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/knocklabs/docs/main/data/specs/mapi/openapi.yml",
+    "file": "Tests/Fixtures/mapi.yml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/knocklabs/docs/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

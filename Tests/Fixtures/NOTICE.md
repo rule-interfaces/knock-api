@@ -1,13 +1,15 @@
 # Notice
 
 `api.yml` and `mapi.yml` in this folder are Knock's description of its API and of its Management API, copied from
-https://github.com/knocklabs/docs at commit `455f24f33` (committed 23 December 2026), where they stand at
-`data/specs/api/openapi.yml` and `data/specs/mapi/openapi.yml`. They were copied on 28 December 2026 and are
-unchanged; `api.yml` and `mapi.yml` are only their names here. They had not changed in that repository on the day
-they were copied.
+https://github.com/knocklabs/docs, where they stand on `main` at `data/specs/api/openapi.yml` and
+`data/specs/mapi/openapi.yml`; `api.yml` and `mapi.yml` are only their names here.
 
 That repository is licensed under the MIT License, Copyright (c) 2023 Knock Labs, Inc. Its licence stands unchanged in
 `LICENSE` in this folder.
+
+The weekly update (`.github/workflows/update.yml`) copies the two files again, from the addresses in `source.json`, so
+the history of each says when its copy was made; the update stops when the licence text changes. The files are not
+changed by us.
 
 ## Corrections
 
