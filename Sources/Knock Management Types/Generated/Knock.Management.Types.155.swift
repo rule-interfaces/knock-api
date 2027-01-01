@@ -1,62 +1,80 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Knock.Management {
-    @Coded(keys: .snake)
-    public struct BillingUsageRecord: Hashable, Sendable, JSON.Coded {
-        public var amount: String
-        public var creditsApplied: Int64
-        public var metricId: String
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EmailPartialBlock: Hashable, Sendable, JSON.Coded {
+        public var attrs: JSON
+        public var key: String
         public var name: String
-        public var quantity: Int64
-        public var quantityType: Knock.Management.BillingUsageRecord.QuantityType
-        public var pricingCurrency: String?
+        public let type: Knock.Management.EmailPartialBlock.TypeValue
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
+        public var layoutAttrs: Knock.Management.EmailPartialBlock.LayoutAttrs?
+        public var version: Int64?
 
         public init(
-            amount: String,
-            creditsApplied: Int64,
-            metricId: String,
+            attrs: JSON,
+            key: String,
             name: String,
-            quantity: Int64,
-            quantityType: Knock.Management.BillingUsageRecord.QuantityType,
-            pricingCurrency: String? = nil
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+            layoutAttrs: Knock.Management.EmailPartialBlock.LayoutAttrs? = nil,
+            version: Int64? = nil
         ) {
-            self.amount = amount
-            self.creditsApplied = creditsApplied
-            self.metricId = metricId
+            self.attrs = attrs
+            self.key = key
             self.name = name
-            self.quantity = quantity
-            self.quantityType = quantityType
-            self.pricingCurrency = pricingCurrency
+            self.id = id
+            self.layoutAttrs = layoutAttrs
+            self.version = version
+            self.type = .partial
+        }
+
+        private init(
+            attrs: JSON,
+            key: String,
+            name: String,
+            type: Knock.Management.EmailPartialBlock.TypeValue,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?,
+            layoutAttrs: Knock.Management.EmailPartialBlock.LayoutAttrs?,
+            version: Int64?
+        ) {
+            self.attrs = attrs
+            self.key = key
+            self.name = name
+            self.type = type
+            self.id = id
+            self.layoutAttrs = layoutAttrs
+            self.version = version
         }
     }
 }
 
-extension Knock.Management.BillingUsageRecord.QuantityType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "usage": .usage
-            case "credits": .credits
-            default: .other(rawValue)
-            }
-    }
+extension Knock.Management.EmailPartialBlock.TypeValue {
+    public var description: String { rawValue }
+}
 
-    public var rawValue: String { description }
+extension Knock.Management.EmailPartialBlock {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LayoutAttrs: Hashable, Sendable, JSON.Coded {
+        public var paddingBottom: Int64
+        public var paddingLeft: Int64
+        public var paddingRight: Int64
+        public var paddingTop: Int64
 
-    public var description: String {
-        switch self {
-        case .usage: "usage"
-        case .credits: "credits"
-        case .other(let value): value
+        public init(paddingBottom: Int64, paddingLeft: Int64, paddingRight: Int64, paddingTop: Int64) {
+            self.paddingBottom = paddingBottom
+            self.paddingLeft = paddingLeft
+            self.paddingRight = paddingRight
+            self.paddingTop = paddingTop
         }
     }
 }
 
-extension Knock.Management.BillingUsageRecord {
-    public enum QuantityType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case usage
-        case credits
-        case other(String)
+extension Knock.Management.EmailPartialBlock {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case partial
     }
 }

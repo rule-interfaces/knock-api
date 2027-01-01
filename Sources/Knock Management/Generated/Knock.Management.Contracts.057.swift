@@ -1,55 +1,29 @@
-public import Knock_Management_Contracts_1
+public import Knock_Management_Contracts_2
 
 extension Knock.Management.Path.V1 {
-    public struct Workflow: Sendable {
+    public struct SigningKeys: Sendable {
         package let contract: KnockManagementContracts.API
-        package let workflowKey: String
     }
 }
 
 extension Knock.Management.Path.V1 {
-    public func workflow(_ workflowKey: String) -> Knock.Management.Path.V1.Workflow { .init(contract: contract, workflowKey: workflowKey) }
+    public var signingKeys: Knock.Management.Path.V1.SigningKeys { .init(contract: contract) }
 }
 
-extension Knock.Management.Path.V1.Workflow {
+extension Knock.Management.Path.V1.SigningKeys {
     public func get(
         environment: String? = nil,
-        branch: String? = nil,
-        annotate: Bool? = nil,
-        hideUncommittedChanges: Bool? = nil
-    ) async throws(Knock.Management.Failure) -> Knock.Management.ShowWorkflowResponse {
-        try await self.contract.v1.workflows.get(
-            workflowKey: self.workflowKey,
-            KnockManagementContracts1.V1.Workflows.Request.GetQuery(environment: environment, branch: branch, annotate: annotate, hideUncommittedChanges: hideUncommittedChanges)
-        )
+        after: String? = nil,
+        before: String? = nil,
+        limit: Int64? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.SigningKeys.Reply.Get {
+        try await self.contract.v1.signingKeys.get(KnockManagementContracts2.V1.SigningKeys.Request.GetQuery(environment: environment, after: after, before: before, limit: limit))
     }
 
-    public func upsert(
-        workflow: Knock.Management.WorkflowRequest,
-        environment: String? = nil,
-        branch: String? = nil,
-        annotate: Bool? = nil,
-        force: Bool? = nil,
-        commit: Bool? = nil,
-        commitMessage: String? = nil,
-        allowEmpty: Bool? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Workflows.Reply.Upsert {
-        try await self.contract.v1.workflows.upsert(
-            workflowKey: self.workflowKey,
-            KnockManagementContracts1.V1.Workflows.Request.UpsertQuery(
-                environment: environment,
-                branch: branch,
-                annotate: annotate,
-                force: force,
-                commit: commit,
-                commitMessage: commitMessage,
-                allowEmpty: allowEmpty
-            ),
-            KnockManagementContracts1.V1.Workflows.Request.Upsert(workflow: workflow)
+    public func create(environment: String, publicKey: String? = nil) async throws(Knock.Management.Failure) -> Knock.Management.SigningKey {
+        try await self.contract.v1.signingKeys.create(
+            KnockManagementContracts2.V1.SigningKeys.Request.CreateQuery(environment: environment),
+            KnockManagementContracts2.V1.SigningKeys.Request.Create(publicKey: publicKey)
         )
-    }
-
-    public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Workflows.Reply.Archive {
-        try await self.contract.v1.workflows.archive(workflowKey: self.workflowKey, KnockManagementContracts1.V1.Workflows.Request.ArchiveQuery(environment: environment))
     }
 }

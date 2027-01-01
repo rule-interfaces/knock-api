@@ -5,101 +5,134 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Knock.Management {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ReusableRequest: Hashable, Sendable, JSON.Coded {
+    @Coded(keys: .snake)
+    public struct Domain: Hashable, Sendable, JSON.Coded {
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var environment: String
-        public var key: String
-        public var settings: Knock.Management.ReusableRequestSettings
-        public let type: Knock.Management.ReusableRequest.TypeValue
+        public var dnsRecords: [Knock.Management.DnsRecord]
+        public var domain: String
+        public var environments: [String]
+        public var status: Knock.Management.Domain.Status
+        public var type: Knock.Management.Domain.TypeValue
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var conditions: Knock.Management.ReusableRequest.Conditions?
-        public var description: String?
-        public var name: String?
-        public var sha: String?
+        public var linkTypes: [Knock.Management.Domain.LinkTypes]?
+        public var statusReason: String?
 
         public init(
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            environment: String,
-            key: String,
-            settings: Knock.Management.ReusableRequestSettings,
+            dnsRecords: [Knock.Management.DnsRecord],
+            domain: String,
+            environments: [String],
+            status: Knock.Management.Domain.Status,
+            type: Knock.Management.Domain.TypeValue,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            conditions: Knock.Management.ReusableRequest.Conditions? = nil,
-            description: String? = nil,
-            name: String? = nil,
-            sha: String? = nil
+            linkTypes: [Knock.Management.Domain.LinkTypes]? = nil,
+            statusReason: String? = nil
         ) {
             self.createdAt = createdAt
-            self.environment = environment
-            self.key = key
-            self.settings = settings
-            self.updatedAt = updatedAt
-            self.conditions = conditions
-            self.description = description
-            self.name = name
-            self.sha = sha
-            self.type = .httpFetch
-        }
-
-        private init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            environment: String,
-            key: String,
-            settings: Knock.Management.ReusableRequestSettings,
-            type: Knock.Management.ReusableRequest.TypeValue,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            conditions: Knock.Management.ReusableRequest.Conditions?,
-            description: String?,
-            name: String?,
-            sha: String?
-        ) {
-            self.createdAt = createdAt
-            self.environment = environment
-            self.key = key
-            self.settings = settings
+            self.dnsRecords = dnsRecords
+            self.domain = domain
+            self.environments = environments
+            self.status = status
             self.type = type
             self.updatedAt = updatedAt
-            self.conditions = conditions
-            self.description = description
-            self.name = name
-            self.sha = sha
+            self.linkTypes = linkTypes
+            self.statusReason = statusReason
         }
     }
 }
 
-extension Knock.Management.ReusableRequest.Conditions {
-    public static var coder: Knock.Management.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .conditionGroup(try Knock.Management.ConditionGroup.coder.parse(json: json)) }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .conditionGroup(let value): try Knock.Management.ConditionGroup.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
+extension Knock.Management.Domain.LinkTypes {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "longlink": .longlink
+            case "shortlink": .shortlink
+            case "tracking_pixel": .trackingPixel
+            default: .other(rawValue)
             }
-        )
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .longlink: "longlink"
+        case .shortlink: "shortlink"
+        case .trackingPixel: "tracking_pixel"
+        case .other(let value): value
+        }
     }
 }
 
-extension Knock.Management.ReusableRequest.TypeValue {
-    public var description: String { rawValue }
-}
+extension Knock.Management.Domain.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "not_started": .notStarted
+            case "pending": .pending
+            case "verified": .verified
+            case "failed": .failed
+            default: .other(rawValue)
+            }
+    }
 
-extension Knock.Management.ReusableRequest {
-    public enum Conditions: Hashable, Sendable, JSON.Coded {
-        indirect case conditionGroup(Knock.Management.ConditionGroup)
-        indirect case any(JSON)
-        case other(JSON)
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .notStarted: "not_started"
+        case .pending: "pending"
+        case .verified: "verified"
+        case .failed: "failed"
+        case .other(let value): value
+        }
     }
 }
 
-extension Knock.Management.ReusableRequest {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case httpFetch = "http_fetch"
+extension Knock.Management.Domain.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "preference_center": .preferenceCenter
+            case "tracking_link": .trackingLink
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .preferenceCenter: "preference_center"
+        case .trackingLink: "tracking_link"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Knock.Management.Domain {
+    public enum LinkTypes: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case longlink
+        case shortlink
+        case trackingPixel
+        case other(String)
+    }
+}
+
+extension Knock.Management.Domain {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case notStarted
+        case pending
+        case verified
+        case failed
+        case other(String)
+    }
+}
+
+extension Knock.Management.Domain {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case preferenceCenter
+        case trackingLink
+        case other(String)
     }
 }

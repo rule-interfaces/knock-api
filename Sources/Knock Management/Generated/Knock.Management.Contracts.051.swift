@@ -1,20 +1,22 @@
 public import Knock_Management_Contracts_2
 
-extension Knock.Management.Path.V1.ApiKeys {
-    public struct Exchange: Sendable {
+extension Knock.Management.Path.V1 {
+    public struct Branches: Sendable {
         package let contract: KnockManagementContracts.API
     }
 }
 
-extension Knock.Management.Path.V1.ApiKeys {
-    public var exchange: Knock.Management.Path.V1.ApiKeys.Exchange { .init(contract: contract) }
+extension Knock.Management.Path.V1 {
+    public var branches: Knock.Management.Path.V1.Branches { .init(contract: contract) }
 }
 
-extension Knock.Management.Path.V1.ApiKeys.Exchange {
-    public func callAsFunction(
+extension Knock.Management.Path.V1.Branches {
+    public func list(
         environment: String? = nil,
-        type: KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery.TypeValue? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.ApiKeys.Exchange.Reply.CallAsFunction {
-        try await self.contract.v1.apiKeys.exchange(KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery(environment: environment, type: type))
+        after: String? = nil,
+        before: String? = nil,
+        limit: Int64? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Branches.Reply.List {
+        try await self.contract.v1.branches.list(KnockManagementContracts2.V1.Branches.Request.ListQuery(environment: environment, after: after, before: before, limit: limit))
     }
 }

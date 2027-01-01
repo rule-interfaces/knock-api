@@ -1,32 +1,26 @@
-public import JSON
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.Workflow {
-    public struct Step: Sendable {
+extension Knock.Management.Path.V1.Broadcast {
+    public struct Validate: Sendable {
         package let contract: KnockManagementContracts.API
-        package let workflowKey: String
-        package let stepRef: String
+        package let broadcastKey: String
     }
 }
 
-extension Knock.Management.Path.V1.Workflow {
-    public func step(_ stepRef: String) -> Knock.Management.Path.V1.Workflow.Step { .init(contract: contract, workflowKey: workflowKey, stepRef: stepRef) }
+extension Knock.Management.Path.V1.Broadcast {
+    public var validate: Knock.Management.Path.V1.Broadcast.Validate { .init(contract: contract, broadcastKey: broadcastKey) }
 }
 
-extension Knock.Management.Path.V1.Workflow.Step {
-    public func previewTemplate(
-        recipient: Knock.Management.RecipientReference,
+extension Knock.Management.Path.V1.Broadcast.Validate {
+    public func callAsFunction(
+        broadcast: Knock.Management.BroadcastRequest,
         environment: String? = nil,
-        branch: String? = nil,
-        actor: KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplate.Actor? = nil,
-        data: JSON? = nil,
-        tenant: String? = nil
-    ) async throws(Knock.Management.Failure) -> Knock.Management.PreviewWorkflowTemplateResponse {
-        try await self.contract.v1.workflows.steps.previewTemplate(
-            workflowKey: self.workflowKey,
-            stepRef: self.stepRef,
-            KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplateQuery(environment: environment, branch: branch),
-            KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplate(recipient: recipient, actor: actor, data: data, tenant: tenant)
+        branch: String? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Validate.Reply.CallAsFunction {
+        try await self.contract.v1.broadcasts.validate(
+            broadcastKey: self.broadcastKey,
+            KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues.CallAsFunction(broadcast: broadcast)
         )
     }
 }

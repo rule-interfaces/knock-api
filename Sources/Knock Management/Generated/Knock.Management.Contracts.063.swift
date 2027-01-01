@@ -1,26 +1,28 @@
+public import Coder
+public import IETF_RFC_3339
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.Workflow {
-    public struct Activate: Sendable {
+extension Knock.Management.Path.V1.Broadcast {
+    public struct Send: Sendable {
         package let contract: KnockManagementContracts.API
-        package let workflowKey: String
+        package let broadcastKey: String
     }
 }
 
-extension Knock.Management.Path.V1.Workflow {
-    public var activate: Knock.Management.Path.V1.Workflow.Activate { .init(contract: contract, workflowKey: workflowKey) }
+extension Knock.Management.Path.V1.Broadcast {
+    public var send: Knock.Management.Path.V1.Broadcast.Send { .init(contract: contract, broadcastKey: broadcastKey) }
 }
 
-extension Knock.Management.Path.V1.Workflow.Activate {
+extension Knock.Management.Path.V1.Broadcast.Send {
     public func callAsFunction(
-        status: Bool,
         environment: String? = nil,
-        branch: String? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Workflows.Activate.Reply.CallAsFunction {
-        try await self.contract.v1.workflows.activate(
-            workflowKey: self.workflowKey,
-            KnockManagementContracts1.V1.Workflows.Activate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
-            KnockManagementContracts1.V1.Workflows.Activate.RequestValues.CallAsFunction(status: status)
+        branch: String? = nil,
+        sendAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Send.Reply.CallAsFunction {
+        try await self.contract.v1.broadcasts.send(
+            broadcastKey: self.broadcastKey,
+            KnockManagementContracts1.V1.Broadcasts.Send.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Broadcasts.Send.RequestValues.CallAsFunction(sendAt: sendAt)
         )
     }
 }

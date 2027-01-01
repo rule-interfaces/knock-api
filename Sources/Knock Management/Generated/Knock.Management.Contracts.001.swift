@@ -8,6 +8,7 @@ extension KnockManagementContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct V1: V1.Interface, Sendable {
         public protocol Interface {
+            var broadcasts: KnockManagementContracts1.V1.Broadcasts { get }
             var variables: KnockManagementContracts1.V1.Variables { get }
             var goals: KnockManagementContracts1.V1.Goals { get }
             var workflows: KnockManagementContracts1.V1.Workflows { get }
@@ -21,12 +22,12 @@ extension KnockManagementContracts.API {
             var messageTypes: KnockManagementContracts1.V1.MessageTypes { get }
             var environments: KnockManagementContracts1.V1.Environments { get }
             var assets: KnockManagementContracts1.V1.Assets { get }
-            var broadcasts: KnockManagementContracts1.V1.Broadcasts { get }
             var feedback: KnockManagementContracts1.V1.Feedback { get }
-            var templates: KnockManagementContracts2.V1.Templates { get }
-            var guides: KnockManagementContracts2.V1.Guides { get }
+            var templates: KnockManagementContracts1.V1.Templates { get }
+            var guides: KnockManagementContracts1.V1.Guides { get }
             var audiences: KnockManagementContracts2.V1.Audiences { get }
             var warehouseSyncs: KnockManagementContracts2.V1.WarehouseSyncs { get }
+            var domains: KnockManagementContracts2.V1.Domains { get }
             var headlessAccounts: KnockManagementContracts2.V1.HeadlessAccounts { get }
             var reusableRequests: KnockManagementContracts2.V1.ReusableRequests { get }
             var translations: KnockManagementContracts2.V1.Translations { get }
@@ -34,7 +35,9 @@ extension KnockManagementContracts.API {
             var schemas: KnockManagementContracts2.V1.Schemas { get }
             var channelGroups: KnockManagementContracts2.V1.ChannelGroups { get }
             var channels: KnockManagementContracts2.V1.Channels { get }
+            var apiKeys: KnockManagementContracts2.V1.ApiKeys { get }
             var members: KnockManagementContracts2.V1.Members { get }
+            var apiLogs: KnockManagementContracts2.V1.ApiLogs { get }
             var webhooks: KnockManagementContracts2.V1.Webhooks { get }
             var warehouses: KnockManagementContracts2.V1.Warehouses { get }
             var preferenceCenter: KnockManagementContracts2.V1.PreferenceCenter { get }
@@ -42,13 +45,18 @@ extension KnockManagementContracts.API {
             var branches: KnockManagementContracts2.V1.Branches { get }
             var preferenceCategories: KnockManagementContracts2.V1.PreferenceCategories { get }
             var auditLogs: KnockManagementContracts2.V1.AuditLogs { get }
+            var analytics: KnockManagementContracts2.V1.Analytics { get }
             var sourceProviders: KnockManagementContracts2.V1.SourceProviders { get }
-            var apiKeys: KnockManagementContracts2.V1.ApiKeys { get }
+            var signingKeys: KnockManagementContracts2.V1.SigningKeys { get }
         }
     }
 }
 
 extension KnockManagementContracts.API.V1: HTTP.Interface {}
+
+extension KnockManagementContracts.API.V1 {
+    public typealias Broadcasts = KnockManagementContracts1.V1.Broadcasts
+}
 
 extension KnockManagementContracts.API.V1 {
     public typealias Variables = KnockManagementContracts1.V1.Variables
@@ -103,19 +111,15 @@ extension KnockManagementContracts.API.V1 {
 }
 
 extension KnockManagementContracts.API.V1 {
-    public typealias Broadcasts = KnockManagementContracts1.V1.Broadcasts
-}
-
-extension KnockManagementContracts.API.V1 {
     public typealias Feedback = KnockManagementContracts1.V1.Feedback
 }
 
 extension KnockManagementContracts.API.V1 {
-    public typealias Templates = KnockManagementContracts2.V1.Templates
+    public typealias Templates = KnockManagementContracts1.V1.Templates
 }
 
 extension KnockManagementContracts.API.V1 {
-    public typealias Guides = KnockManagementContracts2.V1.Guides
+    public typealias Guides = KnockManagementContracts1.V1.Guides
 }
 
 extension KnockManagementContracts.API.V1 {
@@ -124,6 +128,10 @@ extension KnockManagementContracts.API.V1 {
 
 extension KnockManagementContracts.API.V1 {
     public typealias WarehouseSyncs = KnockManagementContracts2.V1.WarehouseSyncs
+}
+
+extension KnockManagementContracts.API.V1 {
+    public typealias Domains = KnockManagementContracts2.V1.Domains
 }
 
 extension KnockManagementContracts.API.V1 {
@@ -155,7 +163,15 @@ extension KnockManagementContracts.API.V1 {
 }
 
 extension KnockManagementContracts.API.V1 {
+    public typealias ApiKeys = KnockManagementContracts2.V1.ApiKeys
+}
+
+extension KnockManagementContracts.API.V1 {
     public typealias Members = KnockManagementContracts2.V1.Members
+}
+
+extension KnockManagementContracts.API.V1 {
+    public typealias ApiLogs = KnockManagementContracts2.V1.ApiLogs
 }
 
 extension KnockManagementContracts.API.V1 {
@@ -187,9 +203,13 @@ extension KnockManagementContracts.API.V1 {
 }
 
 extension KnockManagementContracts.API.V1 {
+    public typealias Analytics = KnockManagementContracts2.V1.Analytics
+}
+
+extension KnockManagementContracts.API.V1 {
     public typealias SourceProviders = KnockManagementContracts2.V1.SourceProviders
 }
 
 extension KnockManagementContracts.API.V1 {
-    public typealias ApiKeys = KnockManagementContracts2.V1.ApiKeys
+    public typealias SigningKeys = KnockManagementContracts2.V1.SigningKeys
 }

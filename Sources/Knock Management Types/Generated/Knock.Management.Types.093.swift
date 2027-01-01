@@ -1,37 +1,51 @@
 public import Coder
-public import Email
-import Email_JSON
 public import IETF_RFC_3339
-public import IETF_RFC_9562
 public import JSON
 import JSON_IETF_RFC_3339
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Knock.Management {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct MemberUser: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var email: Coder::Coder.Text<Email::Email.Address>
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var avatarUrl: String?
-        public var name: String?
+    @Coded(keys: .snake)
+    public struct MessageAnalytics: Hashable, Sendable, JSON.Coded {
+        public var endingAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var series: [Knock.Management.MessageAnalytics.Series]
+        public var startingAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var timezone: String
+        public var total: Int64
+        public var totalsBy: Knock.Management.MessageAnalyticsBreakdown
+        public var uniqueRecipients: Int64?
 
         public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            email: Coder::Coder.Text<Email::Email.Address>,
-            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            avatarUrl: String? = nil,
-            name: String? = nil
+            endingAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            series: [Knock.Management.MessageAnalytics.Series],
+            startingAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            timezone: String,
+            total: Int64,
+            totalsBy: Knock.Management.MessageAnalyticsBreakdown,
+            uniqueRecipients: Int64? = nil
         ) {
-            self.createdAt = createdAt
-            self.email = email
-            self.id = id
-            self.updatedAt = updatedAt
-            self.avatarUrl = avatarUrl
-            self.name = name
+            self.endingAt = endingAt
+            self.series = series
+            self.startingAt = startingAt
+            self.timezone = timezone
+            self.total = total
+            self.totalsBy = totalsBy
+            self.uniqueRecipients = uniqueRecipients
+        }
+    }
+}
+
+extension Knock.Management.MessageAnalytics {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Series: Hashable, Sendable, JSON.Coded {
+        public var count: Int64
+        public var date: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>
+        public var groupedBy: Knock.Management.MessageAnalyticsBreakdown
+
+        public init(count: Int64, date: Coder::Coder.Text<IETF.RFC.`3339`.FullDate>, groupedBy: Knock.Management.MessageAnalyticsBreakdown) {
+            self.count = count
+            self.date = date
+            self.groupedBy = groupedBy
         }
     }
 }

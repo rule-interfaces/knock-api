@@ -10,40 +10,38 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts1.V1.Broadcasts {
+extension KnockManagementContracts1.V1.MessageTypes {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Validate: Validate.Interface, Sendable {
+    public struct Discard: Discard.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(
-                broadcastKey: String,
-                _ query: KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues.CallAsFunctionQuery,
-                _ request: KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues.CallAsFunction
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Validate.Reply.CallAsFunction
+            func replace(
+                messageTypeKey: String,
+                _ query: KnockManagementContracts1.V1.MessageTypes.Discard.Request.ReplaceQuery
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.MessageTypes.Discard.Reply.Replace
         }
     }
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Validate: HTTP.Interface {}
+extension KnockManagementContracts1.V1.MessageTypes.Discard: HTTP.Interface {}
 
-extension KnockManagementContracts1.V1.Broadcasts.Validate.Run: HTTP.Operation {
+extension KnockManagementContracts1.V1.MessageTypes.Discard.Replace: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/broadcasts"
-        \.broadcastKey
-        "validate"
-        HTTP.Query.form(KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues.CallAsFunctionQuery.self)
-        HTTP.Body.json(KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues.CallAsFunction.self)
+        "v1/message_types"
+        \.messageTypeKey
+        "discard"
+        HTTP.Query.form(KnockManagementContracts1.V1.MessageTypes.Discard.Request.ReplaceQuery.self)
     }
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Validate {
-    public enum RequestValues {}
+extension KnockManagementContracts1.V1.MessageTypes.Discard {
+    public enum Request {}
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues {
+extension KnockManagementContracts1.V1.MessageTypes.Discard.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
+    public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
         public var branch: String?
 
@@ -54,28 +52,17 @@ extension KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues {
     }
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var broadcast: Knock.Management.BroadcastRequest
-
-        public init(broadcast: Knock.Management.BroadcastRequest) {
-            self.broadcast = broadcast
-        }
-    }
-}
-
-extension KnockManagementContracts1.V1.Broadcasts.Validate {
+extension KnockManagementContracts1.V1.MessageTypes.Discard {
     public enum Reply {}
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Validate.Reply {
+extension KnockManagementContracts1.V1.MessageTypes.Discard.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var broadcast: Knock.Management.Broadcast
+    public struct Replace: Hashable, Sendable, JSON.Coded {
+        public var messageType: Knock.Management.MessageType
 
-        public init(broadcast: Knock.Management.Broadcast) {
-            self.broadcast = broadcast
+        public init(messageType: Knock.Management.MessageType) {
+            self.messageType = messageType
         }
     }
 }

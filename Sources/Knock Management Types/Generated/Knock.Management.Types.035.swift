@@ -3,52 +3,41 @@ public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EnvironmentDefaultsPreferenceSet: Hashable, Sendable, JSON.Coded {
-        public var categories: JSON?
-        public var channelTypes: JSON?
-        public var channels: JSON?
-        public var commercialSubscribed: Knock.Management.EnvironmentDefaultsPreferenceSet.CommercialSubscribed?
-        public var workflows: JSON?
+    public struct EmailLayoutRequest: Hashable, Sendable, JSON.Coded {
+        public var htmlLayout: String
+        public var name: String
+        public var textLayout: String
+        public var brandingOverrides: Knock.Management.BrandingOverrides?
+        public var footerLinks: [Knock.Management.EmailLayoutRequest.FooterLinks]?
+        public var isMjml: Bool?
 
         public init(
-            categories: JSON? = nil,
-            channelTypes: JSON? = nil,
-            channels: JSON? = nil,
-            commercialSubscribed: Knock.Management.EnvironmentDefaultsPreferenceSet.CommercialSubscribed? = nil,
-            workflows: JSON? = nil
+            htmlLayout: String,
+            name: String,
+            textLayout: String,
+            brandingOverrides: Knock.Management.BrandingOverrides? = nil,
+            footerLinks: [Knock.Management.EmailLayoutRequest.FooterLinks]? = nil,
+            isMjml: Bool? = nil
         ) {
-            self.categories = categories
-            self.channelTypes = channelTypes
-            self.channels = channels
-            self.commercialSubscribed = commercialSubscribed
-            self.workflows = workflows
+            self.htmlLayout = htmlLayout
+            self.name = name
+            self.textLayout = textLayout
+            self.brandingOverrides = brandingOverrides
+            self.footerLinks = footerLinks
+            self.isMjml = isMjml
         }
     }
 }
 
-extension Knock.Management.EnvironmentDefaultsPreferenceSet.CommercialSubscribed {
-    public static var coder: Knock.Management.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
-                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .flag(let value): try Bool.coder.json(value)
-                case .object(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
+extension Knock.Management.EmailLayoutRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct FooterLinks: Hashable, Sendable, JSON.Coded {
+        public var text: String
+        public var url: String
 
-extension Knock.Management.EnvironmentDefaultsPreferenceSet {
-    public enum CommercialSubscribed: Hashable, Sendable, JSON.Coded {
-        indirect case flag(Bool)
-        indirect case object(JSON)
-        case other(JSON)
+        public init(text: String, url: String) {
+            self.text = text
+            self.url = url
+        }
     }
 }

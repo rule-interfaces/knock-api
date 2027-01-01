@@ -1,31 +1,18 @@
 public import Knock_Management_Contracts_2
 
-extension Knock.Management.Path.V1 {
-    public struct Schema: Sendable {
+extension Knock.Management.Path.V1.WarehouseSync {
+    public struct Runs: Sendable {
         package let contract: KnockManagementContracts.API
-        package let itemType: String
+        package let warehouseSyncKey: String
     }
 }
 
-extension Knock.Management.Path.V1 {
-    public func schema(_ itemType: String) -> Knock.Management.Path.V1.Schema { .init(contract: contract, itemType: itemType) }
+extension Knock.Management.Path.V1.WarehouseSync {
+    public var runs: Knock.Management.Path.V1.WarehouseSync.Runs { .init(contract: contract, warehouseSyncKey: warehouseSyncKey) }
 }
 
-extension Knock.Management.Path.V1.Schema {
-    public func get(collection: String? = nil, environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Schemas.Reply.Get {
-        try await self.contract.v1.schemas.get(itemType: self.itemType, KnockManagementContracts2.V1.Schemas.Request.GetQuery(collection: collection, environment: environment, branch: branch))
-    }
-
-    public func upsert(
-        schema: Knock.Management.ItemSchemaRequest,
-        collection: String? = nil,
-        environment: String? = nil,
-        branch: String? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Schemas.Reply.Upsert {
-        try await self.contract.v1.schemas.upsert(
-            itemType: self.itemType,
-            KnockManagementContracts2.V1.Schemas.Request.UpsertQuery(collection: collection, environment: environment, branch: branch),
-            KnockManagementContracts2.V1.Schemas.Request.Upsert(schema: schema)
-        )
+extension Knock.Management.Path.V1.WarehouseSync.Runs {
+    public func list(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.WarehouseSyncs.Runs.Reply.List {
+        try await self.contract.v1.warehouseSyncs.runs.list(warehouseSyncKey: self.warehouseSyncKey, KnockManagementContracts2.V1.WarehouseSyncs.Runs.Request.ListQuery(environment: environment))
     }
 }

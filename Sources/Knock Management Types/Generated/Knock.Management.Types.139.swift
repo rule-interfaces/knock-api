@@ -2,98 +2,73 @@ public import JSON
 public import JSON_Macros
 
 extension Knock.Management {
+    @Coded(keys: .snake)
+    public struct MessageTypeMultiSelectField: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var settings: Knock.Management.MessageTypeMultiSelectField.Settings
+        public let type: Knock.Management.MessageTypeMultiSelectField.TypeValue
+        public var label: String?
+
+        public init(key: String, settings: Knock.Management.MessageTypeMultiSelectField.Settings, label: String? = nil) {
+            self.key = key
+            self.settings = settings
+            self.label = label
+            self.type = .multiSelect
+        }
+
+        private init(key: String, settings: Knock.Management.MessageTypeMultiSelectField.Settings, type: Knock.Management.MessageTypeMultiSelectField.TypeValue, label: String?) {
+            self.key = key
+            self.settings = settings
+            self.type = type
+            self.label = label
+        }
+    }
+}
+
+extension Knock.Management.MessageTypeMultiSelectField.Settings {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GuideActivationUrlRule: Hashable, Sendable, JSON.Coded {
-        public var argument: String
-        public var directive: Knock.Management.GuideActivationUrlRule.Directive
-        public var `operator`: Knock.Management.GuideActivationUrlRule.Operator
-        public let variable: Knock.Management.GuideActivationUrlRule.Variable
+    public struct Options: Hashable, Sendable, JSON.Coded {
+        public var value: String
+        public var label: String?
 
-        public init(argument: String, directive: Knock.Management.GuideActivationUrlRule.Directive, operator: Knock.Management.GuideActivationUrlRule.Operator) {
-            self.argument = argument
-            self.directive = directive
-            self.`operator` = `operator`
-            self.variable = .pathname
-        }
-
-        private init(
-            argument: String,
-            directive: Knock.Management.GuideActivationUrlRule.Directive,
-            operator: Knock.Management.GuideActivationUrlRule.Operator,
-            variable: Knock.Management.GuideActivationUrlRule.Variable
-        ) {
-            self.argument = argument
-            self.directive = directive
-            self.`operator` = `operator`
-            self.variable = variable
+        public init(value: String, label: String? = nil) {
+            self.value = value
+            self.label = label
         }
     }
 }
 
-extension Knock.Management.GuideActivationUrlRule.Directive {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "allow": .allow
-            case "block": .block
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .allow: "allow"
-        case .block: "block"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Knock.Management.GuideActivationUrlRule.Operator {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "equal_to": .equalTo
-            case "contains": .contains
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .equalTo: "equal_to"
-        case .contains: "contains"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Knock.Management.GuideActivationUrlRule.Variable {
+extension Knock.Management.MessageTypeMultiSelectField.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Knock.Management.GuideActivationUrlRule {
-    public enum Directive: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allow
-        case block
-        case other(String)
+extension Knock.Management.MessageTypeMultiSelectField {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Settings: Hashable, Sendable, JSON.Coded {
+        public var `default`: [String]?
+        public var description: String?
+        public var options: [Knock.Management.MessageTypeMultiSelectField.Settings.Options]?
+        public var placeholder: String?
+        public var required: Bool?
+
+        public init(
+            default: [String]? = nil,
+            description: String? = nil,
+            options: [Knock.Management.MessageTypeMultiSelectField.Settings.Options]? = nil,
+            placeholder: String? = nil,
+            required: Bool? = nil
+        ) {
+            self.`default` = `default`
+            self.description = description
+            self.options = options
+            self.placeholder = placeholder
+            self.required = required
+        }
     }
 }
 
-extension Knock.Management.GuideActivationUrlRule {
-    public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case equalTo
-        case contains
-        case other(String)
-    }
-}
-
-extension Knock.Management.GuideActivationUrlRule {
-    public enum Variable: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case pathname
+extension Knock.Management.MessageTypeMultiSelectField {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case multiSelect = "multi_select"
     }
 }

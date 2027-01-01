@@ -10,59 +10,57 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts1.V1.EmailLayouts {
+extension KnockManagementContracts1.V1.Partials {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Default: Default.Interface, Sendable {
+    public struct Unarchive: Unarchive.Interface, Sendable {
         public protocol Interface {
-            func set(
-                emailLayoutKey: String,
-                _ query: KnockManagementContracts1.V1.EmailLayouts.Default.Request.SetQuery
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Default.Reply.Set
+            func callAsFunction(
+                partialKey: String,
+                _ query: KnockManagementContracts1.V1.Partials.Unarchive.RequestValues.CallAsFunctionQuery
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Partials.Unarchive.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Default: HTTP.Interface {}
+extension KnockManagementContracts1.V1.Partials.Unarchive: HTTP.Interface {}
 
-extension KnockManagementContracts1.V1.EmailLayouts.Default.Set: HTTP.Operation {
+extension KnockManagementContracts1.V1.Partials.Unarchive.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/email_layouts"
-        \.emailLayoutKey
-        "default"
-        HTTP.Query.form(KnockManagementContracts1.V1.EmailLayouts.Default.Request.SetQuery.self)
+        "v1/partials"
+        \.partialKey
+        "unarchive"
+        HTTP.Query.form(KnockManagementContracts1.V1.Partials.Unarchive.RequestValues.CallAsFunctionQuery.self)
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Default {
-    public enum Request {}
+extension KnockManagementContracts1.V1.Partials.Unarchive {
+    public enum RequestValues {}
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Default.Request {
+extension KnockManagementContracts1.V1.Partials.Unarchive.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
-    public struct SetQuery: Hashable, Sendable, Form.Coded {
+    public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
-        public var branch: String?
 
-        public init(environment: String? = nil, branch: String? = nil) {
+        public init(environment: String? = nil) {
             self.environment = environment
-            self.branch = branch
         }
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Default {
+extension KnockManagementContracts1.V1.Partials.Unarchive {
     public enum Reply {}
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Default.Reply {
+extension KnockManagementContracts1.V1.Partials.Unarchive.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Set: Hashable, Sendable, JSON.Coded {
-        public var emailLayout: Knock.Management.EmailLayout
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var partial: Knock.Management.Partial
 
-        public init(emailLayout: Knock.Management.EmailLayout) {
-            self.emailLayout = emailLayout
+        public init(partial: Knock.Management.Partial) {
+            self.partial = partial
         }
     }
 }

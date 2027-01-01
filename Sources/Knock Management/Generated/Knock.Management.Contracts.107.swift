@@ -1,18 +1,26 @@
-public import Knock_Management_Contracts_2
+public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.WarehouseSync {
-    public struct Runs: Sendable {
+extension Knock.Management.Path.V1.Guide {
+    public struct Validate: Sendable {
         package let contract: KnockManagementContracts.API
-        package let warehouseSyncKey: String
+        package let guideKey: String
     }
 }
 
-extension Knock.Management.Path.V1.WarehouseSync {
-    public var runs: Knock.Management.Path.V1.WarehouseSync.Runs { .init(contract: contract, warehouseSyncKey: warehouseSyncKey) }
+extension Knock.Management.Path.V1.Guide {
+    public var validate: Knock.Management.Path.V1.Guide.Validate { .init(contract: contract, guideKey: guideKey) }
 }
 
-extension Knock.Management.Path.V1.WarehouseSync.Runs {
-    public func list(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.WarehouseSyncs.Runs.Reply.List {
-        try await self.contract.v1.warehouseSyncs.runs.list(warehouseSyncKey: self.warehouseSyncKey, KnockManagementContracts2.V1.WarehouseSyncs.Runs.Request.ListQuery(environment: environment))
+extension Knock.Management.Path.V1.Guide.Validate {
+    public func callAsFunction(
+        guide: Knock.Management.GuideRequest,
+        environment: String? = nil,
+        branch: String? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Guides.Validate.Reply.CallAsFunction {
+        try await self.contract.v1.guides.validate(
+            guideKey: self.guideKey,
+            KnockManagementContracts1.V1.Guides.Validate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Guides.Validate.RequestValues.CallAsFunction(guide: guide)
+        )
     }
 }

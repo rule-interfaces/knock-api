@@ -1,21 +1,21 @@
-public import Knock_Management_Contracts_2
+public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.Guide {
-    public struct Activate: Sendable {
+extension Knock.Management.Path.V1.EmailLayout {
+    public struct Unarchive: Sendable {
         package let contract: KnockManagementContracts.API
-        package let guideKey: String
+        package let emailLayoutKey: String
     }
 }
 
-extension Knock.Management.Path.V1.Guide {
-    public var activate: Knock.Management.Path.V1.Guide.Activate { .init(contract: contract, guideKey: guideKey) }
+extension Knock.Management.Path.V1.EmailLayout {
+    public var unarchive: Knock.Management.Path.V1.EmailLayout.Unarchive { .init(contract: contract, emailLayoutKey: emailLayoutKey) }
 }
 
-extension Knock.Management.Path.V1.Guide.Activate {
-    public func callAsFunction(
-        _ query: KnockManagementContracts2.V1.Guides.Activate.RequestValues.CallAsFunctionQuery,
-        _ request: Knock.Management.GuideActivationParams
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Guides.Activate.Reply.CallAsFunction {
-        try await self.contract.v1.guides.activate(guideKey: self.guideKey, query, request)
+extension Knock.Management.Path.V1.EmailLayout.Unarchive {
+    public func callAsFunction(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Unarchive.Reply.CallAsFunction {
+        try await self.contract.v1.emailLayouts.unarchive(
+            emailLayoutKey: self.emailLayoutKey,
+            KnockManagementContracts1.V1.EmailLayouts.Unarchive.RequestValues.CallAsFunctionQuery(environment: environment)
+        )
     }
 }

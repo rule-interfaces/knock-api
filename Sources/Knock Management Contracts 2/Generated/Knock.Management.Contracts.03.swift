@@ -10,38 +10,38 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts2.V1.Guides {
+extension KnockManagementContracts2.V1.Audiences {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Activate: Activate.Interface, Sendable {
+    public struct Validate: Validate.Interface, Sendable {
         public protocol Interface {
             func callAsFunction(
-                guideKey: String,
-                _ query: KnockManagementContracts2.V1.Guides.Activate.RequestValues.CallAsFunctionQuery,
-                _ request: Knock.Management.GuideActivationParams
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Guides.Activate.Reply.CallAsFunction
+                audienceKey: String,
+                _ query: KnockManagementContracts2.V1.Audiences.Validate.RequestValues.CallAsFunctionQuery,
+                _ request: KnockManagementContracts2.V1.Audiences.Validate.RequestValues.CallAsFunction
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Audiences.Validate.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Guides.Activate: HTTP.Interface {}
+extension KnockManagementContracts2.V1.Audiences.Validate: HTTP.Interface {}
 
-extension KnockManagementContracts2.V1.Guides.Activate.Run: HTTP.Operation {
+extension KnockManagementContracts2.V1.Audiences.Validate.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/guides"
-        \.guideKey
-        "activate"
-        HTTP.Query.form(KnockManagementContracts2.V1.Guides.Activate.RequestValues.CallAsFunctionQuery.self)
-        HTTP.Body.json(Knock.Management.GuideActivationParams.self)
+        "v1/audiences"
+        \.audienceKey
+        "validate"
+        HTTP.Query.form(KnockManagementContracts2.V1.Audiences.Validate.RequestValues.CallAsFunctionQuery.self)
+        HTTP.Body.json(KnockManagementContracts2.V1.Audiences.Validate.RequestValues.CallAsFunction.self)
     }
 }
 
-extension KnockManagementContracts2.V1.Guides.Activate {
+extension KnockManagementContracts2.V1.Audiences.Validate {
     public enum RequestValues {}
 }
 
-extension KnockManagementContracts2.V1.Guides.Activate.RequestValues {
+extension KnockManagementContracts2.V1.Audiences.Validate.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
     public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
@@ -54,17 +54,28 @@ extension KnockManagementContracts2.V1.Guides.Activate.RequestValues {
     }
 }
 
-extension KnockManagementContracts2.V1.Guides.Activate {
+extension KnockManagementContracts2.V1.Audiences.Validate.RequestValues {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var audience: Knock.Management.AudienceRequest
+
+        public init(audience: Knock.Management.AudienceRequest) {
+            self.audience = audience
+        }
+    }
+}
+
+extension KnockManagementContracts2.V1.Audiences.Validate {
     public enum Reply {}
 }
 
-extension KnockManagementContracts2.V1.Guides.Activate.Reply {
+extension KnockManagementContracts2.V1.Audiences.Validate.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var guide: Knock.Management.Guide
+        public var audience: Knock.Management.Audience
 
-        public init(guide: Knock.Management.Guide) {
-            self.guide = guide
+        public init(audience: Knock.Management.Audience) {
+            self.audience = audience
         }
     }
 }

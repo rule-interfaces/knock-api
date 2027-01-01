@@ -1,39 +1,28 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
-public import JSON_Macros
 
 extension Knock.Management {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct HeadlessAccountChallenge: Hashable, Sendable, JSON.Coded {
-        public let algorithm: Knock.Management.HeadlessAccountChallenge.Algorithm
-        public var challenge: String
-        public var difficulty: Int64
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-
-        public init(challenge: String, difficulty: Int64, expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.challenge = challenge
-            self.difficulty = difficulty
-            self.expiresAt = expiresAt
-            self.algorithm = .sha256
-        }
-
-        private init(algorithm: Knock.Management.HeadlessAccountChallenge.Algorithm, challenge: String, difficulty: Int64, expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.algorithm = algorithm
-            self.challenge = challenge
-            self.difficulty = difficulty
-            self.expiresAt = expiresAt
-        }
+    public enum AudienceRequest: Hashable, Sendable, JSON.Coded {
+        indirect case staticAudienceRequest(Knock.Management.StaticAudienceRequest)
+        indirect case dynamicAudienceRequest(Knock.Management.DynamicAudienceRequest)
+        case other(JSON)
     }
 }
 
-extension Knock.Management.HeadlessAccountChallenge.Algorithm {
-    public var description: String { rawValue }
-}
-
-extension Knock.Management.HeadlessAccountChallenge {
-    public enum Algorithm: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case sha256
+extension Knock.Management.AudienceRequest {
+    public static var coder: Knock.Management.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["type"] == .string("static") { return .staticAudienceRequest(try Knock.Management.StaticAudienceRequest.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("dynamic") { return .dynamicAudienceRequest(try Knock.Management.DynamicAudienceRequest.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .staticAudienceRequest(let value): try Knock.Management.StaticAudienceRequest.coder.json(value)
+                case .dynamicAudienceRequest(let value): try Knock.Management.DynamicAudienceRequest.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

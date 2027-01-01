@@ -6,15 +6,6 @@
     extension Allocations {
         @Test
         func `Routes 1`() {
-            Self.record("KnockManagementContracts2.V1.Templates.Preview.Run.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Templates.Preview.Run.route) }
-            Self.record("KnockManagementContracts2.V1.Guides.Activate.Run.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Guides.Activate.Run.route) }
-            Self.record("KnockManagementContracts2.V1.Guides.Validate.Run.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Guides.Validate.Run.route) }
-            Self.record("KnockManagementContracts2.V1.Guides.Discard.Run.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Guides.Discard.Run.route) }
-            Self.record("KnockManagementContracts2.V1.Guides.Unarchive.Run.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Guides.Unarchive.Run.route) }
-            Self.record("KnockManagementContracts2.V1.Guides.List.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Guides.List.route) }
-            Self.record("KnockManagementContracts2.V1.Guides.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Guides.Get.route) }
-            Self.record("KnockManagementContracts2.V1.Guides.Upsert.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Guides.Upsert.route) }
-            Self.record("KnockManagementContracts2.V1.Guides.Archive.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Guides.Archive.route) }
             Self.record("KnockManagementContracts2.V1.Audiences.Discard.Run.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Audiences.Discard.Run.route) }
             Self.record("KnockManagementContracts2.V1.Audiences.Unarchive.Run.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Audiences.Unarchive.Run.route) }
             Self.record("KnockManagementContracts2.V1.Audiences.Validate.Run.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Audiences.Validate.Run.route) }
@@ -31,6 +22,11 @@
             Self.record("KnockManagementContracts2.V1.WarehouseSyncs.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.WarehouseSyncs.Get.route) }
             Self.record("KnockManagementContracts2.V1.WarehouseSyncs.Upsert.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.WarehouseSyncs.Upsert.route) }
             Self.record("KnockManagementContracts2.V1.WarehouseSyncs.Archive.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.WarehouseSyncs.Archive.route) }
+            Self.record("KnockManagementContracts2.V1.Domains.Verify.Replace.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Domains.Verify.Replace.route) }
+            Self.record("KnockManagementContracts2.V1.Domains.GetQuery.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Domains.GetQuery.route) }
+            Self.record("KnockManagementContracts2.V1.Domains.GetHostname.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Domains.GetHostname.route) }
+            Self.record("KnockManagementContracts2.V1.Domains.Replace.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Domains.Replace.route) }
+            Self.record("KnockManagementContracts2.V1.Domains.Delete.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Domains.Delete.route) }
             Self.record("KnockManagementContracts2.V1.HeadlessAccounts.Challenge.Create.route", expected: 3) {
                 Benchmark.consume(KnockManagementContracts2.V1.HeadlessAccounts.Challenge.Create.route)
             }
@@ -58,19 +54,29 @@
             Self.record("KnockManagementContracts2.V1.Schemas.List.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Schemas.List.route) }
             Self.record("KnockManagementContracts2.V1.Schemas.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Schemas.Get.route) }
             Self.record("KnockManagementContracts2.V1.Schemas.Upsert.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Schemas.Upsert.route) }
-        }
-
-        @Test
-        func `Routes 2`() {
             Self.record("KnockManagementContracts2.V1.ChannelGroups.List.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ChannelGroups.List.route) }
             Self.record("KnockManagementContracts2.V1.ChannelGroups.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ChannelGroups.Get.route) }
             Self.record("KnockManagementContracts2.V1.ChannelGroups.Upsert.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ChannelGroups.Upsert.route) }
             Self.record("KnockManagementContracts2.V1.ChannelGroups.Delete.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ChannelGroups.Delete.route) }
+        }
+
+        @Test
+        func `Routes 2`() {
+            Self.record("KnockManagementContracts2.V1.Channels.Validate.Replace.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Channels.Validate.Replace.route) }
+            Self.record("KnockManagementContracts2.V1.Channels.Analytics.Get.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.Channels.Analytics.Get.route) }
             Self.record("KnockManagementContracts2.V1.Channels.List.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Channels.List.route) }
             Self.record("KnockManagementContracts2.V1.Channels.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Channels.Get.route) }
+            Self.record("KnockManagementContracts2.V1.Channels.Replace.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Channels.Replace.route) }
+            Self.record("KnockManagementContracts2.V1.Channels.Delete.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Channels.Delete.route) }
+            Self.record("KnockManagementContracts2.V1.ApiKeys.Exchange.Run.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ApiKeys.Exchange.Run.route) }
+            Self.record("KnockManagementContracts2.V1.ApiKeys.Delete.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ApiKeys.Delete.route) }
+            Self.record("KnockManagementContracts2.V1.ApiKeys.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ApiKeys.Get.route) }
+            Self.record("KnockManagementContracts2.V1.ApiKeys.Create.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ApiKeys.Create.route) }
             Self.record("KnockManagementContracts2.V1.Members.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Members.Get.route) }
             Self.record("KnockManagementContracts2.V1.Members.Remove.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Members.Remove.route) }
             Self.record("KnockManagementContracts2.V1.Members.List.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Members.List.route) }
+            Self.record("KnockManagementContracts2.V1.ApiLogs.GetRequestId.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ApiLogs.GetRequestId.route) }
+            Self.record("KnockManagementContracts2.V1.ApiLogs.GetQuery.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ApiLogs.GetQuery.route) }
             Self.record("KnockManagementContracts2.V1.Webhooks.List.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Webhooks.List.route) }
             Self.record("KnockManagementContracts2.V1.Webhooks.Create.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Webhooks.Create.route) }
             Self.record("KnockManagementContracts2.V1.Webhooks.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Webhooks.Get.route) }
@@ -94,9 +100,11 @@
             Self.record("KnockManagementContracts2.V1.PreferenceCategories.Upsert.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.PreferenceCategories.Upsert.route) }
             Self.record("KnockManagementContracts2.V1.PreferenceCategories.Delete.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.PreferenceCategories.Delete.route) }
             Self.record("KnockManagementContracts2.V1.AuditLogs.List.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.AuditLogs.List.route) }
+            Self.record("KnockManagementContracts2.V1.Analytics.Messages.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.Analytics.Messages.Get.route) }
             Self.record("KnockManagementContracts2.V1.SourceProviders.List.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.SourceProviders.List.route) }
             Self.record("KnockManagementContracts2.V1.SourceProviders.Get.route", expected: 3) { Benchmark.consume(KnockManagementContracts2.V1.SourceProviders.Get.route) }
-            Self.record("KnockManagementContracts2.V1.ApiKeys.Exchange.Run.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.ApiKeys.Exchange.Run.route) }
+            Self.record("KnockManagementContracts2.V1.SigningKeys.Get.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.SigningKeys.Get.route) }
+            Self.record("KnockManagementContracts2.V1.SigningKeys.Create.route", expected: 2) { Benchmark.consume(KnockManagementContracts2.V1.SigningKeys.Create.route) }
         }
     }
 #endif

@@ -1,7 +1,4 @@
-public import Form
-public import Form_Macros
 public import HTTP
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -10,70 +7,53 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts2.V1.WarehouseSyncs {
+extension KnockManagementContracts2.V1 {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Validate: Validate.Interface, Sendable {
+    public struct HeadlessAccounts: HeadlessAccounts.Interface, Sendable {
         public protocol Interface {
-            func callAsFunction(
-                warehouseSyncKey: String,
-                _ query: KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunctionQuery,
-                _ request: KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunction
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.WarehouseSyncs.Validate.Reply.CallAsFunction
+            var challenge: KnockManagementContracts2.V1.HeadlessAccounts.Challenge { get }
+            var status: KnockManagementContracts2.V1.HeadlessAccounts.Status { get }
+            var claim: KnockManagementContracts2.V1.HeadlessAccounts.Claim { get }
+            func create(_ request: KnockManagementContracts2.V1.HeadlessAccounts.Request.Create) async throws(Knock.Management.Failure) -> Knock.Management.HeadlessAccount
         }
     }
 }
 
-extension KnockManagementContracts2.V1.WarehouseSyncs.Validate: HTTP.Interface {}
+extension KnockManagementContracts2.V1.HeadlessAccounts: HTTP.Interface {}
 
-extension KnockManagementContracts2.V1.WarehouseSyncs.Validate.Run: HTTP.Operation {
+extension KnockManagementContracts2.V1.HeadlessAccounts.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .put
-        "v1/warehouse_syncs"
-        \.warehouseSyncKey
-        "validate"
-        HTTP.Query.form(KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunctionQuery.self)
-        HTTP.Body.json(KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunction.self)
+        .post
+        "v1/headless_accounts"
+        HTTP.Body.json(KnockManagementContracts2.V1.HeadlessAccounts.Request.Create.self)
     }
 }
 
-extension KnockManagementContracts2.V1.WarehouseSyncs.Validate {
-    public enum RequestValues {}
+extension KnockManagementContracts2.V1.HeadlessAccounts {
+    public enum Request {}
 }
 
-extension KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
-        public var environment: String?
+extension KnockManagementContracts2.V1.HeadlessAccounts.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var proofOfWork: KnockManagementContracts2.V1.HeadlessAccounts.Request.Create.ProofOfWork?
 
-        public init(environment: String? = nil) {
-            self.environment = environment
+        public init(proofOfWork: KnockManagementContracts2.V1.HeadlessAccounts.Request.Create.ProofOfWork? = nil) {
+            self.proofOfWork = proofOfWork
         }
     }
 }
 
-extension KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues {
+extension KnockManagementContracts2.V1.HeadlessAccounts.Request.Create {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var warehouseSync: Knock.Management.WarehouseSyncRequest
+    public struct ProofOfWork: Hashable, Sendable, JSON.Coded {
+        public var challenge: String
+        public var nonce: String
 
-        public init(warehouseSync: Knock.Management.WarehouseSyncRequest) {
-            self.warehouseSync = warehouseSync
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.WarehouseSyncs.Validate {
-    public enum Reply {}
-}
-
-extension KnockManagementContracts2.V1.WarehouseSyncs.Validate.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var warehouseSync: Knock.Management.WarehouseSyncRequest
-
-        public init(warehouseSync: Knock.Management.WarehouseSyncRequest) {
-            self.warehouseSync = warehouseSync
+        public init(challenge: String, nonce: String) {
+            self.challenge = challenge
+            self.nonce = nonce
         }
     }
 }

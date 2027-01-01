@@ -1,26 +1,21 @@
 public import Knock_Management_Contracts_2
 
-extension Knock.Management.Path.V1.Translation {
-    public struct Unarchive: Sendable {
+extension Knock.Management.Path.V1.WarehouseSync {
+    public struct Run: Sendable {
         package let contract: KnockManagementContracts.API
-        package let localeCode: String
+        package let warehouseSyncKey: String
     }
 }
 
-extension Knock.Management.Path.V1.Translation {
-    public var unarchive: Knock.Management.Path.V1.Translation.Unarchive { .init(contract: contract, localeCode: localeCode) }
+extension Knock.Management.Path.V1.WarehouseSync {
+    public var run: Knock.Management.Path.V1.WarehouseSync.Run { .init(contract: contract, warehouseSyncKey: warehouseSyncKey) }
 }
 
-extension Knock.Management.Path.V1.Translation.Unarchive {
-    public func callAsFunction(
-        environment: String? = nil,
-        namespace: String? = nil,
-        tenant: String? = nil,
-        format: KnockManagementContracts2.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery.Format? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Translations.Unarchive.Reply.CallAsFunction {
-        try await self.contract.v1.translations.unarchive(
-            localeCode: self.localeCode,
-            KnockManagementContracts2.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery(environment: environment, namespace: namespace, tenant: tenant, format: format)
+extension Knock.Management.Path.V1.WarehouseSync.Run {
+    public func callAsFunction(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.WarehouseSyncs.Run.Reply.CallAsFunction {
+        try await self.contract.v1.warehouseSyncs.run(
+            warehouseSyncKey: self.warehouseSyncKey,
+            KnockManagementContracts2.V1.WarehouseSyncs.Run.RequestValues.CallAsFunctionQuery(environment: environment)
         )
     }
 }

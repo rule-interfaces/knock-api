@@ -1,32 +1,30 @@
-public import Coder
-public import IETF_RFC_9562
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.Broadcast {
-    public struct Run: Sendable {
+extension Knock.Management.Path.V1 {
+    public struct GuideGroup: Sendable {
         package let contract: KnockManagementContracts.API
-        package let broadcastKey: String
+        package let guideGroupKey: String
     }
 }
 
-extension Knock.Management.Path.V1.Broadcast {
-    public var run: Knock.Management.Path.V1.Broadcast.Run { .init(contract: contract, broadcastKey: broadcastKey) }
+extension Knock.Management.Path.V1 {
+    public func guideGroup(_ guideGroupKey: String) -> Knock.Management.Path.V1.GuideGroup { .init(contract: contract, guideGroupKey: guideGroupKey) }
 }
 
-extension Knock.Management.Path.V1.Broadcast.Run {
-    public func callAsFunction(
-        recipient: KnockManagementContracts1.V1.Broadcasts.Run.RequestValues.CallAsFunction.Recipient,
+extension Knock.Management.Path.V1.GuideGroup {
+    public func get(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> Knock.Management.GuideGroup {
+        try await self.contract.v1.guideGroups.get(guideGroupKey: self.guideGroupKey, KnockManagementContracts1.V1.GuideGroups.Request.GetQuery(environment: environment, branch: branch))
+    }
+
+    public func update(
+        guideGroup: Knock.Management.GuideGroupRequest,
         environment: String? = nil,
-        branch: String? = nil,
-        settings: KnockManagementContracts1.V1.Broadcasts.Run.RequestValues.CallAsFunction.Settings? = nil,
-        stepId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
-        stepRef: String? = nil,
-        tenant: String? = nil
-    ) async throws(Knock.Management.Failure) -> Knock.Management.BroadcastRunResponse {
-        try await self.contract.v1.broadcasts.run(
-            broadcastKey: self.broadcastKey,
-            KnockManagementContracts1.V1.Broadcasts.Run.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
-            KnockManagementContracts1.V1.Broadcasts.Run.RequestValues.CallAsFunction(recipient: recipient, settings: settings, stepId: stepId, stepRef: stepRef, tenant: tenant)
+        branch: String? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.GuideGroups.Reply.Update {
+        try await self.contract.v1.guideGroups.update(
+            guideGroupKey: self.guideGroupKey,
+            KnockManagementContracts1.V1.GuideGroups.Request.UpdateQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.GuideGroups.Request.Update(guideGroup: guideGroup)
         )
     }
 }

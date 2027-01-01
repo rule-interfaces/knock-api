@@ -6,42 +6,63 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts1.V1.Sources {
+extension KnockManagementContracts1.V1.Workflows {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Status: Status.Interface, Sendable {
+    public struct Discard: Discard.Interface, Sendable {
         public protocol Interface {
-            func get(key: String, _ query: KnockManagementContracts1.V1.Sources.Status.Request.GetQuery) async throws(Knock.Management.Failure) -> Knock.Management.SourceStatusResponse
+            func callAsFunction(
+                workflowKey: String,
+                _ query: KnockManagementContracts1.V1.Workflows.Discard.RequestValues.CallAsFunctionQuery
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Workflows.Discard.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts1.V1.Sources.Status: HTTP.Interface {}
+extension KnockManagementContracts1.V1.Workflows.Discard: HTTP.Interface {}
 
-extension KnockManagementContracts1.V1.Sources.Status.Get: HTTP.Operation {
+extension KnockManagementContracts1.V1.Workflows.Discard.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "v1/sources"
-        \.key
-        "status"
-        HTTP.Query.form(KnockManagementContracts1.V1.Sources.Status.Request.GetQuery.self)
+        .put
+        "v1/workflows"
+        \.workflowKey
+        "discard"
+        HTTP.Query.form(KnockManagementContracts1.V1.Workflows.Discard.RequestValues.CallAsFunctionQuery.self)
     }
 }
 
-extension KnockManagementContracts1.V1.Sources.Status {
-    public enum Request {}
+extension KnockManagementContracts1.V1.Workflows.Discard {
+    public enum RequestValues {}
 }
 
-extension KnockManagementContracts1.V1.Sources.Status.Request {
+extension KnockManagementContracts1.V1.Workflows.Discard.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
+    public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
+        public var branch: String?
 
-        public init(environment: String? = nil) {
+        public init(environment: String? = nil, branch: String? = nil) {
             self.environment = environment
+            self.branch = branch
+        }
+    }
+}
+
+extension KnockManagementContracts1.V1.Workflows.Discard {
+    public enum Reply {}
+}
+
+extension KnockManagementContracts1.V1.Workflows.Discard.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var workflow: Knock.Management.Workflow
+
+        public init(workflow: Knock.Management.Workflow) {
+            self.workflow = workflow
         }
     }
 }

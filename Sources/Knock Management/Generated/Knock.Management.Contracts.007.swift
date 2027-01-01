@@ -1,16 +1,16 @@
 public import Knock_Management_Contracts_1
 
 extension Knock.Management.Path.V1 {
-    public struct Workflows: Sendable {
+    public struct Goals: Sendable {
         package let contract: KnockManagementContracts.API
     }
 }
 
 extension Knock.Management.Path.V1 {
-    public var workflows: Knock.Management.Path.V1.Workflows { .init(contract: contract) }
+    public var goals: Knock.Management.Path.V1.Goals { .init(contract: contract) }
 }
 
-extension Knock.Management.Path.V1.Workflows {
+extension Knock.Management.Path.V1.Goals {
     public func list(
         environment: String? = nil,
         branch: String? = nil,
@@ -19,9 +19,9 @@ extension Knock.Management.Path.V1.Workflows {
         limit: Int64? = nil,
         annotate: Bool? = nil,
         hideUncommittedChanges: Bool? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Workflows.Reply.List {
-        try await self.contract.v1.workflows.list(
-            KnockManagementContracts1.V1.Workflows.Request.ListQuery(
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Reply.List {
+        try await self.contract.v1.goals.list(
+            KnockManagementContracts1.V1.Goals.Request.ListQuery(
                 environment: environment,
                 branch: branch,
                 after: after,

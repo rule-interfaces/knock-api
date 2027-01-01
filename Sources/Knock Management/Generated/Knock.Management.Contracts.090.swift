@@ -1,21 +1,17 @@
-public import Knock_Management_Contracts_1
+import Knock_Management_Contracts_1
+public import Knock_Management_Types
 
-extension Knock.Management.Path.V1.Broadcast {
-    public struct Cancel: Sendable {
+extension Knock.Management.Path.V1 {
+    public struct ChannelProvider: Sendable {
         package let contract: KnockManagementContracts.API
-        package let broadcastKey: String
+        package let providerId: String
     }
 }
 
-extension Knock.Management.Path.V1.Broadcast {
-    public var cancel: Knock.Management.Path.V1.Broadcast.Cancel { .init(contract: contract, broadcastKey: broadcastKey) }
+extension Knock.Management.Path.V1 {
+    public func channelProvider(_ providerId: String) -> Knock.Management.Path.V1.ChannelProvider { .init(contract: contract, providerId: providerId) }
 }
 
-extension Knock.Management.Path.V1.Broadcast.Cancel {
-    public func callAsFunction(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Cancel.Reply.CallAsFunction {
-        try await self.contract.v1.broadcasts.cancel(
-            broadcastKey: self.broadcastKey,
-            KnockManagementContracts1.V1.Broadcasts.Cancel.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch)
-        )
-    }
+extension Knock.Management.Path.V1.ChannelProvider {
+    public func get() async throws(Knock.Management.Failure) -> Knock.Management.ChannelProvider { try await self.contract.v1.channelProviders.get(providerId: self.providerId) }
 }

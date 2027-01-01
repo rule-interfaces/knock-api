@@ -1,42 +1,74 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EmailChannelSettings: Hashable, Sendable, JSON.Coded {
-        public var bccAddress: String?
-        public var ccAddress: String?
-        public var cssInliningEnabled: Bool?
-        public var fromAddress: String?
-        public var fromName: String?
-        public var jsonOverrides: String?
-        public var linkTracking: Bool?
-        public var openTracking: Bool?
-        public var replyToAddress: String?
-        public var toAddress: String?
+    public struct ChannelEnvironmentSettings: Hashable, Sendable, JSON.Coded {
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var isSandbox: Bool
+        public var isValid: Bool
+        public var channelSettings: JSON?
+        public var conditions: Knock.Management.ChannelEnvironmentSettings.Conditions?
+        public var providerSecrets: [String: Knock.Management.ChannelEnvironmentSettings.ProviderSecrets]?
+        public var providerSettings: JSON?
 
         public init(
-            bccAddress: String? = nil,
-            ccAddress: String? = nil,
-            cssInliningEnabled: Bool? = nil,
-            fromAddress: String? = nil,
-            fromName: String? = nil,
-            jsonOverrides: String? = nil,
-            linkTracking: Bool? = nil,
-            openTracking: Bool? = nil,
-            replyToAddress: String? = nil,
-            toAddress: String? = nil
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            isSandbox: Bool,
+            isValid: Bool,
+            channelSettings: JSON? = nil,
+            conditions: Knock.Management.ChannelEnvironmentSettings.Conditions? = nil,
+            providerSecrets: [String: Knock.Management.ChannelEnvironmentSettings.ProviderSecrets]? = nil,
+            providerSettings: JSON? = nil
         ) {
-            self.bccAddress = bccAddress
-            self.ccAddress = ccAddress
-            self.cssInliningEnabled = cssInliningEnabled
-            self.fromAddress = fromAddress
-            self.fromName = fromName
-            self.jsonOverrides = jsonOverrides
-            self.linkTracking = linkTracking
-            self.openTracking = openTracking
-            self.replyToAddress = replyToAddress
-            self.toAddress = toAddress
+            self.id = id
+            self.isSandbox = isSandbox
+            self.isValid = isValid
+            self.channelSettings = channelSettings
+            self.conditions = conditions
+            self.providerSecrets = providerSecrets
+            self.providerSettings = providerSettings
+        }
+    }
+}
+
+extension Knock.Management.ChannelEnvironmentSettings.Conditions {
+    public static var coder: Knock.Management.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .conditionGroup(try Knock.Management.ConditionGroup.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .conditionGroup(let value): try Knock.Management.ConditionGroup.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Knock.Management.ChannelEnvironmentSettings {
+    public enum Conditions: Hashable, Sendable, JSON.Coded {
+        indirect case conditionGroup(Knock.Management.ConditionGroup)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Knock.Management.ChannelEnvironmentSettings {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ProviderSecrets: Hashable, Sendable, JSON.Coded {
+        public var set: Bool
+
+        public init(set: Bool) {
+            self.set = set
         }
     }
 }

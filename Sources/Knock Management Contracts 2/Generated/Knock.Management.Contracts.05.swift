@@ -10,59 +10,57 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts2.V1.Guides {
+extension KnockManagementContracts2.V1.WarehouseSyncs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Discard: Discard.Interface, Sendable {
+    public struct Run: Run.Interface, Sendable {
         public protocol Interface {
             func callAsFunction(
-                guideKey: String,
-                _ query: KnockManagementContracts2.V1.Guides.Discard.RequestValues.CallAsFunctionQuery
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Guides.Discard.Reply.CallAsFunction
+                warehouseSyncKey: String,
+                _ query: KnockManagementContracts2.V1.WarehouseSyncs.Run.RequestValues.CallAsFunctionQuery
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.WarehouseSyncs.Run.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Guides.Discard: HTTP.Interface {}
+extension KnockManagementContracts2.V1.WarehouseSyncs.Run: HTTP.Interface {}
 
-extension KnockManagementContracts2.V1.Guides.Discard.Run: HTTP.Operation {
+extension KnockManagementContracts2.V1.WarehouseSyncs.Run.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/guides"
-        \.guideKey
-        "discard"
-        HTTP.Query.form(KnockManagementContracts2.V1.Guides.Discard.RequestValues.CallAsFunctionQuery.self)
+        "v1/warehouse_syncs"
+        \.warehouseSyncKey
+        "run"
+        HTTP.Query.form(KnockManagementContracts2.V1.WarehouseSyncs.Run.RequestValues.CallAsFunctionQuery.self)
     }
 }
 
-extension KnockManagementContracts2.V1.Guides.Discard {
+extension KnockManagementContracts2.V1.WarehouseSyncs.Run {
     public enum RequestValues {}
 }
 
-extension KnockManagementContracts2.V1.Guides.Discard.RequestValues {
+extension KnockManagementContracts2.V1.WarehouseSyncs.Run.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
     public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
-        public var branch: String?
 
-        public init(environment: String? = nil, branch: String? = nil) {
+        public init(environment: String? = nil) {
             self.environment = environment
-            self.branch = branch
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Guides.Discard {
+extension KnockManagementContracts2.V1.WarehouseSyncs.Run {
     public enum Reply {}
 }
 
-extension KnockManagementContracts2.V1.Guides.Discard.Reply {
+extension KnockManagementContracts2.V1.WarehouseSyncs.Run.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var guide: Knock.Management.Guide
+        public var warehouseSync: Knock.Management.WarehouseSync
 
-        public init(guide: Knock.Management.Guide) {
-            self.guide = guide
+        public init(warehouseSync: Knock.Management.WarehouseSync) {
+            self.warehouseSync = warehouseSync
         }
     }
 }

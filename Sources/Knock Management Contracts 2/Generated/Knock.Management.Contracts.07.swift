@@ -10,165 +10,38 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts2.V1 {
+extension KnockManagementContracts2.V1.WarehouseSyncs {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Guides: Guides.Interface, Sendable {
+    public struct RetryDelivery: RetryDelivery.Interface, Sendable {
         public protocol Interface {
-            var activate: KnockManagementContracts2.V1.Guides.Activate { get }
-            var validate: KnockManagementContracts2.V1.Guides.Validate { get }
-            var discard: KnockManagementContracts2.V1.Guides.Discard { get }
-            var unarchive: KnockManagementContracts2.V1.Guides.Unarchive { get }
-            func list(_ query: KnockManagementContracts2.V1.Guides.Request.ListQuery) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Guides.Reply.List
-            func get(guideKey: String, _ query: KnockManagementContracts2.V1.Guides.Request.GetQuery) async throws(Knock.Management.Failure) -> Knock.Management.Guide
-            func upsert(
-                guideKey: String,
-                _ query: KnockManagementContracts2.V1.Guides.Request.UpsertQuery,
-                _ request: KnockManagementContracts2.V1.Guides.Request.Upsert
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Guides.Reply.Upsert
-            func archive(
-                guideKey: String,
-                _ query: KnockManagementContracts2.V1.Guides.Request.ArchiveQuery
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Guides.Reply.Archive
+            func callAsFunction(
+                warehouseSyncKey: String,
+                _ query: KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery.RequestValues.CallAsFunctionQuery
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Guides: HTTP.Interface {}
+extension KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery: HTTP.Interface {}
 
-extension KnockManagementContracts2.V1.Guides.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v1/guides"
-        HTTP.Query.form(KnockManagementContracts2.V1.Guides.Request.ListQuery.self)
-    }
-}
-
-extension KnockManagementContracts2.V1.Guides.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v1/guides"
-        \.guideKey
-        HTTP.Query.form(KnockManagementContracts2.V1.Guides.Request.GetQuery.self)
-    }
-}
-
-extension KnockManagementContracts2.V1.Guides.Upsert: HTTP.Operation {
+extension KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/guides"
-        \.guideKey
-        HTTP.Query.form(KnockManagementContracts2.V1.Guides.Request.UpsertQuery.self)
-        HTTP.Body.json(KnockManagementContracts2.V1.Guides.Request.Upsert.self)
+        "v1/warehouse_syncs"
+        \.warehouseSyncKey
+        "retry_delivery"
+        HTTP.Query.form(KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery.RequestValues.CallAsFunctionQuery.self)
     }
 }
 
-extension KnockManagementContracts2.V1.Guides.Archive: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v1/guides"
-        \.guideKey
-        HTTP.Query.form(KnockManagementContracts2.V1.Guides.Request.ArchiveQuery.self)
-    }
+extension KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery {
+    public enum RequestValues {}
 }
 
-extension KnockManagementContracts2.V1.Guides {
-    public enum Request {}
-}
-
-extension KnockManagementContracts2.V1.Guides.Request {
+extension KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var environment: String?
-        public var branch: String?
-        public var annotate: Bool?
-        public var hideUncommittedChanges: Bool?
-        public var after: String?
-        public var before: String?
-        public var limit: Int64?
-        public var includeJsonSchema: Bool?
-
-        public init(
-            environment: String? = nil,
-            branch: String? = nil,
-            annotate: Bool? = nil,
-            hideUncommittedChanges: Bool? = nil,
-            after: String? = nil,
-            before: String? = nil,
-            limit: Int64? = nil,
-            includeJsonSchema: Bool? = nil
-        ) {
-            self.environment = environment
-            self.branch = branch
-            self.annotate = annotate
-            self.hideUncommittedChanges = hideUncommittedChanges
-            self.after = after
-            self.before = before
-            self.limit = limit
-            self.includeJsonSchema = includeJsonSchema
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Guides.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var environment: String?
-        public var branch: String?
-        public var annotate: Bool?
-        public var hideUncommittedChanges: Bool?
-        public var includeJsonSchema: Bool?
-
-        public init(environment: String? = nil, branch: String? = nil, annotate: Bool? = nil, hideUncommittedChanges: Bool? = nil, includeJsonSchema: Bool? = nil) {
-            self.environment = environment
-            self.branch = branch
-            self.annotate = annotate
-            self.hideUncommittedChanges = hideUncommittedChanges
-            self.includeJsonSchema = includeJsonSchema
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Guides.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UpsertQuery: Hashable, Sendable, Form.Coded {
-        public var environment: String?
-        public var branch: String?
-        public var annotate: Bool?
-        public var force: Bool?
-        public var commit: Bool?
-        public var commitMessage: String?
-        public var allowEmpty: Bool?
-
-        public init(environment: String? = nil, branch: String? = nil, annotate: Bool? = nil, force: Bool? = nil, commit: Bool? = nil, commitMessage: String? = nil, allowEmpty: Bool? = nil) {
-            self.environment = environment
-            self.branch = branch
-            self.annotate = annotate
-            self.force = force
-            self.commit = commit
-            self.commitMessage = commitMessage
-            self.allowEmpty = allowEmpty
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Guides.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Upsert: Hashable, Sendable, JSON.Coded {
-        public var guide: Knock.Management.GuideRequest
-
-        public init(guide: Knock.Management.GuideRequest) {
-            self.guide = guide
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Guides.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ArchiveQuery: Hashable, Sendable, Form.Coded {
+    public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
 
         public init(environment: String? = nil) {
@@ -177,41 +50,17 @@ extension KnockManagementContracts2.V1.Guides.Request {
     }
 }
 
-extension KnockManagementContracts2.V1.Guides {
+extension KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery {
     public enum Reply {}
 }
 
-extension KnockManagementContracts2.V1.Guides.Reply {
+extension KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var entries: [Knock.Management.Guide]
-        public var pageInfo: Knock.Management.PageInfo
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var warehouseSync: Knock.Management.WarehouseSync
 
-        public init(entries: [Knock.Management.Guide], pageInfo: Knock.Management.PageInfo) {
-            self.entries = entries
-            self.pageInfo = pageInfo
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Guides.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Upsert: Hashable, Sendable, JSON.Coded {
-        public var guide: Knock.Management.Guide
-
-        public init(guide: Knock.Management.Guide) {
-            self.guide = guide
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Guides.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Archive: Hashable, Sendable, JSON.Coded {
-        public var result: String
-
-        public init(result: String) {
-            self.result = result
+        public init(warehouseSync: Knock.Management.WarehouseSync) {
+            self.warehouseSync = warehouseSync
         }
     }
 }

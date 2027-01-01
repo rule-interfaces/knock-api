@@ -1,61 +1,66 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EmailLayout: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var htmlLayout: String
-        public var key: String
+    public struct ChannelProvider: Hashable, Sendable, JSON.Coded {
+        public var channelType: Knock.Management.ChannelProvider.ChannelType
+        public var id: String
         public var name: String
-        public var sha: String
-        public var textLayout: String
-        public var brandingOverrides: Knock.Management.BrandingOverrides?
-        public var environment: String?
-        public var footerLinks: [Knock.Management.EmailLayout.FooterLinks]?
-        public var isMjml: Bool?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var settings: [Knock.Management.ChannelProviderSetting]
 
-        public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            htmlLayout: String,
-            key: String,
-            name: String,
-            sha: String,
-            textLayout: String,
-            brandingOverrides: Knock.Management.BrandingOverrides? = nil,
-            environment: String? = nil,
-            footerLinks: [Knock.Management.EmailLayout.FooterLinks]? = nil,
-            isMjml: Bool? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
-        ) {
-            self.createdAt = createdAt
-            self.htmlLayout = htmlLayout
-            self.key = key
+        public init(channelType: Knock.Management.ChannelProvider.ChannelType, id: String, name: String, settings: [Knock.Management.ChannelProviderSetting]) {
+            self.channelType = channelType
+            self.id = id
             self.name = name
-            self.sha = sha
-            self.textLayout = textLayout
-            self.brandingOverrides = brandingOverrides
-            self.environment = environment
-            self.footerLinks = footerLinks
-            self.isMjml = isMjml
-            self.updatedAt = updatedAt
+            self.settings = settings
         }
     }
 }
 
-extension Knock.Management.EmailLayout {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct FooterLinks: Hashable, Sendable, JSON.Coded {
-        public var text: String
-        public var url: String
+extension Knock.Management.ChannelProvider.ChannelType {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "email": .email
+            case "in_app": .inApp
+            case "in_app_feed": .inAppFeed
+            case "in_app_guide": .inAppGuide
+            case "sms": .sms
+            case "push": .push
+            case "chat": .chat
+            case "http": .http
+            default: .other(rawValue)
+            }
+    }
 
-        public init(text: String, url: String) {
-            self.text = text
-            self.url = url
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .email: "email"
+        case .inApp: "in_app"
+        case .inAppFeed: "in_app_feed"
+        case .inAppGuide: "in_app_guide"
+        case .sms: "sms"
+        case .push: "push"
+        case .chat: "chat"
+        case .http: "http"
+        case .other(let value): value
         }
+    }
+}
+
+extension Knock.Management.ChannelProvider {
+    public enum ChannelType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case email
+        case inApp
+        case inAppFeed
+        case inAppGuide
+        case sms
+        case push
+        case chat
+        case http
+        case other(String)
     }
 }

@@ -1,68 +1,68 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Knock.Management {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct StaticAudience: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var environment: String
+    @Coded(keys: .snake)
+    public struct MessageTypeSelectField: Hashable, Sendable, JSON.Coded {
         public var key: String
-        public var name: String
-        public let type: Knock.Management.StaticAudience.TypeValue
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var description: String?
-        public var sha: String?
+        public var settings: Knock.Management.MessageTypeSelectField.Settings
+        public let type: Knock.Management.MessageTypeSelectField.TypeValue
+        public var label: String?
 
-        public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            environment: String,
-            key: String,
-            name: String,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            description: String? = nil,
-            sha: String? = nil
-        ) {
-            self.createdAt = createdAt
-            self.environment = environment
+        public init(key: String, settings: Knock.Management.MessageTypeSelectField.Settings, label: String? = nil) {
             self.key = key
-            self.name = name
-            self.updatedAt = updatedAt
-            self.description = description
-            self.sha = sha
-            self.type = .`static`
+            self.settings = settings
+            self.label = label
+            self.type = .select
         }
 
-        private init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            environment: String,
-            key: String,
-            name: String,
-            type: Knock.Management.StaticAudience.TypeValue,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            description: String?,
-            sha: String?
-        ) {
-            self.createdAt = createdAt
-            self.environment = environment
+        private init(key: String, settings: Knock.Management.MessageTypeSelectField.Settings, type: Knock.Management.MessageTypeSelectField.TypeValue, label: String?) {
             self.key = key
-            self.name = name
+            self.settings = settings
             self.type = type
-            self.updatedAt = updatedAt
-            self.description = description
-            self.sha = sha
+            self.label = label
         }
     }
 }
 
-extension Knock.Management.StaticAudience.TypeValue {
+extension Knock.Management.MessageTypeSelectField.Settings {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Options: Hashable, Sendable, JSON.Coded {
+        public var value: String
+        public var label: String?
+
+        public init(value: String, label: String? = nil) {
+            self.value = value
+            self.label = label
+        }
+    }
+}
+
+extension Knock.Management.MessageTypeSelectField.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Knock.Management.StaticAudience {
+extension Knock.Management.MessageTypeSelectField {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Settings: Hashable, Sendable, JSON.Coded {
+        public var `default`: String?
+        public var description: String?
+        public var options: [Knock.Management.MessageTypeSelectField.Settings.Options]?
+        public var placeholder: String?
+        public var required: Bool?
+
+        public init(default: String? = nil, description: String? = nil, options: [Knock.Management.MessageTypeSelectField.Settings.Options]? = nil, placeholder: String? = nil, required: Bool? = nil) {
+            self.`default` = `default`
+            self.description = description
+            self.options = options
+            self.placeholder = placeholder
+            self.required = required
+        }
+    }
+}
+
+extension Knock.Management.MessageTypeSelectField {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case `static`
+        case select
     }
 }

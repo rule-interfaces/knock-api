@@ -1,21 +1,18 @@
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.EmailLayout {
-    public struct Default: Sendable {
+extension Knock.Management.Path.V1.Commit {
+    public struct Promote: Sendable {
         package let contract: KnockManagementContracts.API
-        package let emailLayoutKey: String
+        package let id: String
     }
 }
 
-extension Knock.Management.Path.V1.EmailLayout {
-    public var `default`: Knock.Management.Path.V1.EmailLayout.Default { .init(contract: contract, emailLayoutKey: emailLayoutKey) }
+extension Knock.Management.Path.V1.Commit {
+    public var promote: Knock.Management.Path.V1.Commit.Promote { .init(contract: contract, id: id) }
 }
 
-extension Knock.Management.Path.V1.EmailLayout.Default {
-    public func set(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Default.Reply.Set {
-        try await self.contract.v1.emailLayouts.`default`.set(
-            emailLayoutKey: self.emailLayoutKey,
-            KnockManagementContracts1.V1.EmailLayouts.Default.Request.SetQuery(environment: environment, branch: branch)
-        )
+extension Knock.Management.Path.V1.Commit.Promote {
+    public func callAsFunction() async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Commits.Promote.Reply.CallAsFunctionId {
+        try await self.contract.v1.commits.promote(id: self.id)
     }
 }

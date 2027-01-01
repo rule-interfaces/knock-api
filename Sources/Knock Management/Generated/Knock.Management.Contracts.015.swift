@@ -1,17 +1,16 @@
-public import Knock_Management_Contracts_1
+import Knock_Management_Contracts_1
+public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
-    public struct GuideGroups: Sendable {
+    public struct Whoami: Sendable {
         package let contract: KnockManagementContracts.API
     }
 }
 
 extension Knock.Management.Path.V1 {
-    public var guideGroups: Knock.Management.Path.V1.GuideGroups { .init(contract: contract) }
+    public var whoami: Knock.Management.Path.V1.Whoami { .init(contract: contract) }
 }
 
-extension Knock.Management.Path.V1.GuideGroups {
-    public func list(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.GuideGroups.Reply.List {
-        try await self.contract.v1.guideGroups.list(KnockManagementContracts1.V1.GuideGroups.Request.ListQuery(environment: environment, branch: branch))
-    }
+extension Knock.Management.Path.V1.Whoami {
+    public func get() async throws(Knock.Management.Failure) -> Knock.Management.WhoamiResponse { try await self.contract.v1.whoami.get() }
 }

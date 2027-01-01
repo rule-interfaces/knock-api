@@ -1,18 +1,21 @@
-public import Knock_Management_Contracts_2
+public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.Guide {
+extension Knock.Management.Path.V1.MessageType {
     public struct Unarchive: Sendable {
         package let contract: KnockManagementContracts.API
-        package let guideKey: String
+        package let messageTypeKey: String
     }
 }
 
-extension Knock.Management.Path.V1.Guide {
-    public var unarchive: Knock.Management.Path.V1.Guide.Unarchive { .init(contract: contract, guideKey: guideKey) }
+extension Knock.Management.Path.V1.MessageType {
+    public var unarchive: Knock.Management.Path.V1.MessageType.Unarchive { .init(contract: contract, messageTypeKey: messageTypeKey) }
 }
 
-extension Knock.Management.Path.V1.Guide.Unarchive {
-    public func callAsFunction(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Guides.Unarchive.Reply.CallAsFunction {
-        try await self.contract.v1.guides.unarchive(guideKey: self.guideKey, KnockManagementContracts2.V1.Guides.Unarchive.RequestValues.CallAsFunctionQuery(environment: environment))
+extension Knock.Management.Path.V1.MessageType.Unarchive {
+    public func replace(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.MessageTypes.Unarchive.Reply.Replace {
+        try await self.contract.v1.messageTypes.unarchive.replace(
+            messageTypeKey: self.messageTypeKey,
+            KnockManagementContracts1.V1.MessageTypes.Unarchive.Request.ReplaceQuery(environment: environment)
+        )
     }
 }

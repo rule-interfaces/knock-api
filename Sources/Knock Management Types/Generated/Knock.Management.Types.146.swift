@@ -3,25 +3,24 @@ public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WarehouseSyncMapping: Hashable, Sendable, JSON.Coded {
-        public var sourceColumn: String
-        public var targetField: String
-        public var onNull: Knock.Management.WarehouseSyncMapping.OnNull?
+    public struct GuideGroupDisplayInterval: Hashable, Sendable, JSON.Coded {
+        public var unit: Knock.Management.GuideGroupDisplayInterval.Unit
+        public var value: Int64
 
-        public init(sourceColumn: String, targetField: String, onNull: Knock.Management.WarehouseSyncMapping.OnNull? = nil) {
-            self.sourceColumn = sourceColumn
-            self.targetField = targetField
-            self.onNull = onNull
+        public init(unit: Knock.Management.GuideGroupDisplayInterval.Unit, value: Int64) {
+            self.unit = unit
+            self.value = value
         }
     }
 }
 
-extension Knock.Management.WarehouseSyncMapping.OnNull {
+extension Knock.Management.GuideGroupDisplayInterval.Unit {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "set_null": .setNull
-            case "preserve": .preserve
+            case "minutes": .minutes
+            case "hours": .hours
+            case "days": .days
             default: .other(rawValue)
             }
     }
@@ -30,17 +29,19 @@ extension Knock.Management.WarehouseSyncMapping.OnNull {
 
     public var description: String {
         switch self {
-        case .setNull: "set_null"
-        case .preserve: "preserve"
+        case .minutes: "minutes"
+        case .hours: "hours"
+        case .days: "days"
         case .other(let value): value
         }
     }
 }
 
-extension Knock.Management.WarehouseSyncMapping {
-    public enum OnNull: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case setNull
-        case preserve
+extension Knock.Management.GuideGroupDisplayInterval {
+    public enum Unit: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case minutes
+        case hours
+        case days
         case other(String)
     }
 }

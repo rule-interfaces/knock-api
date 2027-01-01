@@ -1,26 +1,21 @@
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.Broadcast {
-    public struct Validate: Sendable {
+extension Knock.Management.Path.V1.EmailLayout {
+    public struct Discard: Sendable {
         package let contract: KnockManagementContracts.API
-        package let broadcastKey: String
+        package let emailLayoutKey: String
     }
 }
 
-extension Knock.Management.Path.V1.Broadcast {
-    public var validate: Knock.Management.Path.V1.Broadcast.Validate { .init(contract: contract, broadcastKey: broadcastKey) }
+extension Knock.Management.Path.V1.EmailLayout {
+    public var discard: Knock.Management.Path.V1.EmailLayout.Discard { .init(contract: contract, emailLayoutKey: emailLayoutKey) }
 }
 
-extension Knock.Management.Path.V1.Broadcast.Validate {
-    public func callAsFunction(
-        broadcast: Knock.Management.BroadcastRequest,
-        environment: String? = nil,
-        branch: String? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Validate.Reply.CallAsFunction {
-        try await self.contract.v1.broadcasts.validate(
-            broadcastKey: self.broadcastKey,
-            KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
-            KnockManagementContracts1.V1.Broadcasts.Validate.RequestValues.CallAsFunction(broadcast: broadcast)
+extension Knock.Management.Path.V1.EmailLayout.Discard {
+    public func callAsFunction(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Discard.Reply.CallAsFunction {
+        try await self.contract.v1.emailLayouts.discard(
+            emailLayoutKey: self.emailLayoutKey,
+            KnockManagementContracts1.V1.EmailLayouts.Discard.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch)
         )
     }
 }

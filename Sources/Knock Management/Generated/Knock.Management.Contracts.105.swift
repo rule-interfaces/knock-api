@@ -1,26 +1,21 @@
-public import Knock_Management_Contracts_2
+public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.WarehouseSync {
-    public struct Settings: Sendable {
+extension Knock.Management.Path.V1.Guide {
+    public struct Activate: Sendable {
         package let contract: KnockManagementContracts.API
-        package let warehouseSyncKey: String
+        package let guideKey: String
     }
 }
 
-extension Knock.Management.Path.V1.WarehouseSync {
-    public var settings: Knock.Management.Path.V1.WarehouseSync.Settings { .init(contract: contract, warehouseSyncKey: warehouseSyncKey) }
+extension Knock.Management.Path.V1.Guide {
+    public var activate: Knock.Management.Path.V1.Guide.Activate { .init(contract: contract, guideKey: guideKey) }
 }
 
-extension Knock.Management.Path.V1.WarehouseSync.Settings {
-    public func update(
-        environment: String? = nil,
-        enabled: Bool? = nil,
-        frequencyMinutes: Int64? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.WarehouseSyncs.Settings.Reply.Update {
-        try await self.contract.v1.warehouseSyncs.settings.update(
-            warehouseSyncKey: self.warehouseSyncKey,
-            KnockManagementContracts2.V1.WarehouseSyncs.Settings.Request.UpdateQuery(environment: environment),
-            KnockManagementContracts2.V1.WarehouseSyncs.Settings.Request.Update(enabled: enabled, frequencyMinutes: frequencyMinutes)
-        )
+extension Knock.Management.Path.V1.Guide.Activate {
+    public func callAsFunction(
+        _ query: KnockManagementContracts1.V1.Guides.Activate.RequestValues.CallAsFunctionQuery,
+        _ request: Knock.Management.GuideActivationParams
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Guides.Activate.Reply.CallAsFunction {
+        try await self.contract.v1.guides.activate(guideKey: self.guideKey, query, request)
     }
 }

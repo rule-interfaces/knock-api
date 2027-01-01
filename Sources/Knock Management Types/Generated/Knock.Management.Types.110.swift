@@ -3,55 +3,95 @@ public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageTypeTextareaField: Hashable, Sendable, JSON.Coded {
-        public var key: String
-        public let type: Knock.Management.MessageTypeTextareaField.TypeValue
-        public var label: String?
-        public var settings: Knock.Management.MessageTypeTextareaField.Settings?
+    public struct WorkflowUpdateObjectStep: Hashable, Sendable, JSON.Coded {
+        public var ref: String
+        public var settings: Knock.Management.WorkflowUpdateObjectStep.Settings
+        public let type: Knock.Management.WorkflowUpdateObjectStep.TypeValue
+        public var conditions: Knock.Management.WorkflowUpdateObjectStep.Conditions?
+        public var description: String?
+        public var name: String?
 
-        public init(key: String, label: String? = nil, settings: Knock.Management.MessageTypeTextareaField.Settings? = nil) {
-            self.key = key
-            self.label = label
+        public init(
+            ref: String,
+            settings: Knock.Management.WorkflowUpdateObjectStep.Settings,
+            conditions: Knock.Management.WorkflowUpdateObjectStep.Conditions? = nil,
+            description: String? = nil,
+            name: String? = nil
+        ) {
+            self.ref = ref
             self.settings = settings
-            self.type = .textarea
+            self.conditions = conditions
+            self.description = description
+            self.name = name
+            self.type = .updateObject
         }
 
-        private init(key: String, type: Knock.Management.MessageTypeTextareaField.TypeValue, label: String?, settings: Knock.Management.MessageTypeTextareaField.Settings?) {
-            self.key = key
-            self.type = type
-            self.label = label
+        private init(
+            ref: String,
+            settings: Knock.Management.WorkflowUpdateObjectStep.Settings,
+            type: Knock.Management.WorkflowUpdateObjectStep.TypeValue,
+            conditions: Knock.Management.WorkflowUpdateObjectStep.Conditions?,
+            description: String?,
+            name: String?
+        ) {
+            self.ref = ref
             self.settings = settings
+            self.type = type
+            self.conditions = conditions
+            self.description = description
+            self.name = name
         }
     }
 }
 
-extension Knock.Management.MessageTypeTextareaField.TypeValue {
+extension Knock.Management.WorkflowUpdateObjectStep.Conditions {
+    public static var coder: Knock.Management.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .conditionGroup(try Knock.Management.ConditionGroup.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .conditionGroup(let value): try Knock.Management.ConditionGroup.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Knock.Management.WorkflowUpdateObjectStep.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Knock.Management.MessageTypeTextareaField {
+extension Knock.Management.WorkflowUpdateObjectStep {
+    public enum Conditions: Hashable, Sendable, JSON.Coded {
+        indirect case conditionGroup(Knock.Management.ConditionGroup)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Knock.Management.WorkflowUpdateObjectStep {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Settings: Hashable, Sendable, JSON.Coded {
-        public var `default`: String?
-        public var description: String?
-        public var maxLength: Int64?
-        public var minLength: Int64?
-        public var placeholder: String?
-        public var required: Bool?
+        public var recipientGid: String
+        public var updateProperties: String
+        public var recipientMode: String?
 
-        public init(default: String? = nil, description: String? = nil, maxLength: Int64? = nil, minLength: Int64? = nil, placeholder: String? = nil, required: Bool? = nil) {
-            self.`default` = `default`
-            self.description = description
-            self.maxLength = maxLength
-            self.minLength = minLength
-            self.placeholder = placeholder
-            self.required = required
+        public init(recipientGid: String, updateProperties: String, recipientMode: String? = nil) {
+            self.recipientGid = recipientGid
+            self.updateProperties = updateProperties
+            self.recipientMode = recipientMode
         }
     }
 }
 
-extension Knock.Management.MessageTypeTextareaField {
+extension Knock.Management.WorkflowUpdateObjectStep {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case textarea
+        case updateObject = "update_object"
     }
 }

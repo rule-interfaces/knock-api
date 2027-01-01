@@ -1,18 +1,24 @@
 public import Coder
-public import IETF_RFC_9562
+public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_9562
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Knock.Management {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct BroadcastRunResponse: Hashable, Sendable, JSON.Coded {
-        public var broadcastRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
-        public var requestId: String
+    @Coded(keys: .snake)
+    public struct EnvironmentDefaults: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var preferenceSet: Knock.Management.EnvironmentDefaultsPreferenceSet?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(broadcastRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>, requestId: String) {
-            self.broadcastRunId = broadcastRunId
-            self.requestId = requestId
+        public init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            preferenceSet: Knock.Management.EnvironmentDefaultsPreferenceSet? = nil,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+        ) {
+            self.createdAt = createdAt
+            self.preferenceSet = preferenceSet
+            self.updatedAt = updatedAt
         }
     }
 }

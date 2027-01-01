@@ -2,73 +2,82 @@ public import JSON
 public import JSON_Macros
 
 extension Knock.Management {
-    @Coded(keys: .snake)
-    public struct MessageTypeMultiSelectField: Hashable, Sendable, JSON.Coded {
-        public var key: String
-        public var settings: Knock.Management.MessageTypeMultiSelectField.Settings
-        public let type: Knock.Management.MessageTypeMultiSelectField.TypeValue
-        public var label: String?
-
-        public init(key: String, settings: Knock.Management.MessageTypeMultiSelectField.Settings, label: String? = nil) {
-            self.key = key
-            self.settings = settings
-            self.label = label
-            self.type = .multiSelect
-        }
-
-        private init(key: String, settings: Knock.Management.MessageTypeMultiSelectField.Settings, type: Knock.Management.MessageTypeMultiSelectField.TypeValue, label: String?) {
-            self.key = key
-            self.settings = settings
-            self.type = type
-            self.label = label
-        }
-    }
-}
-
-extension Knock.Management.MessageTypeMultiSelectField.Settings {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Options: Hashable, Sendable, JSON.Coded {
-        public var value: String
-        public var label: String?
+    public struct WorkflowBranchStep: Hashable, Sendable, JSON.Coded {
+        public var branches: [Knock.Management.WorkflowBranchStep.Branches]
+        public var ref: String
+        public let type: Knock.Management.WorkflowBranchStep.TypeValue
+        public var description: String?
+        public var name: String?
 
-        public init(value: String, label: String? = nil) {
-            self.value = value
-            self.label = label
+        public init(branches: [Knock.Management.WorkflowBranchStep.Branches], ref: String, description: String? = nil, name: String? = nil) {
+            self.branches = branches
+            self.ref = ref
+            self.description = description
+            self.name = name
+            self.type = .branch
+        }
+
+        private init(branches: [Knock.Management.WorkflowBranchStep.Branches], ref: String, type: Knock.Management.WorkflowBranchStep.TypeValue, description: String?, name: String?) {
+            self.branches = branches
+            self.ref = ref
+            self.type = type
+            self.description = description
+            self.name = name
         }
     }
 }
 
-extension Knock.Management.MessageTypeMultiSelectField.TypeValue {
+extension Knock.Management.WorkflowBranchStep.Branches.Conditions {
+    public static var coder: Knock.Management.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .conditionGroup(try Knock.Management.ConditionGroup.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .conditionGroup(let value): try Knock.Management.ConditionGroup.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension Knock.Management.WorkflowBranchStep.Branches {
+    public enum Conditions: Hashable, Sendable, JSON.Coded {
+        indirect case conditionGroup(Knock.Management.ConditionGroup)
+        indirect case any(JSON)
+        case other(JSON)
+    }
+}
+
+extension Knock.Management.WorkflowBranchStep.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Knock.Management.MessageTypeMultiSelectField {
+extension Knock.Management.WorkflowBranchStep {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Settings: Hashable, Sendable, JSON.Coded {
-        public var `default`: [String]?
-        public var description: String?
-        public var options: [Knock.Management.MessageTypeMultiSelectField.Settings.Options]?
-        public var placeholder: String?
-        public var required: Bool?
+    public struct Branches: Hashable, Sendable, JSON.Coded {
+        public var conditions: Knock.Management.WorkflowBranchStep.Branches.Conditions?
+        public var name: String?
+        public var steps: [Knock.Management.WorkflowStep]?
+        public var terminates: Bool?
 
-        public init(
-            default: [String]? = nil,
-            description: String? = nil,
-            options: [Knock.Management.MessageTypeMultiSelectField.Settings.Options]? = nil,
-            placeholder: String? = nil,
-            required: Bool? = nil
-        ) {
-            self.`default` = `default`
-            self.description = description
-            self.options = options
-            self.placeholder = placeholder
-            self.required = required
+        public init(conditions: Knock.Management.WorkflowBranchStep.Branches.Conditions? = nil, name: String? = nil, steps: [Knock.Management.WorkflowStep]? = nil, terminates: Bool? = nil) {
+            self.conditions = conditions
+            self.name = name
+            self.steps = steps
+            self.terminates = terminates
         }
     }
 }
 
-extension Knock.Management.MessageTypeMultiSelectField {
+extension Knock.Management.WorkflowBranchStep {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case multiSelect = "multi_select"
+        case branch
     }
 }

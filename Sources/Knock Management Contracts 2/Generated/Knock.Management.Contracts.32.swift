@@ -10,149 +10,67 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts2.V1 {
+extension KnockManagementContracts2.V1.ApiKeys {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Schemas: Schemas.Interface, Sendable {
+    public struct Exchange: Exchange.Interface, Sendable {
         public protocol Interface {
-            var validate: KnockManagementContracts2.V1.Schemas.Validate { get }
-            func list(_ query: KnockManagementContracts2.V1.Schemas.Request.ListQuery) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Schemas.Reply.List
-            func get(itemType: String, _ query: KnockManagementContracts2.V1.Schemas.Request.GetQuery) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Schemas.Reply.Get
-            func upsert(
-                itemType: String,
-                _ query: KnockManagementContracts2.V1.Schemas.Request.UpsertQuery,
-                _ request: KnockManagementContracts2.V1.Schemas.Request.Upsert
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Schemas.Reply.Upsert
+            func callAsFunction(
+                _ query: KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.ApiKeys.Exchange.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Schemas: HTTP.Interface {}
+extension KnockManagementContracts2.V1.ApiKeys.Exchange: HTTP.Interface {}
 
-extension KnockManagementContracts2.V1.Schemas.List: HTTP.Operation {
+extension KnockManagementContracts2.V1.ApiKeys.Exchange.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "v1/schemas"
-        HTTP.Query.form(KnockManagementContracts2.V1.Schemas.Request.ListQuery.self)
+        .post
+        "v1/api_keys/exchange"
+        HTTP.Query.form(KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery.self)
     }
 }
 
-extension KnockManagementContracts2.V1.Schemas.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v1/schemas"
-        \.itemType
-        HTTP.Query.form(KnockManagementContracts2.V1.Schemas.Request.GetQuery.self)
-    }
+extension KnockManagementContracts2.V1.ApiKeys.Exchange {
+    public enum RequestValues {}
 }
 
-extension KnockManagementContracts2.V1.Schemas.Upsert: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "v1/schemas"
-        \.itemType
-        HTTP.Query.form(KnockManagementContracts2.V1.Schemas.Request.UpsertQuery.self)
-        HTTP.Body.json(KnockManagementContracts2.V1.Schemas.Request.Upsert.self)
-    }
-}
-
-extension KnockManagementContracts2.V1.Schemas {
-    public enum Request {}
-}
-
-extension KnockManagementContracts2.V1.Schemas.Request {
+extension KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var itemType: String?
+    public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
-        public var branch: String?
+        public var type: KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery.TypeValue?
 
-        public init(itemType: String? = nil, environment: String? = nil, branch: String? = nil) {
-            self.itemType = itemType
+        public init(environment: String? = nil, type: KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery.TypeValue? = nil) {
             self.environment = environment
-            self.branch = branch
+            self.type = type
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Schemas.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var collection: String?
-        public var environment: String?
-        public var branch: String?
-
-        public init(collection: String? = nil, environment: String? = nil, branch: String? = nil) {
-            self.collection = collection
-            self.environment = environment
-            self.branch = branch
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Schemas.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UpsertQuery: Hashable, Sendable, Form.Coded {
-        public var collection: String?
-        public var environment: String?
-        public var branch: String?
-
-        public init(collection: String? = nil, environment: String? = nil, branch: String? = nil) {
-            self.collection = collection
-            self.environment = environment
-            self.branch = branch
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Schemas.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Upsert: Hashable, Sendable, JSON.Coded {
-        public var schema: Knock.Management.ItemSchemaRequest
-
-        public init(schema: Knock.Management.ItemSchemaRequest) {
-            self.schema = schema
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Schemas {
+extension KnockManagementContracts2.V1.ApiKeys.Exchange {
     public enum Reply {}
 }
 
-extension KnockManagementContracts2.V1.Schemas.Reply {
+extension KnockManagementContracts2.V1.ApiKeys.Exchange.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var entries: [Knock.Management.ItemSchema]
-        public var pageInfo: Knock.Management.PageInfo
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var apiKey: String
 
-        public init(entries: [Knock.Management.ItemSchema], pageInfo: Knock.Management.PageInfo) {
-            self.entries = entries
-            self.pageInfo = pageInfo
+        public init(apiKey: String) {
+            self.apiKey = apiKey
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Schemas.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Get: Hashable, Sendable, JSON.Coded {
-        public var schema: Knock.Management.ItemSchema
-
-        public init(schema: Knock.Management.ItemSchema) {
-            self.schema = schema
-        }
-    }
+extension KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery.TypeValue {
+    public var description: String { rawValue }
 }
 
-extension KnockManagementContracts2.V1.Schemas.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Upsert: Hashable, Sendable, JSON.Coded {
-        public var schema: Knock.Management.ItemSchema
-
-        public init(schema: Knock.Management.ItemSchema) {
-            self.schema = schema
-        }
+extension KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery {
+    public enum TypeValue: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case secret
+        case `public`
     }
 }

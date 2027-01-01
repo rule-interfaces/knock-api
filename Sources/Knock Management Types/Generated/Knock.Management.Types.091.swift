@@ -1,32 +1,27 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
+public import JSON_Macros
 
 extension Knock.Management {
-    public enum WorkflowTriggerEvents: Hashable, Sendable, JSON.Coded {
-        indirect case audienceTrigger(Knock.Management.AudienceTrigger)
-        indirect case sourceEventTrigger(Knock.Management.SourceEventTrigger)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PreferenceCategory: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var name: String
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var archivedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-extension Knock.Management.WorkflowTriggerEvents {
-    public static var coder: Knock.Management.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("audience") && json["audience_action_type"] == .string("member_added") {
-                    return .audienceTrigger(try Knock.Management.AudienceTrigger.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("source_event") && json["event_type"] == .string("track") {
-                    return .sourceEventTrigger(try Knock.Management.SourceEventTrigger.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .audienceTrigger(let value): try Knock.Management.AudienceTrigger.coder.json(value)
-                case .sourceEventTrigger(let value): try Knock.Management.SourceEventTrigger.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            name: String,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            archivedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+        ) {
+            self.createdAt = createdAt
+            self.name = name
+            self.updatedAt = updatedAt
+            self.archivedAt = archivedAt
+        }
     }
 }

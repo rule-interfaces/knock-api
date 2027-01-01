@@ -10,36 +10,36 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts1.V1.EmailLayouts {
+extension KnockManagementContracts1.V1.Partials {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Discard: Discard.Interface, Sendable {
         public protocol Interface {
             func callAsFunction(
-                emailLayoutKey: String,
-                _ query: KnockManagementContracts1.V1.EmailLayouts.Discard.RequestValues.CallAsFunctionQuery
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Discard.Reply.CallAsFunction
+                partialKey: String,
+                _ query: KnockManagementContracts1.V1.Partials.Discard.RequestValues.CallAsFunctionQuery
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Partials.Discard.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Discard: HTTP.Interface {}
+extension KnockManagementContracts1.V1.Partials.Discard: HTTP.Interface {}
 
-extension KnockManagementContracts1.V1.EmailLayouts.Discard.Run: HTTP.Operation {
+extension KnockManagementContracts1.V1.Partials.Discard.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/email_layouts"
-        \.emailLayoutKey
+        "v1/partials"
+        \.partialKey
         "discard"
-        HTTP.Query.form(KnockManagementContracts1.V1.EmailLayouts.Discard.RequestValues.CallAsFunctionQuery.self)
+        HTTP.Query.form(KnockManagementContracts1.V1.Partials.Discard.RequestValues.CallAsFunctionQuery.self)
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Discard {
+extension KnockManagementContracts1.V1.Partials.Discard {
     public enum RequestValues {}
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Discard.RequestValues {
+extension KnockManagementContracts1.V1.Partials.Discard.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
     public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
@@ -52,17 +52,17 @@ extension KnockManagementContracts1.V1.EmailLayouts.Discard.RequestValues {
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Discard {
+extension KnockManagementContracts1.V1.Partials.Discard {
     public enum Reply {}
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Discard.Reply {
+extension KnockManagementContracts1.V1.Partials.Discard.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var emailLayout: Knock.Management.EmailLayout
+        public var partial: Knock.Management.Partial
 
-        public init(emailLayout: Knock.Management.EmailLayout) {
-            self.emailLayout = emailLayout
+        public init(partial: Knock.Management.Partial) {
+            self.partial = partial
         }
     }
 }

@@ -1,21 +1,21 @@
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.Workflow {
-    public struct Discard: Sendable {
+extension Knock.Management.Path.V1.Broadcast {
+    public struct Cancel: Sendable {
         package let contract: KnockManagementContracts.API
-        package let workflowKey: String
+        package let broadcastKey: String
     }
 }
 
-extension Knock.Management.Path.V1.Workflow {
-    public var discard: Knock.Management.Path.V1.Workflow.Discard { .init(contract: contract, workflowKey: workflowKey) }
+extension Knock.Management.Path.V1.Broadcast {
+    public var cancel: Knock.Management.Path.V1.Broadcast.Cancel { .init(contract: contract, broadcastKey: broadcastKey) }
 }
 
-extension Knock.Management.Path.V1.Workflow.Discard {
-    public func callAsFunction(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Workflows.Discard.Reply.CallAsFunction {
-        try await self.contract.v1.workflows.discard(
-            workflowKey: self.workflowKey,
-            KnockManagementContracts1.V1.Workflows.Discard.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch)
+extension Knock.Management.Path.V1.Broadcast.Cancel {
+    public func callAsFunction(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Cancel.Reply.CallAsFunction {
+        try await self.contract.v1.broadcasts.cancel(
+            broadcastKey: self.broadcastKey,
+            KnockManagementContracts1.V1.Broadcasts.Cancel.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch)
         )
     }
 }

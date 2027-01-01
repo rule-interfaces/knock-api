@@ -1,56 +1,70 @@
-public import Coder
-public import IETF_RFC_9562
 public import JSON
-import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EmailDividerBlock: Hashable, Sendable, JSON.Coded {
-        public let type: Knock.Management.EmailDividerBlock.TypeValue
-        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
-        public var layoutAttrs: Knock.Management.EmailDividerBlock.LayoutAttrs?
-        public var version: Int64?
+    public struct MessageTypeButtonField: Hashable, Sendable, JSON.Coded {
+        public var action: Knock.Management.MessageTypeTextField
+        public var key: String
+        public var text: Knock.Management.MessageTypeTextField
+        public let type: Knock.Management.MessageTypeButtonField.TypeValue
+        public var label: String?
+        public var settings: Knock.Management.MessageTypeButtonField.Settings?
 
-        public init(id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil, layoutAttrs: Knock.Management.EmailDividerBlock.LayoutAttrs? = nil, version: Int64? = nil) {
-            self.id = id
-            self.layoutAttrs = layoutAttrs
-            self.version = version
-            self.type = .divider
+        public init(
+            action: Knock.Management.MessageTypeTextField,
+            key: String,
+            text: Knock.Management.MessageTypeTextField,
+            label: String? = nil,
+            settings: Knock.Management.MessageTypeButtonField.Settings? = nil
+        ) {
+            self.action = action
+            self.key = key
+            self.text = text
+            self.label = label
+            self.settings = settings
+            self.type = .button
         }
 
-        private init(type: Knock.Management.EmailDividerBlock.TypeValue, id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?, layoutAttrs: Knock.Management.EmailDividerBlock.LayoutAttrs?, version: Int64?) {
+        private init(
+            action: Knock.Management.MessageTypeTextField,
+            key: String,
+            text: Knock.Management.MessageTypeTextField,
+            type: Knock.Management.MessageTypeButtonField.TypeValue,
+            label: String?,
+            settings: Knock.Management.MessageTypeButtonField.Settings?
+        ) {
+            self.action = action
+            self.key = key
+            self.text = text
             self.type = type
-            self.id = id
-            self.layoutAttrs = layoutAttrs
-            self.version = version
+            self.label = label
+            self.settings = settings
         }
     }
 }
 
-extension Knock.Management.EmailDividerBlock.TypeValue {
+extension Knock.Management.MessageTypeButtonField.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Knock.Management.EmailDividerBlock {
+extension Knock.Management.MessageTypeButtonField {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct LayoutAttrs: Hashable, Sendable, JSON.Coded {
-        public var paddingBottom: Int64
-        public var paddingLeft: Int64
-        public var paddingRight: Int64
-        public var paddingTop: Int64
+    public struct Settings: Hashable, Sendable, JSON.Coded {
+        public var description: String?
+        public var placeholder: String?
+        public var required: Bool?
 
-        public init(paddingBottom: Int64, paddingLeft: Int64, paddingRight: Int64, paddingTop: Int64) {
-            self.paddingBottom = paddingBottom
-            self.paddingLeft = paddingLeft
-            self.paddingRight = paddingRight
-            self.paddingTop = paddingTop
+        public init(description: String? = nil, placeholder: String? = nil, required: Bool? = nil) {
+            self.description = description
+            self.placeholder = placeholder
+            self.required = required
         }
     }
 }
 
-extension Knock.Management.EmailDividerBlock {
+extension Knock.Management.MessageTypeButtonField {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case divider
+        case button
     }
 }

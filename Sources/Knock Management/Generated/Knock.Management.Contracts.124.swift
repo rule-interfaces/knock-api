@@ -1,30 +1,26 @@
 public import Knock_Management_Contracts_2
 
-extension Knock.Management.Path.V1 {
-    public struct Warehouse: Sendable {
+extension Knock.Management.Path.V1.ReusableRequest {
+    public struct Validate: Sendable {
         package let contract: KnockManagementContracts.API
-        package let warehouseKey: String
+        package let reusableRequestKey: String
     }
 }
 
-extension Knock.Management.Path.V1 {
-    public func warehouse(_ warehouseKey: String) -> Knock.Management.Path.V1.Warehouse { .init(contract: contract, warehouseKey: warehouseKey) }
+extension Knock.Management.Path.V1.ReusableRequest {
+    public var validate: Knock.Management.Path.V1.ReusableRequest.Validate { .init(contract: contract, reusableRequestKey: reusableRequestKey) }
 }
 
-extension Knock.Management.Path.V1.Warehouse {
-    public func get(environment: String? = nil) async throws(Knock.Management.Failure) -> Knock.Management.Warehouse {
-        try await self.contract.v1.warehouses.get(warehouseKey: self.warehouseKey, KnockManagementContracts2.V1.Warehouses.Request.GetQuery(environment: environment))
-    }
-
-    public func upsert(warehouse: Knock.Management.WarehouseRequest, environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Warehouses.Reply.Upsert {
-        try await self.contract.v1.warehouses.upsert(
-            warehouseKey: self.warehouseKey,
-            KnockManagementContracts2.V1.Warehouses.Request.UpsertQuery(environment: environment),
-            KnockManagementContracts2.V1.Warehouses.Request.Upsert(warehouse: warehouse)
+extension Knock.Management.Path.V1.ReusableRequest.Validate {
+    public func callAsFunction(
+        reusableRequest: Knock.Management.ReusableRequestRequest,
+        environment: String? = nil,
+        branch: String? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.ReusableRequests.Validate.Reply.CallAsFunction {
+        try await self.contract.v1.reusableRequests.validate(
+            reusableRequestKey: self.reusableRequestKey,
+            KnockManagementContracts2.V1.ReusableRequests.Validate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts2.V1.ReusableRequests.Validate.RequestValues.CallAsFunction(reusableRequest: reusableRequest)
         )
-    }
-
-    public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Warehouses.Reply.Archive {
-        try await self.contract.v1.warehouses.archive(warehouseKey: self.warehouseKey, KnockManagementContracts2.V1.Warehouses.Request.ArchiveQuery(environment: environment))
     }
 }

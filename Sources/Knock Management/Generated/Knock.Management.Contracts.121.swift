@@ -1,17 +1,18 @@
-import Knock_Management_Contracts_2
-public import Knock_Management_Types
+public import Knock_Management_Contracts_2
 
-extension Knock.Management.Path.V1 {
-    public struct Channel: Sendable {
+extension Knock.Management.Path.V1.Hostname {
+    public struct Verify: Sendable {
         package let contract: KnockManagementContracts.API
-        package let channelKey: String
+        package let hostname: String
     }
 }
 
-extension Knock.Management.Path.V1 {
-    public func channel(_ channelKey: String) -> Knock.Management.Path.V1.Channel { .init(contract: contract, channelKey: channelKey) }
+extension Knock.Management.Path.V1.Hostname {
+    public var verify: Knock.Management.Path.V1.Hostname.Verify { .init(contract: contract, hostname: hostname) }
 }
 
-extension Knock.Management.Path.V1.Channel {
-    public func get() async throws(Knock.Management.Failure) -> Knock.Management.Channel { try await self.contract.v1.channels.get(channelKey: self.channelKey) }
+extension Knock.Management.Path.V1.Hostname.Verify {
+    public func replace() async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Domains.Verify.Reply.Replace {
+        try await self.contract.v1.domains.verify.replace(hostname: self.hostname)
+    }
 }

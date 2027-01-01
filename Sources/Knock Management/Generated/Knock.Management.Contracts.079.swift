@@ -1,21 +1,17 @@
-public import Knock_Management_Contracts_1
+import Knock_Management_Contracts_1
+public import Knock_Management_Types
 
-extension Knock.Management.Path.V1.EmailLayout {
-    public struct Discard: Sendable {
+extension Knock.Management.Path.V1 {
+    public struct Commit: Sendable {
         package let contract: KnockManagementContracts.API
-        package let emailLayoutKey: String
+        package let id: String
     }
 }
 
-extension Knock.Management.Path.V1.EmailLayout {
-    public var discard: Knock.Management.Path.V1.EmailLayout.Discard { .init(contract: contract, emailLayoutKey: emailLayoutKey) }
+extension Knock.Management.Path.V1 {
+    public func commit(_ id: String) -> Knock.Management.Path.V1.Commit { .init(contract: contract, id: id) }
 }
 
-extension Knock.Management.Path.V1.EmailLayout.Discard {
-    public func callAsFunction(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Discard.Reply.CallAsFunction {
-        try await self.contract.v1.emailLayouts.discard(
-            emailLayoutKey: self.emailLayoutKey,
-            KnockManagementContracts1.V1.EmailLayouts.Discard.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch)
-        )
-    }
+extension Knock.Management.Path.V1.Commit {
+    public func get() async throws(Knock.Management.Failure) -> Knock.Management.Commit { try await self.contract.v1.commits.get(id: self.id) }
 }

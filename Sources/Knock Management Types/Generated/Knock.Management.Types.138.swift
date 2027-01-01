@@ -3,44 +3,51 @@ public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GuideActivationUrlPattern: Hashable, Sendable, JSON.Coded {
-        public var directive: Knock.Management.GuideActivationUrlPattern.Directive
-        public var pathname: String?
-        public var search: String?
+    public struct MessageTypeMarkdownField: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public let type: Knock.Management.MessageTypeMarkdownField.TypeValue
+        public var label: String?
+        public var settings: Knock.Management.MessageTypeMarkdownField.Settings?
 
-        public init(directive: Knock.Management.GuideActivationUrlPattern.Directive, pathname: String? = nil, search: String? = nil) {
-            self.directive = directive
-            self.pathname = pathname
-            self.search = search
+        public init(key: String, label: String? = nil, settings: Knock.Management.MessageTypeMarkdownField.Settings? = nil) {
+            self.key = key
+            self.label = label
+            self.settings = settings
+            self.type = .markdown
+        }
+
+        private init(key: String, type: Knock.Management.MessageTypeMarkdownField.TypeValue, label: String?, settings: Knock.Management.MessageTypeMarkdownField.Settings?) {
+            self.key = key
+            self.type = type
+            self.label = label
+            self.settings = settings
         }
     }
 }
 
-extension Knock.Management.GuideActivationUrlPattern.Directive {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "allow": .allow
-            case "block": .block
-            default: .other(rawValue)
-            }
-    }
+extension Knock.Management.MessageTypeMarkdownField.TypeValue {
+    public var description: String { rawValue }
+}
 
-    public var rawValue: String { description }
+extension Knock.Management.MessageTypeMarkdownField {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Settings: Hashable, Sendable, JSON.Coded {
+        public var `default`: String?
+        public var description: String?
+        public var placeholder: String?
+        public var required: Bool?
 
-    public var description: String {
-        switch self {
-        case .allow: "allow"
-        case .block: "block"
-        case .other(let value): value
+        public init(default: String? = nil, description: String? = nil, placeholder: String? = nil, required: Bool? = nil) {
+            self.`default` = `default`
+            self.description = description
+            self.placeholder = placeholder
+            self.required = required
         }
     }
 }
 
-extension Knock.Management.GuideActivationUrlPattern {
-    public enum Directive: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case allow
-        case block
-        case other(String)
+extension Knock.Management.MessageTypeMarkdownField {
+    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case markdown
     }
 }

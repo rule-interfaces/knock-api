@@ -3,45 +3,51 @@ public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DynamicAudienceRequest: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public let type: Knock.Management.DynamicAudienceRequest.TypeValue
-        public var description: String?
-        public var segments: [Knock.Management.DynamicAudienceRequest.Segments]?
+    public struct MessageTypeUrlField: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public let type: Knock.Management.MessageTypeUrlField.TypeValue
+        public var label: String?
+        public var settings: Knock.Management.MessageTypeUrlField.Settings?
 
-        public init(name: String, description: String? = nil, segments: [Knock.Management.DynamicAudienceRequest.Segments]? = nil) {
-            self.name = name
-            self.description = description
-            self.segments = segments
-            self.type = .dynamic
+        public init(key: String, label: String? = nil, settings: Knock.Management.MessageTypeUrlField.Settings? = nil) {
+            self.key = key
+            self.label = label
+            self.settings = settings
+            self.type = .url
         }
 
-        private init(name: String, type: Knock.Management.DynamicAudienceRequest.TypeValue, description: String?, segments: [Knock.Management.DynamicAudienceRequest.Segments]?) {
-            self.name = name
+        private init(key: String, type: Knock.Management.MessageTypeUrlField.TypeValue, label: String?, settings: Knock.Management.MessageTypeUrlField.Settings?) {
+            self.key = key
             self.type = type
-            self.description = description
-            self.segments = segments
+            self.label = label
+            self.settings = settings
         }
     }
 }
 
-extension Knock.Management.DynamicAudienceRequest.TypeValue {
+extension Knock.Management.MessageTypeUrlField.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Knock.Management.DynamicAudienceRequest {
+extension Knock.Management.MessageTypeUrlField {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Segments: Hashable, Sendable, JSON.Coded {
-        public var conditions: [Knock.Management.AudienceCondition]
+    public struct Settings: Hashable, Sendable, JSON.Coded {
+        public var `default`: String?
+        public var description: String?
+        public var placeholder: String?
+        public var required: Bool?
 
-        public init(conditions: [Knock.Management.AudienceCondition]) {
-            self.conditions = conditions
+        public init(default: String? = nil, description: String? = nil, placeholder: String? = nil, required: Bool? = nil) {
+            self.`default` = `default`
+            self.description = description
+            self.placeholder = placeholder
+            self.required = required
         }
     }
 }
 
-extension Knock.Management.DynamicAudienceRequest {
+extension Knock.Management.MessageTypeUrlField {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case dynamic
+        case url
     }
 }

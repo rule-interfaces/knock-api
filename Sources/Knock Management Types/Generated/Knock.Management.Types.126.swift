@@ -1,49 +1,37 @@
+public import Coder
+public import Email
+import Email_JSON
+public import IETF_RFC_3339
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WorkflowRandomCohortStep: Hashable, Sendable, JSON.Coded {
-        public var cohortBranches: [Knock.Management.WorkflowRandomCohortStepBranch]
-        public var ref: String
-        public let type: Knock.Management.WorkflowRandomCohortStep.TypeValue
-        public var cohortKey: String?
-        public var description: String?
+    public struct MemberUser: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var email: Coder::Coder.Text<Email::Email.Address>
+        public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var avatarUrl: String?
         public var name: String?
 
-        public init(cohortBranches: [Knock.Management.WorkflowRandomCohortStepBranch], ref: String, cohortKey: String? = nil, description: String? = nil, name: String? = nil) {
-            self.cohortBranches = cohortBranches
-            self.ref = ref
-            self.cohortKey = cohortKey
-            self.description = description
-            self.name = name
-            self.type = .randomCohort
-        }
-
-        private init(
-            cohortBranches: [Knock.Management.WorkflowRandomCohortStepBranch],
-            ref: String,
-            type: Knock.Management.WorkflowRandomCohortStep.TypeValue,
-            cohortKey: String?,
-            description: String?,
-            name: String?
+        public init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            email: Coder::Coder.Text<Email::Email.Address>,
+            id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            avatarUrl: String? = nil,
+            name: String? = nil
         ) {
-            self.cohortBranches = cohortBranches
-            self.ref = ref
-            self.type = type
-            self.cohortKey = cohortKey
-            self.description = description
+            self.createdAt = createdAt
+            self.email = email
+            self.id = id
+            self.updatedAt = updatedAt
+            self.avatarUrl = avatarUrl
             self.name = name
         }
-    }
-}
-
-extension Knock.Management.WorkflowRandomCohortStep.TypeValue {
-    public var description: String { rawValue }
-}
-
-extension Knock.Management.WorkflowRandomCohortStep {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case randomCohort = "random_cohort"
     }
 }

@@ -3,44 +3,44 @@ public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WhoamiResponse: Hashable, Sendable, JSON.Coded {
-        public var accountFeatures: Knock.Management.WhoamiResponse.AccountFeatures
-        public var accountName: String
-        public var accountSlug: String
-        public var type: Knock.Management.WhoamiResponse.TypeValue
-        public var serviceTokenName: String?
-        public var userEmail: String?
-        public var userId: String?
-        public var userName: String?
+    public struct SourceRequest: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var customImageUrl: String?
+        public var description: String?
+        public var environmentSettings: [String: Knock.Management.SourceRequest.EnvironmentSettings]?
+        public var preconfiguredProvider: String?
 
         public init(
-            accountFeatures: Knock.Management.WhoamiResponse.AccountFeatures,
-            accountName: String,
-            accountSlug: String,
-            type: Knock.Management.WhoamiResponse.TypeValue,
-            serviceTokenName: String? = nil,
-            userEmail: String? = nil,
-            userId: String? = nil,
-            userName: String? = nil
+            name: String,
+            customImageUrl: String? = nil,
+            description: String? = nil,
+            environmentSettings: [String: Knock.Management.SourceRequest.EnvironmentSettings]? = nil,
+            preconfiguredProvider: String? = nil
         ) {
-            self.accountFeatures = accountFeatures
-            self.accountName = accountName
-            self.accountSlug = accountSlug
-            self.type = type
-            self.serviceTokenName = serviceTokenName
-            self.userEmail = userEmail
-            self.userId = userId
-            self.userName = userName
+            self.name = name
+            self.customImageUrl = customImageUrl
+            self.description = description
+            self.environmentSettings = environmentSettings
+            self.preconfiguredProvider = preconfiguredProvider
         }
     }
 }
 
-extension Knock.Management.WhoamiResponse.TypeValue {
+extension Knock.Management.SourceRequest.EnvironmentSettings.Mappings.ActionType {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "service_token": .serviceToken
-            case "oauth_context": .oauthContext
+            case "workflows_trigger": .workflowsTrigger
+            case "users_identify": .usersIdentify
+            case "users_delete": .usersDelete
+            case "objects_set": .objectsSet
+            case "objects_delete": .objectsDelete
+            case "objects_subscribe": .objectsSubscribe
+            case "objects_unsubscribe": .objectsUnsubscribe
+            case "tenants_set": .tenantsSet
+            case "tenants_delete": .tenantsDelete
+            case "audiences_add_member": .audiencesAddMember
+            case "audiences_remove_member": .audiencesRemoveMember
             default: .other(rawValue)
             }
     }
@@ -49,87 +49,96 @@ extension Knock.Management.WhoamiResponse.TypeValue {
 
     public var description: String {
         switch self {
-        case .serviceToken: "service_token"
-        case .oauthContext: "oauth_context"
+        case .workflowsTrigger: "workflows_trigger"
+        case .usersIdentify: "users_identify"
+        case .usersDelete: "users_delete"
+        case .objectsSet: "objects_set"
+        case .objectsDelete: "objects_delete"
+        case .objectsSubscribe: "objects_subscribe"
+        case .objectsUnsubscribe: "objects_unsubscribe"
+        case .tenantsSet: "tenants_set"
+        case .tenantsDelete: "tenants_delete"
+        case .audiencesAddMember: "audiences_add_member"
+        case .audiencesRemoveMember: "audiences_remove_member"
         case .other(let value): value
         }
     }
 }
 
-extension Knock.Management.WhoamiResponse {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct AccountFeatures: Hashable, Sendable, JSON.Coded {
-        public var batchItemsRenderLimitAllowed: Bool?
-        public var customBrandingAllowed: Bool?
-        public var dataRetentionDays: Int64?
-        public var dataWarehouseExtensionAllowed: Bool?
-        public var datadogExtensionAllowed: Bool?
-        public var dsyncAllowed: Bool?
-        public var guidesMonthlyNotifiedRecipientsLimit: Int64?
-        public var guidesPerTenantScopeAllowed: Bool?
-        public var heapExtensionAllowed: Bool?
-        public var knockBrandingRequired: Bool?
-        public var litmusEmailPreviewAllowed: Bool?
-        public var messageSentLimit: Int64?
-        public var newRelicExtensionAllowed: Bool?
-        public var permissionGroupsAllowed: Bool?
-        public var segmentExtensionAllowed: Bool?
-        public var selfServeAllowed: Bool?
-        public var ssoAllowed: Bool?
-        public var tenantPreferencesAllowed: Bool?
-        public var translationIntegrationsAllowed: Bool?
-        public var translationsAllowed: Bool?
+extension Knock.Management.SourceRequest.EnvironmentSettings.Mappings {
+    public enum ActionType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case workflowsTrigger
+        case usersIdentify
+        case usersDelete
+        case objectsSet
+        case objectsDelete
+        case objectsSubscribe
+        case objectsUnsubscribe
+        case tenantsSet
+        case tenantsDelete
+        case audiencesAddMember
+        case audiencesRemoveMember
+        case other(String)
+    }
+}
 
-        public init(
-            batchItemsRenderLimitAllowed: Bool? = nil,
-            customBrandingAllowed: Bool? = nil,
-            dataRetentionDays: Int64? = nil,
-            dataWarehouseExtensionAllowed: Bool? = nil,
-            datadogExtensionAllowed: Bool? = nil,
-            dsyncAllowed: Bool? = nil,
-            guidesMonthlyNotifiedRecipientsLimit: Int64? = nil,
-            guidesPerTenantScopeAllowed: Bool? = nil,
-            heapExtensionAllowed: Bool? = nil,
-            knockBrandingRequired: Bool? = nil,
-            litmusEmailPreviewAllowed: Bool? = nil,
-            messageSentLimit: Int64? = nil,
-            newRelicExtensionAllowed: Bool? = nil,
-            permissionGroupsAllowed: Bool? = nil,
-            segmentExtensionAllowed: Bool? = nil,
-            selfServeAllowed: Bool? = nil,
-            ssoAllowed: Bool? = nil,
-            tenantPreferencesAllowed: Bool? = nil,
-            translationIntegrationsAllowed: Bool? = nil,
-            translationsAllowed: Bool? = nil
-        ) {
-            self.batchItemsRenderLimitAllowed = batchItemsRenderLimitAllowed
-            self.customBrandingAllowed = customBrandingAllowed
-            self.dataRetentionDays = dataRetentionDays
-            self.dataWarehouseExtensionAllowed = dataWarehouseExtensionAllowed
-            self.datadogExtensionAllowed = datadogExtensionAllowed
-            self.dsyncAllowed = dsyncAllowed
-            self.guidesMonthlyNotifiedRecipientsLimit = guidesMonthlyNotifiedRecipientsLimit
-            self.guidesPerTenantScopeAllowed = guidesPerTenantScopeAllowed
-            self.heapExtensionAllowed = heapExtensionAllowed
-            self.knockBrandingRequired = knockBrandingRequired
-            self.litmusEmailPreviewAllowed = litmusEmailPreviewAllowed
-            self.messageSentLimit = messageSentLimit
-            self.newRelicExtensionAllowed = newRelicExtensionAllowed
-            self.permissionGroupsAllowed = permissionGroupsAllowed
-            self.segmentExtensionAllowed = segmentExtensionAllowed
-            self.selfServeAllowed = selfServeAllowed
-            self.ssoAllowed = ssoAllowed
-            self.tenantPreferencesAllowed = tenantPreferencesAllowed
-            self.translationIntegrationsAllowed = translationIntegrationsAllowed
-            self.translationsAllowed = translationsAllowed
+extension Knock.Management.SourceRequest.EnvironmentSettings {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Mappings: Hashable, Sendable, JSON.Coded {
+        public var actionType: Knock.Management.SourceRequest.EnvironmentSettings.Mappings.ActionType
+        public var eventType: String
+        public var actionParameters: JSON?
+        public var active: Bool?
+        public var isDeleted: Bool?
+
+        public init(actionType: Knock.Management.SourceRequest.EnvironmentSettings.Mappings.ActionType, eventType: String, actionParameters: JSON? = nil, active: Bool? = nil, isDeleted: Bool? = nil) {
+            self.actionType = actionType
+            self.eventType = eventType
+            self.actionParameters = actionParameters
+            self.active = active
+            self.isDeleted = isDeleted
         }
     }
 }
 
-extension Knock.Management.WhoamiResponse {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case serviceToken
-        case oauthContext
-        case other(String)
+extension Knock.Management.SourceRequest.EnvironmentSettings {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Settings: Hashable, Sendable, JSON.Coded {
+        public var enforceVerification: Bool?
+        public var eventTypePath: String?
+        public var idempotencyKeyPath: String?
+        public var preprocessScript: Knock.Management.SourcePreprocessScript?
+        public var timestampPath: String?
+        @Rest
+        public var additional: [String: JSON]
+
+        public init(
+            enforceVerification: Bool? = nil,
+            eventTypePath: String? = nil,
+            idempotencyKeyPath: String? = nil,
+            preprocessScript: Knock.Management.SourcePreprocessScript? = nil,
+            timestampPath: String? = nil,
+            additional: [String: JSON] = [:]
+        ) {
+            self.enforceVerification = enforceVerification
+            self.eventTypePath = eventTypePath
+            self.idempotencyKeyPath = idempotencyKeyPath
+            self.preprocessScript = preprocessScript
+            self.timestampPath = timestampPath
+            self.additional = additional
+        }
+    }
+}
+
+extension Knock.Management.SourceRequest {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct EnvironmentSettings: Hashable, Sendable, JSON.Coded {
+        public var mappings: [Knock.Management.SourceRequest.EnvironmentSettings.Mappings]?
+        public var settings: Knock.Management.SourceRequest.EnvironmentSettings.Settings?
+
+        public init(mappings: [Knock.Management.SourceRequest.EnvironmentSettings.Mappings]? = nil, settings: Knock.Management.SourceRequest.EnvironmentSettings.Settings? = nil) {
+            self.mappings = mappings
+            self.settings = settings
+        }
     }
 }

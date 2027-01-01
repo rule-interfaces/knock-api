@@ -1,22 +1,20 @@
 public import Knock_Management_Contracts_2
 
-extension Knock.Management.Path.V1 {
-    public struct Warehouses: Sendable {
+extension Knock.Management.Path.V1.ApiKeys {
+    public struct Exchange: Sendable {
         package let contract: KnockManagementContracts.API
     }
 }
 
-extension Knock.Management.Path.V1 {
-    public var warehouses: Knock.Management.Path.V1.Warehouses { .init(contract: contract) }
+extension Knock.Management.Path.V1.ApiKeys {
+    public var exchange: Knock.Management.Path.V1.ApiKeys.Exchange { .init(contract: contract) }
 }
 
-extension Knock.Management.Path.V1.Warehouses {
-    public func list(
+extension Knock.Management.Path.V1.ApiKeys.Exchange {
+    public func callAsFunction(
         environment: String? = nil,
-        after: String? = nil,
-        before: String? = nil,
-        limit: Int64? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Warehouses.Reply.List {
-        try await self.contract.v1.warehouses.list(KnockManagementContracts2.V1.Warehouses.Request.ListQuery(environment: environment, after: after, before: before, limit: limit))
+        type: KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery.TypeValue? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.ApiKeys.Exchange.Reply.CallAsFunction {
+        try await self.contract.v1.apiKeys.exchange(KnockManagementContracts2.V1.ApiKeys.Exchange.RequestValues.CallAsFunctionQuery(environment: environment, type: type))
     }
 }

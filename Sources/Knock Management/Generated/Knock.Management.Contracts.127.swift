@@ -1,19 +1,27 @@
-import Knock_Management_Contracts_2
-public import Knock_Management_Types
+public import Knock_Management_Contracts_2
 
-extension Knock.Management.Path.V1.Branch {
-    public struct Rebase: Sendable {
+extension Knock.Management.Path.V1.Translation {
+    public struct Discard: Sendable {
         package let contract: KnockManagementContracts.API
-        package let branchSlug: String
+        package let localeCode: String
     }
 }
 
-extension Knock.Management.Path.V1.Branch {
-    public var rebase: Knock.Management.Path.V1.Branch.Rebase { .init(contract: contract, branchSlug: branchSlug) }
+extension Knock.Management.Path.V1.Translation {
+    public var discard: Knock.Management.Path.V1.Translation.Discard { .init(contract: contract, localeCode: localeCode) }
 }
 
-extension Knock.Management.Path.V1.Branch.Rebase {
-    public func callAsFunction(environment: String? = nil) async throws(Knock.Management.Failure) -> Knock.Management.Branch {
-        try await self.contract.v1.branches.rebase(branchSlug: self.branchSlug, KnockManagementContracts2.V1.Branches.Rebase.RequestValues.CallAsFunctionQuery(environment: environment))
+extension Knock.Management.Path.V1.Translation.Discard {
+    public func callAsFunction(
+        environment: String? = nil,
+        branch: String? = nil,
+        namespace: String? = nil,
+        tenant: String? = nil,
+        format: KnockManagementContracts2.V1.Translations.Discard.RequestValues.CallAsFunctionQuery.Format? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Translations.Discard.Reply.CallAsFunction {
+        try await self.contract.v1.translations.discard(
+            localeCode: self.localeCode,
+            KnockManagementContracts2.V1.Translations.Discard.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch, namespace: namespace, tenant: tenant, format: format)
+        )
     }
 }

@@ -1,23 +1,25 @@
+public import Coder
+public import IETF_RFC_9562
 public import Knock_Management_Contracts_2
 
 extension Knock.Management.Path.V1 {
-    public struct Members: Sendable {
+    public struct Channels: Sendable {
         package let contract: KnockManagementContracts.API
     }
 }
 
 extension Knock.Management.Path.V1 {
-    public var members: Knock.Management.Path.V1.Members { .init(contract: contract) }
+    public var channels: Knock.Management.Path.V1.Channels { .init(contract: contract) }
 }
 
-extension Knock.Management.Path.V1.Members {
+extension Knock.Management.Path.V1.Channels {
     public func list(
-        role: String? = nil,
-        email: String? = nil,
+        id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        include: [String]? = nil,
         after: String? = nil,
         before: String? = nil,
         limit: Int64? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Members.Reply.List {
-        try await self.contract.v1.members.list(KnockManagementContracts2.V1.Members.Request.ListQuery(role: role, email: email, after: after, before: before, limit: limit))
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Channels.Reply.List {
+        try await self.contract.v1.channels.list(KnockManagementContracts2.V1.Channels.Request.ListQuery(id: id, include: include, after: after, before: before, limit: limit))
     }
 }

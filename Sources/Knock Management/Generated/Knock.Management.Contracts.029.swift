@@ -1,17 +1,22 @@
 public import Knock_Management_Contracts_2
 
 extension Knock.Management.Path.V1 {
-    public struct HeadlessAccounts: Sendable {
+    public struct Domains: Sendable {
         package let contract: KnockManagementContracts.API
     }
 }
 
 extension Knock.Management.Path.V1 {
-    public var headlessAccounts: Knock.Management.Path.V1.HeadlessAccounts { .init(contract: contract) }
+    public var domains: Knock.Management.Path.V1.Domains { .init(contract: contract) }
 }
 
-extension Knock.Management.Path.V1.HeadlessAccounts {
-    public func create(proofOfWork: KnockManagementContracts2.V1.HeadlessAccounts.Request.Create.ProofOfWork? = nil) async throws(Knock.Management.Failure) -> Knock.Management.HeadlessAccount {
-        try await self.contract.v1.headlessAccounts.create(KnockManagementContracts2.V1.HeadlessAccounts.Request.Create(proofOfWork: proofOfWork))
+extension Knock.Management.Path.V1.Domains {
+    public func get(
+        type: KnockManagementContracts2.V1.Domains.Request.GetQuery.TypeValue? = nil,
+        after: String? = nil,
+        before: String? = nil,
+        limit: Int64? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Domains.Reply.GetQuery {
+        try await self.contract.v1.domains.get(KnockManagementContracts2.V1.Domains.Request.GetQuery(type: type, after: after, before: before, limit: limit))
     }
 }

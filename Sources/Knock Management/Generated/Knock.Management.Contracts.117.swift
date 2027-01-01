@@ -1,20 +1,21 @@
 public import Knock_Management_Contracts_2
 
-extension Knock.Management.Path.V1 {
-    public struct Tag: Sendable {
+extension Knock.Management.Path.V1.WarehouseSync {
+    public struct RetryDelivery: Sendable {
         package let contract: KnockManagementContracts.API
-        package let name: String
+        package let warehouseSyncKey: String
     }
 }
 
-extension Knock.Management.Path.V1 {
-    public func tag(_ name: String) -> Knock.Management.Path.V1.Tag { .init(contract: contract, name: name) }
+extension Knock.Management.Path.V1.WarehouseSync {
+    public var retryDelivery: Knock.Management.Path.V1.WarehouseSync.RetryDelivery { .init(contract: contract, warehouseSyncKey: warehouseSyncKey) }
 }
 
-extension Knock.Management.Path.V1.Tag {
-    public func upsert(tag: Knock.Management.TagRequest) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Tags.Reply.Upsert {
-        try await self.contract.v1.tags.upsert(name: self.name, KnockManagementContracts2.V1.Tags.Request.Upsert(tag: tag))
+extension Knock.Management.Path.V1.WarehouseSync.RetryDelivery {
+    public func callAsFunction(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery.Reply.CallAsFunction {
+        try await self.contract.v1.warehouseSyncs.retryDelivery(
+            warehouseSyncKey: self.warehouseSyncKey,
+            KnockManagementContracts2.V1.WarehouseSyncs.RetryDelivery.RequestValues.CallAsFunctionQuery(environment: environment)
+        )
     }
-
-    public func delete() async throws(Knock.Management.Failure) { try await self.contract.v1.tags.delete(name: self.name) }
 }

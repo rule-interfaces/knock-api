@@ -10,38 +10,38 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts2.V1.ReusableRequests {
+extension KnockManagementContracts2.V1.Translations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Validate: Validate.Interface, Sendable {
         public protocol Interface {
             func callAsFunction(
-                reusableRequestKey: String,
-                _ query: KnockManagementContracts2.V1.ReusableRequests.Validate.RequestValues.CallAsFunctionQuery,
-                _ request: KnockManagementContracts2.V1.ReusableRequests.Validate.RequestValues.CallAsFunction
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.ReusableRequests.Validate.Reply.CallAsFunction
+                localeCode: String,
+                _ query: KnockManagementContracts2.V1.Translations.Validate.RequestValues.CallAsFunctionQuery,
+                _ request: KnockManagementContracts2.V1.Translations.Validate.RequestValues.CallAsFunction
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Translations.Validate.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Validate: HTTP.Interface {}
+extension KnockManagementContracts2.V1.Translations.Validate: HTTP.Interface {}
 
-extension KnockManagementContracts2.V1.ReusableRequests.Validate.Run: HTTP.Operation {
+extension KnockManagementContracts2.V1.Translations.Validate.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/reusable_requests"
-        \.reusableRequestKey
+        "v1/translations"
+        \.localeCode
         "validate"
-        HTTP.Query.form(KnockManagementContracts2.V1.ReusableRequests.Validate.RequestValues.CallAsFunctionQuery.self)
-        HTTP.Body.json(KnockManagementContracts2.V1.ReusableRequests.Validate.RequestValues.CallAsFunction.self)
+        HTTP.Query.form(KnockManagementContracts2.V1.Translations.Validate.RequestValues.CallAsFunctionQuery.self)
+        HTTP.Body.json(KnockManagementContracts2.V1.Translations.Validate.RequestValues.CallAsFunction.self)
     }
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Validate {
+extension KnockManagementContracts2.V1.Translations.Validate {
     public enum RequestValues {}
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Validate.RequestValues {
+extension KnockManagementContracts2.V1.Translations.Validate.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
     public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
@@ -54,28 +54,28 @@ extension KnockManagementContracts2.V1.ReusableRequests.Validate.RequestValues {
     }
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Validate.RequestValues {
+extension KnockManagementContracts2.V1.Translations.Validate.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var reusableRequest: Knock.Management.ReusableRequestRequest
+        public var translation: Knock.Management.TranslationRequest
 
-        public init(reusableRequest: Knock.Management.ReusableRequestRequest) {
-            self.reusableRequest = reusableRequest
+        public init(translation: Knock.Management.TranslationRequest) {
+            self.translation = translation
         }
     }
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Validate {
+extension KnockManagementContracts2.V1.Translations.Validate {
     public enum Reply {}
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Validate.Reply {
+extension KnockManagementContracts2.V1.Translations.Validate.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var reusableRequest: Knock.Management.ReusableRequest
+        public var translation: Knock.Management.Translation
 
-        public init(reusableRequest: Knock.Management.ReusableRequest) {
-            self.reusableRequest = reusableRequest
+        public init(translation: Knock.Management.Translation) {
+            self.translation = translation
         }
     }
 }

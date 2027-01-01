@@ -3,41 +3,46 @@ public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AudienceTrigger: Hashable, Sendable, JSON.Coded {
-        public let audienceActionType: Knock.Management.AudienceTrigger.AudienceActionType
-        public var audienceKey: String
-        public let type: Knock.Management.AudienceTrigger.TypeValue
+    public struct WarehouseSyncSource: Hashable, Sendable, JSON.Coded {
+        public var mode: Knock.Management.WarehouseSyncSource.Mode
+        public var name: String?
+        public var query: String?
+        public var schema: String?
 
-        public init(audienceKey: String) {
-            self.audienceKey = audienceKey
-            self.audienceActionType = .memberAdded
-            self.type = .audience
-        }
-
-        private init(audienceActionType: Knock.Management.AudienceTrigger.AudienceActionType, audienceKey: String, type: Knock.Management.AudienceTrigger.TypeValue) {
-            self.audienceActionType = audienceActionType
-            self.audienceKey = audienceKey
-            self.type = type
+        public init(mode: Knock.Management.WarehouseSyncSource.Mode, name: String? = nil, query: String? = nil, schema: String? = nil) {
+            self.mode = mode
+            self.name = name
+            self.query = query
+            self.schema = schema
         }
     }
 }
 
-extension Knock.Management.AudienceTrigger.AudienceActionType {
-    public var description: String { rawValue }
-}
+extension Knock.Management.WarehouseSyncSource.Mode {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "relation": .relation
+            case "sql": .sql
+            default: .other(rawValue)
+            }
+    }
 
-extension Knock.Management.AudienceTrigger.TypeValue {
-    public var description: String { rawValue }
-}
+    public var rawValue: String { description }
 
-extension Knock.Management.AudienceTrigger {
-    public enum AudienceActionType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case memberAdded = "member_added"
+    public var description: String {
+        switch self {
+        case .relation: "relation"
+        case .sql: "sql"
+        case .other(let value): value
+        }
     }
 }
 
-extension Knock.Management.AudienceTrigger {
-    public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case audience
+extension Knock.Management.WarehouseSyncSource {
+    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case relation
+        case sql
+        case other(String)
     }
 }

@@ -1,51 +1,47 @@
-public import Coder
 public import Form
-import Form_IETF_RFC_3339
 public import Form_Macros
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
-public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts1.V1.Broadcasts {
+extension KnockManagementContracts1.V1.MessageTypes {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Send: Send.Interface, Sendable {
+    public struct Validate: Validate.Interface, Sendable {
         public protocol Interface {
             func callAsFunction(
-                broadcastKey: String,
-                _ query: KnockManagementContracts1.V1.Broadcasts.Send.RequestValues.CallAsFunctionQuery,
-                _ request: KnockManagementContracts1.V1.Broadcasts.Send.RequestValues.CallAsFunction
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Send.Reply.CallAsFunction
+                messageTypeKey: String,
+                _ query: KnockManagementContracts1.V1.MessageTypes.Validate.RequestValues.CallAsFunctionQuery,
+                _ request: KnockManagementContracts1.V1.MessageTypes.Validate.RequestValues.CallAsFunction
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.MessageTypes.Validate.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Send: HTTP.Interface {}
+extension KnockManagementContracts1.V1.MessageTypes.Validate: HTTP.Interface {}
 
-extension KnockManagementContracts1.V1.Broadcasts.Send.Run: HTTP.Operation {
+extension KnockManagementContracts1.V1.MessageTypes.Validate.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/broadcasts"
-        \.broadcastKey
-        "send"
-        HTTP.Query.form(KnockManagementContracts1.V1.Broadcasts.Send.RequestValues.CallAsFunctionQuery.self)
-        HTTP.Body.json(KnockManagementContracts1.V1.Broadcasts.Send.RequestValues.CallAsFunction.self)
+        "v1/message_types"
+        \.messageTypeKey
+        "validate"
+        HTTP.Query.form(KnockManagementContracts1.V1.MessageTypes.Validate.RequestValues.CallAsFunctionQuery.self)
+        HTTP.Body.json(KnockManagementContracts1.V1.MessageTypes.Validate.RequestValues.CallAsFunction.self)
     }
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Send {
+extension KnockManagementContracts1.V1.MessageTypes.Validate {
     public enum RequestValues {}
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Send.RequestValues {
+extension KnockManagementContracts1.V1.MessageTypes.Validate.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
     public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
@@ -58,28 +54,28 @@ extension KnockManagementContracts1.V1.Broadcasts.Send.RequestValues {
     }
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Send.RequestValues {
+extension KnockManagementContracts1.V1.MessageTypes.Validate.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var sendAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var messageType: Knock.Management.MessageTypeRequest
 
-        public init(sendAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
-            self.sendAt = sendAt
+        public init(messageType: Knock.Management.MessageTypeRequest) {
+            self.messageType = messageType
         }
     }
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Send {
+extension KnockManagementContracts1.V1.MessageTypes.Validate {
     public enum Reply {}
 }
 
-extension KnockManagementContracts1.V1.Broadcasts.Send.Reply {
+extension KnockManagementContracts1.V1.MessageTypes.Validate.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var broadcast: Knock.Management.Broadcast
+        public var messageType: Knock.Management.MessageType
 
-        public init(broadcast: Knock.Management.Broadcast) {
-            self.broadcast = broadcast
+        public init(messageType: Knock.Management.MessageType) {
+            self.messageType = messageType
         }
     }
 }

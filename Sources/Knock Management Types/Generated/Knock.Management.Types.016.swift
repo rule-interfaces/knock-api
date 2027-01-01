@@ -1,26 +1,31 @@
+public import Coder
+public import IETF_RFC_9562
 public import JSON
+import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SourceEventsResponse: Hashable, Sendable, JSON.Coded {
-        public var entries: [Knock.Management.SourceEvent]
+    public struct InlineIdentifyUserRequest: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var email: String?
+        public var name: String?
 
-        public init(entries: [Knock.Management.SourceEvent]) {
-            self.entries = entries
+        public init(id: String, email: String? = nil, name: String? = nil) {
+            self.id = id
+            self.email = email
+            self.name = name
         }
     }
 }
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SourceLogsResponse: Hashable, Sendable, JSON.Coded {
-        public var entries: [Knock.Management.SourceLog]
-        public var pageInfo: Knock.Management.PageInfo
+    public struct RunWorkflowResponse: Hashable, Sendable, JSON.Coded {
+        public var workflowRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
 
-        public init(entries: [Knock.Management.SourceLog], pageInfo: Knock.Management.PageInfo) {
-            self.entries = entries
-            self.pageInfo = pageInfo
+        public init(workflowRunId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) {
+            self.workflowRunId = workflowRunId
         }
     }
 }

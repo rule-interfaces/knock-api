@@ -1,134 +1,102 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WarehouseSyncRun: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var status: Knock.Management.WarehouseSyncRun.Status
-        public var endedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var error: Knock.Management.WarehouseSyncRun.Error?
-        public var loadId: String?
-        public var recordsErrored: Int64?
-        public var recordsProcessed: Int64?
-        public var rowsApplied: Int64?
-        public var rowsFailed: Int64?
-        public var startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var submittedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+    public struct GuideRequest: Hashable, Sendable, JSON.Coded {
+        public var channelKey: String
+        public var name: String
+        public var steps: [Knock.Management.GuideStep]
+        public var activationUrlPatterns: [Knock.Management.GuideActivationUrlPattern]?
+        public var activationUrlRules: [Knock.Management.GuideActivationUrlRule]?
+        public var description: String?
+        public var guideAudienceConditions: Knock.Management.GuideRequest.GuideAudienceConditions?
+        public var scopedPerTenant: Bool?
+        public var tags: [String]?
+        public var targetAudienceKey: String?
+        public var targetAudienceStrictTenancy: Bool?
+        public var targetPropertyConditions: Knock.Management.GuideRequest.TargetPropertyConditions?
 
         public init(
-            id: String,
-            status: Knock.Management.WarehouseSyncRun.Status,
-            endedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            error: Knock.Management.WarehouseSyncRun.Error? = nil,
-            loadId: String? = nil,
-            recordsErrored: Int64? = nil,
-            recordsProcessed: Int64? = nil,
-            rowsApplied: Int64? = nil,
-            rowsFailed: Int64? = nil,
-            startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            submittedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            channelKey: String,
+            name: String,
+            steps: [Knock.Management.GuideStep],
+            activationUrlPatterns: [Knock.Management.GuideActivationUrlPattern]? = nil,
+            activationUrlRules: [Knock.Management.GuideActivationUrlRule]? = nil,
+            description: String? = nil,
+            guideAudienceConditions: Knock.Management.GuideRequest.GuideAudienceConditions? = nil,
+            scopedPerTenant: Bool? = nil,
+            tags: [String]? = nil,
+            targetAudienceKey: String? = nil,
+            targetAudienceStrictTenancy: Bool? = nil,
+            targetPropertyConditions: Knock.Management.GuideRequest.TargetPropertyConditions? = nil
         ) {
-            self.id = id
-            self.status = status
-            self.endedAt = endedAt
-            self.error = error
-            self.loadId = loadId
-            self.recordsErrored = recordsErrored
-            self.recordsProcessed = recordsProcessed
-            self.rowsApplied = rowsApplied
-            self.rowsFailed = rowsFailed
-            self.startedAt = startedAt
-            self.submittedAt = submittedAt
+            self.channelKey = channelKey
+            self.name = name
+            self.steps = steps
+            self.activationUrlPatterns = activationUrlPatterns
+            self.activationUrlRules = activationUrlRules
+            self.description = description
+            self.guideAudienceConditions = guideAudienceConditions
+            self.scopedPerTenant = scopedPerTenant
+            self.tags = tags
+            self.targetAudienceKey = targetAudienceKey
+            self.targetAudienceStrictTenancy = targetAudienceStrictTenancy
+            self.targetPropertyConditions = targetPropertyConditions
         }
     }
 }
 
-extension Knock.Management.WarehouseSyncRun.Error.Stage {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "extract": .extract
-            case "load": .load
-            case "apply": .apply
-            default: .other(rawValue)
+extension Knock.Management.GuideRequest.GuideAudienceConditions {
+    public static var coder: Knock.Management.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .conditionGroup(try Knock.Management.ConditionGroup.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .conditionGroup(let value): try Knock.Management.ConditionGroup.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .extract: "extract"
-        case .load: "load"
-        case .apply: "apply"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension Knock.Management.WarehouseSyncRun.Error {
-    public enum Stage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case extract
-        case load
-        case apply
-        case other(String)
-    }
-}
-
-extension Knock.Management.WarehouseSyncRun.Status {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "running": .running
-            case "completed": .completed
-            case "completed_with_errors": .completedWithErrors
-            case "failed": .failed
-            case "did_not_finish": .didNotFinish
-            case "system_issue": .systemIssue
-            default: .other(rawValue)
+extension Knock.Management.GuideRequest.TargetPropertyConditions {
+    public static var coder: Knock.Management.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject { return .conditionGroup(try Knock.Management.ConditionGroup.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .conditionGroup(let value): try Knock.Management.ConditionGroup.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .running: "running"
-        case .completed: "completed"
-        case .completedWithErrors: "completed_with_errors"
-        case .failed: "failed"
-        case .didNotFinish: "did_not_finish"
-        case .systemIssue: "system_issue"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension Knock.Management.WarehouseSyncRun {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Error: Hashable, Sendable, JSON.Coded {
-        public var message: String?
-        public var stage: Knock.Management.WarehouseSyncRun.Error.Stage?
-
-        public init(message: String? = nil, stage: Knock.Management.WarehouseSyncRun.Error.Stage? = nil) {
-            self.message = message
-            self.stage = stage
-        }
+extension Knock.Management.GuideRequest {
+    public enum GuideAudienceConditions: Hashable, Sendable, JSON.Coded {
+        indirect case conditionGroup(Knock.Management.ConditionGroup)
+        indirect case any(JSON)
+        case other(JSON)
     }
 }
 
-extension Knock.Management.WarehouseSyncRun {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case running
-        case completed
-        case completedWithErrors
-        case failed
-        case didNotFinish
-        case systemIssue
-        case other(String)
+extension Knock.Management.GuideRequest {
+    public enum TargetPropertyConditions: Hashable, Sendable, JSON.Coded {
+        indirect case conditionGroup(Knock.Management.ConditionGroup)
+        indirect case any(JSON)
+        case other(JSON)
     }
 }

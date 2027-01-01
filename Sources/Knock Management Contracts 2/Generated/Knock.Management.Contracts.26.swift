@@ -10,82 +10,59 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts2.V1.Translations {
+extension KnockManagementContracts2.V1.Schemas {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Discard: Discard.Interface, Sendable {
+    public struct Validate: Validate.Interface, Sendable {
         public protocol Interface {
             func callAsFunction(
-                localeCode: String,
-                _ query: KnockManagementContracts2.V1.Translations.Discard.RequestValues.CallAsFunctionQuery
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Translations.Discard.Reply.CallAsFunction
+                itemType: String,
+                _ query: KnockManagementContracts2.V1.Schemas.Validate.RequestValues.CallAsFunctionQuery,
+                _ request: KnockManagementContracts2.V1.Schemas.Validate.RequestValues.CallAsFunction
+            ) async throws(Knock.Management.Failure) -> Knock.Management.ValidateItemSchemaResponse
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Translations.Discard: HTTP.Interface {}
+extension KnockManagementContracts2.V1.Schemas.Validate: HTTP.Interface {}
 
-extension KnockManagementContracts2.V1.Translations.Discard.Run: HTTP.Operation {
+extension KnockManagementContracts2.V1.Schemas.Validate.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/translations"
-        \.localeCode
-        "discard"
-        HTTP.Query.form(KnockManagementContracts2.V1.Translations.Discard.RequestValues.CallAsFunctionQuery.self)
+        "v1/schemas"
+        \.itemType
+        "validate"
+        HTTP.Query.form(KnockManagementContracts2.V1.Schemas.Validate.RequestValues.CallAsFunctionQuery.self)
+        HTTP.Body.json(KnockManagementContracts2.V1.Schemas.Validate.RequestValues.CallAsFunction.self)
     }
 }
 
-extension KnockManagementContracts2.V1.Translations.Discard {
+extension KnockManagementContracts2.V1.Schemas.Validate {
     public enum RequestValues {}
 }
 
-extension KnockManagementContracts2.V1.Translations.Discard.RequestValues {
+extension KnockManagementContracts2.V1.Schemas.Validate.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
     public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
+        public var collection: String?
         public var environment: String?
         public var branch: String?
-        public var namespace: String?
-        public var tenant: String?
-        public var format: KnockManagementContracts2.V1.Translations.Discard.RequestValues.CallAsFunctionQuery.Format?
 
-        public init(
-            environment: String? = nil,
-            branch: String? = nil,
-            namespace: String? = nil,
-            tenant: String? = nil,
-            format: KnockManagementContracts2.V1.Translations.Discard.RequestValues.CallAsFunctionQuery.Format? = nil
-        ) {
+        public init(collection: String? = nil, environment: String? = nil, branch: String? = nil) {
+            self.collection = collection
             self.environment = environment
             self.branch = branch
-            self.namespace = namespace
-            self.tenant = tenant
-            self.format = format
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Translations.Discard {
-    public enum Reply {}
-}
-
-extension KnockManagementContracts2.V1.Translations.Discard.Reply {
+extension KnockManagementContracts2.V1.Schemas.Validate.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var translation: Knock.Management.Translation
+        public var schema: Knock.Management.ItemSchemaRequest
 
-        public init(translation: Knock.Management.Translation) {
-            self.translation = translation
+        public init(schema: Knock.Management.ItemSchemaRequest) {
+            self.schema = schema
         }
-    }
-}
-
-extension KnockManagementContracts2.V1.Translations.Discard.RequestValues.CallAsFunctionQuery.Format {
-    public var description: String { rawValue }
-}
-
-extension KnockManagementContracts2.V1.Translations.Discard.RequestValues.CallAsFunctionQuery {
-    public enum Format: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case json
-        case po
     }
 }

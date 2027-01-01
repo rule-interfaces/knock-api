@@ -3,34 +3,44 @@ public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct WorkflowWaitForEventIntegrationSourceEvent: Hashable, Sendable, JSON.Coded {
-        public var eventKey: String
-        public let eventType: Knock.Management.WorkflowWaitForEventIntegrationSourceEvent.EventType
-        public var integrationSourceKey: String
-        public var recipientPath: String?
+    public struct GuideActivationUrlPattern: Hashable, Sendable, JSON.Coded {
+        public var directive: Knock.Management.GuideActivationUrlPattern.Directive
+        public var pathname: String?
+        public var search: String?
 
-        public init(eventKey: String, integrationSourceKey: String, recipientPath: String? = nil) {
-            self.eventKey = eventKey
-            self.integrationSourceKey = integrationSourceKey
-            self.recipientPath = recipientPath
-            self.eventType = .integrationSource
-        }
-
-        private init(eventKey: String, eventType: Knock.Management.WorkflowWaitForEventIntegrationSourceEvent.EventType, integrationSourceKey: String, recipientPath: String?) {
-            self.eventKey = eventKey
-            self.eventType = eventType
-            self.integrationSourceKey = integrationSourceKey
-            self.recipientPath = recipientPath
+        public init(directive: Knock.Management.GuideActivationUrlPattern.Directive, pathname: String? = nil, search: String? = nil) {
+            self.directive = directive
+            self.pathname = pathname
+            self.search = search
         }
     }
 }
 
-extension Knock.Management.WorkflowWaitForEventIntegrationSourceEvent.EventType {
-    public var description: String { rawValue }
+extension Knock.Management.GuideActivationUrlPattern.Directive {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "allow": .allow
+            case "block": .block
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .allow: "allow"
+        case .block: "block"
+        case .other(let value): value
+        }
+    }
 }
 
-extension Knock.Management.WorkflowWaitForEventIntegrationSourceEvent {
-    public enum EventType: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case integrationSource = "integration_source"
+extension Knock.Management.GuideActivationUrlPattern {
+    public enum Directive: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case allow
+        case block
+        case other(String)
     }
 }

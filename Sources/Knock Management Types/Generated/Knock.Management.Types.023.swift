@@ -3,99 +3,32 @@ public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PreviewPartialResponse: Hashable, Sendable, JSON.Coded {
-        public var result: Knock.Management.PreviewPartialResponse.Result
-        public var type: Knock.Management.PreviewPartialResponse.TypeValue
-        public var content: String?
-        public var errors: [Knock.Management.PreviewPartialResponse.Errors]?
+    public struct SourcesResponse: Hashable, Sendable, JSON.Coded {
+        public var entries: [Knock.Management.SourcesResponse.Entries]
+        public var pageInfo: Knock.Management.PageInfo
 
-        public init(
-            result: Knock.Management.PreviewPartialResponse.Result,
-            type: Knock.Management.PreviewPartialResponse.TypeValue,
-            content: String? = nil,
-            errors: [Knock.Management.PreviewPartialResponse.Errors]? = nil
-        ) {
-            self.result = result
-            self.type = type
-            self.content = content
-            self.errors = errors
+        public init(entries: [Knock.Management.SourcesResponse.Entries], pageInfo: Knock.Management.PageInfo) {
+            self.entries = entries
+            self.pageInfo = pageInfo
         }
     }
 }
 
-extension Knock.Management.PreviewPartialResponse.Result {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "success": .success
-            case "error": .error
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .success: "success"
-        case .error: "error"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Knock.Management.PreviewPartialResponse.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "html": .html
-            case "text": .text
-            case "json": .json
-            case "markdown": .markdown
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .html: "html"
-        case .text: "text"
-        case .json: "json"
-        case .markdown: "markdown"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Knock.Management.PreviewPartialResponse {
+extension Knock.Management.SourcesResponse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Errors: Hashable, Sendable, JSON.Coded {
-        public var message: String
-        public var field: String?
+    public struct Entries: Hashable, Sendable, JSON.Coded {
+        public var key: String
+        public var name: String
+        public var customImageUrl: String?
+        public var description: String?
+        public var environmentSettings: [String: Knock.Management.SourceEnvironmentSettings]?
 
-        public init(message: String, field: String? = nil) {
-            self.message = message
-            self.field = field
+        public init(key: String, name: String, customImageUrl: String? = nil, description: String? = nil, environmentSettings: [String: Knock.Management.SourceEnvironmentSettings]? = nil) {
+            self.key = key
+            self.name = name
+            self.customImageUrl = customImageUrl
+            self.description = description
+            self.environmentSettings = environmentSettings
         }
-    }
-}
-
-extension Knock.Management.PreviewPartialResponse {
-    public enum Result: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case success
-        case error
-        case other(String)
-    }
-}
-
-extension Knock.Management.PreviewPartialResponse {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case html
-        case text
-        case json
-        case markdown
-        case other(String)
     }
 }

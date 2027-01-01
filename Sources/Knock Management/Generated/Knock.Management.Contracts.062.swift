@@ -1,43 +1,32 @@
 public import Coder
 public import IETF_RFC_9562
-public import JSON
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.Workflow {
+extension Knock.Management.Path.V1.Broadcast {
     public struct Run: Sendable {
         package let contract: KnockManagementContracts.API
-        package let workflowKey: String
+        package let broadcastKey: String
     }
 }
 
-extension Knock.Management.Path.V1.Workflow {
-    public var run: Knock.Management.Path.V1.Workflow.Run { .init(contract: contract, workflowKey: workflowKey) }
+extension Knock.Management.Path.V1.Broadcast {
+    public var run: Knock.Management.Path.V1.Broadcast.Run { .init(contract: contract, broadcastKey: broadcastKey) }
 }
 
-extension Knock.Management.Path.V1.Workflow.Run {
+extension Knock.Management.Path.V1.Broadcast.Run {
     public func callAsFunction(
-        recipients: [KnockManagementContracts1.V1.Workflows.Run.RequestValues.CallAsFunction.Recipients],
+        recipient: KnockManagementContracts1.V1.Broadcasts.Run.RequestValues.CallAsFunction.Recipient,
         environment: String? = nil,
         branch: String? = nil,
-        actor: KnockManagementContracts1.V1.Workflows.Run.RequestValues.CallAsFunction.Actor? = nil,
-        cancellationKey: String? = nil,
-        data: JSON? = nil,
+        settings: KnockManagementContracts1.V1.Broadcasts.Run.RequestValues.CallAsFunction.Settings? = nil,
         stepId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         stepRef: String? = nil,
         tenant: String? = nil
-    ) async throws(Knock.Management.Failure) -> Knock.Management.RunWorkflowResponse {
-        try await self.contract.v1.workflows.run(
-            workflowKey: self.workflowKey,
-            KnockManagementContracts1.V1.Workflows.Run.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
-            KnockManagementContracts1.V1.Workflows.Run.RequestValues.CallAsFunction(
-                recipients: recipients,
-                actor: actor,
-                cancellationKey: cancellationKey,
-                data: data,
-                stepId: stepId,
-                stepRef: stepRef,
-                tenant: tenant
-            )
+    ) async throws(Knock.Management.Failure) -> Knock.Management.BroadcastRunResponse {
+        try await self.contract.v1.broadcasts.run(
+            broadcastKey: self.broadcastKey,
+            KnockManagementContracts1.V1.Broadcasts.Run.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Broadcasts.Run.RequestValues.CallAsFunction(recipient: recipient, settings: settings, stepId: stepId, stepRef: stepRef, tenant: tenant)
         )
     }
 }

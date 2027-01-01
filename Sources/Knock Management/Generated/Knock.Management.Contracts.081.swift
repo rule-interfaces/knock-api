@@ -1,21 +1,18 @@
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.EmailLayout {
-    public struct Unarchive: Sendable {
+extension Knock.Management.Path.V1.Commit {
+    public struct Revert: Sendable {
         package let contract: KnockManagementContracts.API
-        package let emailLayoutKey: String
+        package let id: String
     }
 }
 
-extension Knock.Management.Path.V1.EmailLayout {
-    public var unarchive: Knock.Management.Path.V1.EmailLayout.Unarchive { .init(contract: contract, emailLayoutKey: emailLayoutKey) }
+extension Knock.Management.Path.V1.Commit {
+    public var revert: Knock.Management.Path.V1.Commit.Revert { .init(contract: contract, id: id) }
 }
 
-extension Knock.Management.Path.V1.EmailLayout.Unarchive {
-    public func callAsFunction(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Unarchive.Reply.CallAsFunction {
-        try await self.contract.v1.emailLayouts.unarchive(
-            emailLayoutKey: self.emailLayoutKey,
-            KnockManagementContracts1.V1.EmailLayouts.Unarchive.RequestValues.CallAsFunctionQuery(environment: environment)
-        )
+extension Knock.Management.Path.V1.Commit.Revert {
+    public func callAsFunction(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Commits.Revert.Reply.CallAsFunction {
+        try await self.contract.v1.commits.revert(id: self.id, KnockManagementContracts1.V1.Commits.Revert.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch))
     }
 }

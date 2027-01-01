@@ -10,35 +10,38 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts1.V1.EmailLayouts {
+extension KnockManagementContracts1.V1.Partials {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Preview: Preview.Interface, Sendable {
+    public struct Validate: Validate.Interface, Sendable {
         public protocol Interface {
             func callAsFunction(
-                _ query: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunctionQuery,
-                _ request: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction
-            ) async throws(Knock.Management.Failure) -> Knock.Management.PreviewEmailLayoutResponse
+                partialKey: String,
+                _ query: KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunctionQuery,
+                _ request: KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunction
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Partials.Validate.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Preview: HTTP.Interface {}
+extension KnockManagementContracts1.V1.Partials.Validate: HTTP.Interface {}
 
-extension KnockManagementContracts1.V1.EmailLayouts.Preview.Run: HTTP.Operation {
+extension KnockManagementContracts1.V1.Partials.Validate.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "v1/email_layouts/preview"
-        HTTP.Query.form(KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunctionQuery.self)
-        HTTP.Body.json(KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.self)
+        .put
+        "v1/partials"
+        \.partialKey
+        "validate"
+        HTTP.Query.form(KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunctionQuery.self)
+        HTTP.Body.json(KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunction.self)
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Preview {
+extension KnockManagementContracts1.V1.Partials.Validate {
     public enum RequestValues {}
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues {
+extension KnockManagementContracts1.V1.Partials.Validate.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
     public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
@@ -51,70 +54,28 @@ extension KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues {
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues {
+extension KnockManagementContracts1.V1.Partials.Validate.RequestValues {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var emailLayout: Knock.Management.EmailLayoutRequest
-        public var recipient: Knock.Management.RecipientReference
-        public var actor: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Actor?
-        public var data: JSON?
-        public var tenant: String?
-        public var workflow: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Workflow?
+        public var partial: Knock.Management.PartialRequest
 
-        public init(
-            emailLayout: Knock.Management.EmailLayoutRequest,
-            recipient: Knock.Management.RecipientReference,
-            actor: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Actor? = nil,
-            data: JSON? = nil,
-            tenant: String? = nil,
-            workflow: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Workflow? = nil
-        ) {
-            self.emailLayout = emailLayout
-            self.recipient = recipient
-            self.actor = actor
-            self.data = data
-            self.tenant = tenant
-            self.workflow = workflow
+        public init(partial: Knock.Management.PartialRequest) {
+            self.partial = partial
         }
     }
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Actor {
-    public static var coder: Knock.Management.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject { return .recipientReference(try Knock.Management.RecipientReference.coder.parse(json: json)) }
-                if true { return .any(try JSON.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .recipientReference(let value): try Knock.Management.RecipientReference.coder.json(value)
-                case .any(let value): try JSON.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
+extension KnockManagementContracts1.V1.Partials.Validate {
+    public enum Reply {}
 }
 
-extension KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction {
-    public enum Actor: Hashable, Sendable, JSON.Coded {
-        indirect case recipientReference(Knock.Management.RecipientReference)
-        indirect case any(JSON)
-        case other(JSON)
-    }
-}
-
-extension KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction {
+extension KnockManagementContracts1.V1.Partials.Validate.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Workflow: Hashable, Sendable, JSON.Coded {
-        public var key: String
-        public var categories: [String]?
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var partial: Knock.Management.Partial
 
-        public init(key: String, categories: [String]? = nil) {
-            self.key = key
-            self.categories = categories
+        public init(partial: Knock.Management.Partial) {
+            self.partial = partial
         }
     }
 }

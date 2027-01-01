@@ -1,66 +1,36 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChannelProvider: Hashable, Sendable, JSON.Coded {
-        public var channelType: Knock.Management.ChannelProvider.ChannelType
-        public var id: String
+    public struct Source: Hashable, Sendable, JSON.Coded {
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var environmentSettings: [String: Knock.Management.SourceEnvironmentSettings]
+        public var key: String
         public var name: String
-        public var settings: [Knock.Management.ChannelProviderSetting]
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var customImageUrl: String?
+        public var description: String?
 
-        public init(channelType: Knock.Management.ChannelProvider.ChannelType, id: String, name: String, settings: [Knock.Management.ChannelProviderSetting]) {
-            self.channelType = channelType
-            self.id = id
+        public init(
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            environmentSettings: [String: Knock.Management.SourceEnvironmentSettings],
+            key: String,
+            name: String,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            customImageUrl: String? = nil,
+            description: String? = nil
+        ) {
+            self.createdAt = createdAt
+            self.environmentSettings = environmentSettings
+            self.key = key
             self.name = name
-            self.settings = settings
+            self.updatedAt = updatedAt
+            self.customImageUrl = customImageUrl
+            self.description = description
         }
-    }
-}
-
-extension Knock.Management.ChannelProvider.ChannelType {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "email": .email
-            case "in_app": .inApp
-            case "in_app_feed": .inAppFeed
-            case "in_app_guide": .inAppGuide
-            case "sms": .sms
-            case "push": .push
-            case "chat": .chat
-            case "http": .http
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .email: "email"
-        case .inApp: "in_app"
-        case .inAppFeed: "in_app_feed"
-        case .inAppGuide: "in_app_guide"
-        case .sms: "sms"
-        case .push: "push"
-        case .chat: "chat"
-        case .http: "http"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Knock.Management.ChannelProvider {
-    public enum ChannelType: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case email
-        case inApp
-        case inAppFeed
-        case inAppGuide
-        case sms
-        case push
-        case chat
-        case http
-        case other(String)
     }
 }

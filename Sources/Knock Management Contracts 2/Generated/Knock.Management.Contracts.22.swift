@@ -10,59 +10,79 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts2.V1.ReusableRequests {
+extension KnockManagementContracts2.V1.Translations {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Discard: Discard.Interface, Sendable {
+    public struct Unarchive: Unarchive.Interface, Sendable {
         public protocol Interface {
             func callAsFunction(
-                reusableRequestKey: String,
-                _ query: KnockManagementContracts2.V1.ReusableRequests.Discard.RequestValues.CallAsFunctionQuery
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.ReusableRequests.Discard.Reply.CallAsFunction
+                localeCode: String,
+                _ query: KnockManagementContracts2.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Translations.Unarchive.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Discard: HTTP.Interface {}
+extension KnockManagementContracts2.V1.Translations.Unarchive: HTTP.Interface {}
 
-extension KnockManagementContracts2.V1.ReusableRequests.Discard.Run: HTTP.Operation {
+extension KnockManagementContracts2.V1.Translations.Unarchive.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/reusable_requests"
-        \.reusableRequestKey
-        "discard"
-        HTTP.Query.form(KnockManagementContracts2.V1.ReusableRequests.Discard.RequestValues.CallAsFunctionQuery.self)
+        "v1/translations"
+        \.localeCode
+        "unarchive"
+        HTTP.Query.form(KnockManagementContracts2.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery.self)
     }
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Discard {
+extension KnockManagementContracts2.V1.Translations.Unarchive {
     public enum RequestValues {}
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Discard.RequestValues {
+extension KnockManagementContracts2.V1.Translations.Unarchive.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
     public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
-        public var branch: String?
+        public var namespace: String?
+        public var tenant: String?
+        public var format: KnockManagementContracts2.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery.Format?
 
-        public init(environment: String? = nil, branch: String? = nil) {
+        public init(
+            environment: String? = nil,
+            namespace: String? = nil,
+            tenant: String? = nil,
+            format: KnockManagementContracts2.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery.Format? = nil
+        ) {
             self.environment = environment
-            self.branch = branch
+            self.namespace = namespace
+            self.tenant = tenant
+            self.format = format
         }
     }
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Discard {
+extension KnockManagementContracts2.V1.Translations.Unarchive {
     public enum Reply {}
 }
 
-extension KnockManagementContracts2.V1.ReusableRequests.Discard.Reply {
+extension KnockManagementContracts2.V1.Translations.Unarchive.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
-        public var reusableRequest: Knock.Management.ReusableRequest
+        public var translation: Knock.Management.Translation
 
-        public init(reusableRequest: Knock.Management.ReusableRequest) {
-            self.reusableRequest = reusableRequest
+        public init(translation: Knock.Management.Translation) {
+            self.translation = translation
         }
+    }
+}
+
+extension KnockManagementContracts2.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery.Format {
+    public var description: String { rawValue }
+}
+
+extension KnockManagementContracts2.V1.Translations.Unarchive.RequestValues.CallAsFunctionQuery {
+    public enum Format: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case json
+        case po
     }
 }

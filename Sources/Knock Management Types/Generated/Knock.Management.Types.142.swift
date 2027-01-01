@@ -1,84 +1,57 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Knock.Management {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DynamicAudience: Hashable, Sendable, JSON.Coded {
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var environment: String
+    public struct MessageTypeTextField: Hashable, Sendable, JSON.Coded {
         public var key: String
-        public var name: String
-        public let type: Knock.Management.DynamicAudience.TypeValue
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var description: String?
-        public var segments: [Knock.Management.DynamicAudience.Segments]?
-        public var sha: String?
+        public let type: Knock.Management.MessageTypeTextField.TypeValue
+        public var label: String?
+        public var settings: Knock.Management.MessageTypeTextField.Settings?
 
-        public init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            environment: String,
-            key: String,
-            name: String,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            description: String? = nil,
-            segments: [Knock.Management.DynamicAudience.Segments]? = nil,
-            sha: String? = nil
-        ) {
-            self.createdAt = createdAt
-            self.environment = environment
+        public init(key: String, label: String? = nil, settings: Knock.Management.MessageTypeTextField.Settings? = nil) {
             self.key = key
-            self.name = name
-            self.updatedAt = updatedAt
-            self.description = description
-            self.segments = segments
-            self.sha = sha
-            self.type = .dynamic
+            self.label = label
+            self.settings = settings
+            self.type = .text
         }
 
-        private init(
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            environment: String,
-            key: String,
-            name: String,
-            type: Knock.Management.DynamicAudience.TypeValue,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            description: String?,
-            segments: [Knock.Management.DynamicAudience.Segments]?,
-            sha: String?
-        ) {
-            self.createdAt = createdAt
-            self.environment = environment
+        private init(key: String, type: Knock.Management.MessageTypeTextField.TypeValue, label: String?, settings: Knock.Management.MessageTypeTextField.Settings?) {
             self.key = key
-            self.name = name
             self.type = type
-            self.updatedAt = updatedAt
-            self.description = description
-            self.segments = segments
-            self.sha = sha
+            self.label = label
+            self.settings = settings
         }
     }
 }
 
-extension Knock.Management.DynamicAudience.TypeValue {
+extension Knock.Management.MessageTypeTextField.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Knock.Management.DynamicAudience {
+extension Knock.Management.MessageTypeTextField {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Segments: Hashable, Sendable, JSON.Coded {
-        public var conditions: [Knock.Management.AudienceCondition]
+    public struct Settings: Hashable, Sendable, JSON.Coded {
+        public var `default`: String?
+        public var description: String?
+        public var maxLength: Int64?
+        public var minLength: Int64?
+        public var placeholder: String?
+        public var required: Bool?
 
-        public init(conditions: [Knock.Management.AudienceCondition]) {
-            self.conditions = conditions
+        public init(default: String? = nil, description: String? = nil, maxLength: Int64? = nil, minLength: Int64? = nil, placeholder: String? = nil, required: Bool? = nil) {
+            self.`default` = `default`
+            self.description = description
+            self.maxLength = maxLength
+            self.minLength = minLength
+            self.placeholder = placeholder
+            self.required = required
         }
     }
 }
 
-extension Knock.Management.DynamicAudience {
+extension Knock.Management.MessageTypeTextField {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case dynamic
+        case text
     }
 }

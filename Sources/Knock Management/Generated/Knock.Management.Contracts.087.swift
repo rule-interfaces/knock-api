@@ -1,18 +1,26 @@
-public import Coder
-public import IETF_RFC_9562
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1 {
-    public struct Asset: Sendable {
+extension Knock.Management.Path.V1.Partial {
+    public struct Validate: Sendable {
         package let contract: KnockManagementContracts.API
-        package let assetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
+        package let partialKey: String
     }
 }
 
-extension Knock.Management.Path.V1 {
-    public func asset(_ assetId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>) -> Knock.Management.Path.V1.Asset { .init(contract: contract, assetId: assetId) }
+extension Knock.Management.Path.V1.Partial {
+    public var validate: Knock.Management.Path.V1.Partial.Validate { .init(contract: contract, partialKey: partialKey) }
 }
 
-extension Knock.Management.Path.V1.Asset {
-    public func archive() async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Assets.Reply.Archive { try await self.contract.v1.assets.archive(assetId: self.assetId) }
+extension Knock.Management.Path.V1.Partial.Validate {
+    public func callAsFunction(
+        partial: Knock.Management.PartialRequest,
+        environment: String? = nil,
+        branch: String? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Partials.Validate.Reply.CallAsFunction {
+        try await self.contract.v1.partials.validate(
+            partialKey: self.partialKey,
+            KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunction(partial: partial)
+        )
+    }
 }

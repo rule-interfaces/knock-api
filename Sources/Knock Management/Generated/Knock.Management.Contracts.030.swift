@@ -1,16 +1,17 @@
-import Knock_Management_Contracts_2
-public import Knock_Management_Types
+public import Knock_Management_Contracts_2
 
-extension Knock.Management.Path.V1.HeadlessAccounts {
-    public struct Challenge: Sendable {
+extension Knock.Management.Path.V1 {
+    public struct HeadlessAccounts: Sendable {
         package let contract: KnockManagementContracts.API
     }
 }
 
-extension Knock.Management.Path.V1.HeadlessAccounts {
-    public var challenge: Knock.Management.Path.V1.HeadlessAccounts.Challenge { .init(contract: contract) }
+extension Knock.Management.Path.V1 {
+    public var headlessAccounts: Knock.Management.Path.V1.HeadlessAccounts { .init(contract: contract) }
 }
 
-extension Knock.Management.Path.V1.HeadlessAccounts.Challenge {
-    public func create() async throws(Knock.Management.Failure) -> Knock.Management.HeadlessAccountChallenge { try await self.contract.v1.headlessAccounts.challenge.create() }
+extension Knock.Management.Path.V1.HeadlessAccounts {
+    public func create(proofOfWork: KnockManagementContracts2.V1.HeadlessAccounts.Request.Create.ProofOfWork? = nil) async throws(Knock.Management.Failure) -> Knock.Management.HeadlessAccount {
+        try await self.contract.v1.headlessAccounts.create(KnockManagementContracts2.V1.HeadlessAccounts.Request.Create(proofOfWork: proofOfWork))
+    }
 }

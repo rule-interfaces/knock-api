@@ -1,78 +1,57 @@
+public import Coder
+public import Form
+import Form_IETF_RFC_3339
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
+import JSON_IETF_RFC_3339
 public import Knock_Management_Types
 
-extension KnockManagementContracts2.V1 {
+extension KnockManagementContracts2.V1.Channels {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Tags: Tags.Interface, Sendable {
+    public struct Analytics: Analytics.Interface, Sendable {
         public protocol Interface {
-            func upsert(name: String, _ request: KnockManagementContracts2.V1.Tags.Request.Upsert) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Tags.Reply.Upsert
-            func delete(name: String) async throws(Knock.Management.Failure)
-            func list() async throws(Knock.Management.Failure) -> Knock.Management.TagsResponse
+            func get(channelKey: String, _ query: KnockManagementContracts2.V1.Channels.Analytics.Request.GetQuery) async throws(Knock.Management.Failure) -> Knock.Management.ChannelAnalytics
         }
     }
 }
 
-extension KnockManagementContracts2.V1.Tags: HTTP.Interface {}
+extension KnockManagementContracts2.V1.Channels.Analytics: HTTP.Interface {}
 
-extension KnockManagementContracts2.V1.Tags.Upsert: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .put
-        "v1/tags"
-        \.name
-        HTTP.Body.json(KnockManagementContracts2.V1.Tags.Request.Upsert.self)
-    }
-}
-
-extension KnockManagementContracts2.V1.Tags.Delete: HTTP.Acknowledged {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v1/tags"
-        \.name
-    }
-}
-
-extension KnockManagementContracts2.V1.Tags.List: HTTP.Operation {
+extension KnockManagementContracts2.V1.Channels.Analytics.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "v1/tags"
+        "v1/channels"
+        \.channelKey
+        "analytics"
+        HTTP.Query.form(KnockManagementContracts2.V1.Channels.Analytics.Request.GetQuery.self)
     }
 }
 
-extension KnockManagementContracts2.V1.Tags {
+extension KnockManagementContracts2.V1.Channels.Analytics {
     public enum Request {}
 }
 
-extension KnockManagementContracts2.V1.Tags.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Upsert: Hashable, Sendable, JSON.Coded {
-        public var tag: Knock.Management.TagRequest
+extension KnockManagementContracts2.V1.Channels.Analytics.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var environment: String?
+        public var branch: String?
+        public var startingAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var endingAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(tag: Knock.Management.TagRequest) {
-            self.tag = tag
-        }
-    }
-}
-
-extension KnockManagementContracts2.V1.Tags {
-    public enum Reply {}
-}
-
-extension KnockManagementContracts2.V1.Tags.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Upsert: Hashable, Sendable, JSON.Coded {
-        public var tag: Knock.Management.Tag
-
-        public init(tag: Knock.Management.Tag) {
-            self.tag = tag
+        public init(environment: String? = nil, branch: String? = nil, startingAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, endingAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.environment = environment
+            self.branch = branch
+            self.startingAt = startingAt
+            self.endingAt = endingAt
         }
     }
 }

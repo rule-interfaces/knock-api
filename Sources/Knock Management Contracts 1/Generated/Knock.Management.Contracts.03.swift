@@ -10,152 +10,59 @@ public import JSON
 public import JSON_Macros
 public import Knock_Management_Types
 
-extension KnockManagementContracts1.V1.Goals {
+extension KnockManagementContracts1.V1.Broadcasts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Attachments: Attachments.Interface, Sendable {
+    public struct Cancel: Cancel.Interface, Sendable {
         public protocol Interface {
-            func attach(
-                goalKey: String,
-                resourceType: String,
-                resourceKey: String,
-                _ query: KnockManagementContracts1.V1.Goals.Attachments.Request.AttachQuery,
-                _ request: KnockManagementContracts1.V1.Goals.Attachments.Request.Attach
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Attachments.Reply.Attach
-            func detach(
-                goalKey: String,
-                resourceType: String,
-                resourceKey: String,
-                _ query: KnockManagementContracts1.V1.Goals.Attachments.Request.DetachQuery
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Attachments.Reply.Detach
-            func list(
-                goalKey: String,
-                _ query: KnockManagementContracts1.V1.Goals.Attachments.Request.ListQuery
-            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Attachments.Reply.List
+            func callAsFunction(
+                broadcastKey: String,
+                _ query: KnockManagementContracts1.V1.Broadcasts.Cancel.RequestValues.CallAsFunctionQuery
+            ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Cancel.Reply.CallAsFunction
         }
     }
 }
 
-extension KnockManagementContracts1.V1.Goals.Attachments: HTTP.Interface {}
+extension KnockManagementContracts1.V1.Broadcasts.Cancel: HTTP.Interface {}
 
-extension KnockManagementContracts1.V1.Goals.Attachments.Attach: HTTP.Operation {
+extension KnockManagementContracts1.V1.Broadcasts.Cancel.Run: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .put
-        "v1/goals"
-        \.goalKey
-        "attachments"
-        \.resourceType
-        \.resourceKey
-        HTTP.Query.form(KnockManagementContracts1.V1.Goals.Attachments.Request.AttachQuery.self)
-        HTTP.Body.json(KnockManagementContracts1.V1.Goals.Attachments.Request.Attach.self)
+        "v1/broadcasts"
+        \.broadcastKey
+        "cancel"
+        HTTP.Query.form(KnockManagementContracts1.V1.Broadcasts.Cancel.RequestValues.CallAsFunctionQuery.self)
     }
 }
 
-extension KnockManagementContracts1.V1.Goals.Attachments.Detach: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .delete
-        "v1/goals"
-        \.goalKey
-        "attachments"
-        \.resourceType
-        \.resourceKey
-        HTTP.Query.form(KnockManagementContracts1.V1.Goals.Attachments.Request.DetachQuery.self)
-    }
+extension KnockManagementContracts1.V1.Broadcasts.Cancel {
+    public enum RequestValues {}
 }
 
-extension KnockManagementContracts1.V1.Goals.Attachments.List: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "v1/goals"
-        \.goalKey
-        "attachments"
-        HTTP.Query.form(KnockManagementContracts1.V1.Goals.Attachments.Request.ListQuery.self)
-    }
-}
-
-extension KnockManagementContracts1.V1.Goals.Attachments {
-    public enum Request {}
-}
-
-extension KnockManagementContracts1.V1.Goals.Attachments.Request {
+extension KnockManagementContracts1.V1.Broadcasts.Cancel.RequestValues {
     @Form(keys: .snake, arrays: .repeated)
-    public struct AttachQuery: Hashable, Sendable, Form.Coded {
+    public struct CallAsFunctionQuery: Hashable, Sendable, Form.Coded {
         public var environment: String?
+        public var branch: String?
 
-        public init(environment: String? = nil) {
+        public init(environment: String? = nil, branch: String? = nil) {
             self.environment = environment
+            self.branch = branch
         }
     }
 }
 
-extension KnockManagementContracts1.V1.Goals.Attachments.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Attach: Hashable, Sendable, JSON.Coded {
-        public var attachment: Knock.Management.GoalAttachmentRequest
-
-        public init(attachment: Knock.Management.GoalAttachmentRequest) {
-            self.attachment = attachment
-        }
-    }
-}
-
-extension KnockManagementContracts1.V1.Goals.Attachments.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DetachQuery: Hashable, Sendable, Form.Coded {
-        public var environment: String?
-
-        public init(environment: String? = nil) {
-            self.environment = environment
-        }
-    }
-}
-
-extension KnockManagementContracts1.V1.Goals.Attachments.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var environment: String?
-
-        public init(environment: String? = nil) {
-            self.environment = environment
-        }
-    }
-}
-
-extension KnockManagementContracts1.V1.Goals.Attachments {
+extension KnockManagementContracts1.V1.Broadcasts.Cancel {
     public enum Reply {}
 }
 
-extension KnockManagementContracts1.V1.Goals.Attachments.Reply {
+extension KnockManagementContracts1.V1.Broadcasts.Cancel.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Attach: Hashable, Sendable, JSON.Coded {
-        public var attachment: Knock.Management.GoalResourceAttachment
+    public struct CallAsFunction: Hashable, Sendable, JSON.Coded {
+        public var broadcast: Knock.Management.Broadcast
 
-        public init(attachment: Knock.Management.GoalResourceAttachment) {
-            self.attachment = attachment
-        }
-    }
-}
-
-extension KnockManagementContracts1.V1.Goals.Attachments.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Detach: Hashable, Sendable, JSON.Coded {
-        public var result: String
-
-        public init(result: String) {
-            self.result = result
-        }
-    }
-}
-
-extension KnockManagementContracts1.V1.Goals.Attachments.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var attachments: [Knock.Management.GoalResourceAttachment]
-
-        public init(attachments: [Knock.Management.GoalResourceAttachment]) {
-            self.attachments = attachments
+        public init(broadcast: Knock.Management.Broadcast) {
+            self.broadcast = broadcast
         }
     }
 }

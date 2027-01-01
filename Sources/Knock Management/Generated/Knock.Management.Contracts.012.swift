@@ -1,27 +1,35 @@
-public import JSON
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1.Partials {
-    public struct Preview: Sendable {
+extension Knock.Management.Path.V1 {
+    public struct Partials: Sendable {
         package let contract: KnockManagementContracts.API
     }
 }
 
-extension Knock.Management.Path.V1.Partials {
-    public var preview: Knock.Management.Path.V1.Partials.Preview { .init(contract: contract) }
+extension Knock.Management.Path.V1 {
+    public var partials: Knock.Management.Path.V1.Partials { .init(contract: contract) }
 }
 
-extension Knock.Management.Path.V1.Partials.Preview {
-    public func callAsFunction(
-        partial: Knock.Management.PartialRequest,
+extension Knock.Management.Path.V1.Partials {
+    public func list(
         environment: String? = nil,
         branch: String? = nil,
-        data: JSON? = nil,
-        layout: KnockManagementContracts1.V1.Partials.Preview.RequestValues.CallAsFunction.Layout? = nil
-    ) async throws(Knock.Management.Failure) -> Knock.Management.PreviewPartialResponse {
-        try await self.contract.v1.partials.preview(
-            KnockManagementContracts1.V1.Partials.Preview.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
-            KnockManagementContracts1.V1.Partials.Preview.RequestValues.CallAsFunction(partial: partial, data: data, layout: layout)
+        annotate: Bool? = nil,
+        hideUncommittedChanges: Bool? = nil,
+        after: String? = nil,
+        before: String? = nil,
+        limit: Int64? = nil
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Partials.Reply.List {
+        try await self.contract.v1.partials.list(
+            KnockManagementContracts1.V1.Partials.Request.ListQuery(
+                environment: environment,
+                branch: branch,
+                annotate: annotate,
+                hideUncommittedChanges: hideUncommittedChanges,
+                after: after,
+                before: before,
+                limit: limit
+            )
         )
     }
 }

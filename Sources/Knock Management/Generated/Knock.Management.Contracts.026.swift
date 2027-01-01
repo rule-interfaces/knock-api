@@ -1,4 +1,4 @@
-public import Knock_Management_Contracts_2
+public import Knock_Management_Contracts_1
 
 extension Knock.Management.Path.V1 {
     public struct Guides: Sendable {
@@ -20,9 +20,9 @@ extension Knock.Management.Path.V1.Guides {
         before: String? = nil,
         limit: Int64? = nil,
         includeJsonSchema: Bool? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Guides.Reply.List {
+    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Guides.Reply.List {
         try await self.contract.v1.guides.list(
-            KnockManagementContracts2.V1.Guides.Request.ListQuery(
+            KnockManagementContracts1.V1.Guides.Request.ListQuery(
                 environment: environment,
                 branch: branch,
                 annotate: annotate,

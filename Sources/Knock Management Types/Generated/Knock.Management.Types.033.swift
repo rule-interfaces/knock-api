@@ -5,79 +5,59 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Knock.Management {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct MessageType: Hashable, Sendable, JSON.Coded {
+    @Coded(keys: .snake)
+    public struct GuideGroup: Hashable, Sendable, JSON.Coded {
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var environment: String
+        public var displayInterval: Knock.Management.GuideGroup.DisplayInterval
+        public var displaySequence: Knock.Management.GuideGroupDisplaySequence
         public var key: String
         public var name: String
-        public var owner: Knock.Management.MessageType.Owner
-        public var semver: String
-        public var sha: String
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var valid: Bool
-        public var variants: [Knock.Management.MessageTypeVariant]
-        public var description: String?
-        public var iconName: String?
-        public var preview: String?
+        public var previewUrl: String?
 
         public init(
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            environment: String,
+            displayInterval: Knock.Management.GuideGroup.DisplayInterval,
+            displaySequence: Knock.Management.GuideGroupDisplaySequence,
             key: String,
             name: String,
-            owner: Knock.Management.MessageType.Owner,
-            semver: String,
-            sha: String,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            valid: Bool,
-            variants: [Knock.Management.MessageTypeVariant],
-            description: String? = nil,
-            iconName: String? = nil,
-            preview: String? = nil
+            previewUrl: String? = nil
         ) {
             self.createdAt = createdAt
-            self.environment = environment
+            self.displayInterval = displayInterval
+            self.displaySequence = displaySequence
             self.key = key
             self.name = name
-            self.owner = owner
-            self.semver = semver
-            self.sha = sha
             self.updatedAt = updatedAt
-            self.valid = valid
-            self.variants = variants
-            self.description = description
-            self.iconName = iconName
-            self.preview = preview
+            self.previewUrl = previewUrl
         }
     }
 }
 
-extension Knock.Management.MessageType.Owner {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "system": .system
-            case "user": .user
-            default: .other(rawValue)
+extension Knock.Management.GuideGroup.DisplayInterval {
+    public static var coder: Knock.Management.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && Knock.Management.has(json, ["unit", "value"]) { return .guideGroupDisplayInterval(try Knock.Management.GuideGroupDisplayInterval.coder.parse(json: json)) }
+                if true { return .any(try JSON.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .guideGroupDisplayInterval(let value): try Knock.Management.GuideGroupDisplayInterval.coder.json(value)
+                case .any(let value): try JSON.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .system: "system"
-        case .user: "user"
-        case .other(let value): value
-        }
+        )
     }
 }
 
-extension Knock.Management.MessageType {
-    public enum Owner: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case system
-        case user
-        case other(String)
+extension Knock.Management.GuideGroup {
+    public enum DisplayInterval: Hashable, Sendable, JSON.Coded {
+        indirect case guideGroupDisplayInterval(Knock.Management.GuideGroupDisplayInterval)
+        indirect case any(JSON)
+        case other(JSON)
     }
 }

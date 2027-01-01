@@ -1,55 +1,32 @@
+public import JSON
 public import Knock_Management_Contracts_1
 
-extension Knock.Management.Path.V1 {
-    public struct EmailLayout: Sendable {
+extension Knock.Management.Path.V1.Workflow {
+    public struct Step: Sendable {
         package let contract: KnockManagementContracts.API
-        package let emailLayoutKey: String
+        package let workflowKey: String
+        package let stepRef: String
     }
 }
 
-extension Knock.Management.Path.V1 {
-    public func emailLayout(_ emailLayoutKey: String) -> Knock.Management.Path.V1.EmailLayout { .init(contract: contract, emailLayoutKey: emailLayoutKey) }
+extension Knock.Management.Path.V1.Workflow {
+    public func step(_ stepRef: String) -> Knock.Management.Path.V1.Workflow.Step { .init(contract: contract, workflowKey: workflowKey, stepRef: stepRef) }
 }
 
-extension Knock.Management.Path.V1.EmailLayout {
-    public func get(
+extension Knock.Management.Path.V1.Workflow.Step {
+    public func previewTemplate(
+        recipient: Knock.Management.RecipientReference,
         environment: String? = nil,
         branch: String? = nil,
-        annotate: Bool? = nil,
-        hideUncommittedChanges: Bool? = nil
-    ) async throws(Knock.Management.Failure) -> Knock.Management.EmailLayout {
-        try await self.contract.v1.emailLayouts.get(
-            emailLayoutKey: self.emailLayoutKey,
-            KnockManagementContracts1.V1.EmailLayouts.Request.GetQuery(environment: environment, branch: branch, annotate: annotate, hideUncommittedChanges: hideUncommittedChanges)
+        actor: KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplate.Actor? = nil,
+        data: JSON? = nil,
+        tenant: String? = nil
+    ) async throws(Knock.Management.Failure) -> Knock.Management.PreviewWorkflowTemplateResponse {
+        try await self.contract.v1.workflows.steps.previewTemplate(
+            workflowKey: self.workflowKey,
+            stepRef: self.stepRef,
+            KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplateQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplate(recipient: recipient, actor: actor, data: data, tenant: tenant)
         )
-    }
-
-    public func upsert(
-        emailLayout: Knock.Management.EmailLayoutRequest,
-        environment: String? = nil,
-        branch: String? = nil,
-        annotate: Bool? = nil,
-        force: Bool? = nil,
-        commit: Bool? = nil,
-        commitMessage: String? = nil,
-        allowEmpty: Bool? = nil
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Reply.Upsert {
-        try await self.contract.v1.emailLayouts.upsert(
-            emailLayoutKey: self.emailLayoutKey,
-            KnockManagementContracts1.V1.EmailLayouts.Request.UpsertQuery(
-                environment: environment,
-                branch: branch,
-                annotate: annotate,
-                force: force,
-                commit: commit,
-                commitMessage: commitMessage,
-                allowEmpty: allowEmpty
-            ),
-            KnockManagementContracts1.V1.EmailLayouts.Request.Upsert(emailLayout: emailLayout)
-        )
-    }
-
-    public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Reply.Archive {
-        try await self.contract.v1.emailLayouts.archive(emailLayoutKey: self.emailLayoutKey, KnockManagementContracts1.V1.EmailLayouts.Request.ArchiveQuery(environment: environment))
     }
 }
