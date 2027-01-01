@@ -39,13 +39,13 @@ extension Knock.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Knock.Failure.Explanation.coder.serialize(Knock.Failure.Explanation(code: code, message: reason, problems: problems), into: &text)
+            text = try Knock.Failure.Explanation.coder.serialize(Knock.Failure.Explanation(code: code, message: reason, problems: problems))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
