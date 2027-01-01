@@ -1,3 +1,4 @@
+public import JSON
 public import Knock_Types
 
 extension Knock.Path.V1 {
@@ -16,8 +17,18 @@ extension Knock.Path.V1.Tenant {
         try await self.contract.v1.tenants.get(id: self.id, KnockContracts.API.V1.Tenants.Request.GetQuery(resolveFullPreferenceSettings: resolveFullPreferenceSettings))
     }
 
-    public func set(_ query: KnockContracts.API.V1.Tenants.Request.SetQuery, _ request: KnockContracts.API.V1.Tenants.Request.Set) async throws(Knock.Failure) -> Knock.Tenant {
-        try await self.contract.v1.tenants.set(id: self.id, query, request)
+    public func set(
+        resolveFullPreferenceSettings: Bool? = nil,
+        channelData: KnockContracts.API.V1.Tenants.Request.Set.ChannelData? = nil,
+        name: String? = nil,
+        settings: KnockContracts.API.V1.Tenants.Request.Set.Settings? = nil,
+        additional: [String: JSON] = [:]
+    ) async throws(Knock.Failure) -> Knock.Tenant {
+        try await self.contract.v1.tenants.set(
+            id: self.id,
+            KnockContracts.API.V1.Tenants.Request.SetQuery(resolveFullPreferenceSettings: resolveFullPreferenceSettings),
+            KnockContracts.API.V1.Tenants.Request.Set(channelData: channelData, name: name, settings: settings, additional: additional)
+        )
     }
 
     public func delete() async throws(Knock.Failure) { try await self.contract.v1.tenants.delete(id: self.id) }

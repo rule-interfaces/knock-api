@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Workflow: Sendable {
@@ -26,10 +25,28 @@ extension Knock.Management.Path.V1.Workflow {
     }
 
     public func upsert(
-        _ query: KnockManagementContracts1.V1.Workflows.Request.UpsertQuery,
-        _ request: KnockManagementContracts1.V1.Workflows.Request.Upsert
+        workflow: Knock.Management.WorkflowRequest,
+        environment: String? = nil,
+        branch: String? = nil,
+        annotate: Bool? = nil,
+        force: Bool? = nil,
+        commit: Bool? = nil,
+        commitMessage: String? = nil,
+        allowEmpty: Bool? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Workflows.Reply.Upsert {
-        try await self.contract.v1.workflows.upsert(workflowKey: self.workflowKey, query, request)
+        try await self.contract.v1.workflows.upsert(
+            workflowKey: self.workflowKey,
+            KnockManagementContracts1.V1.Workflows.Request.UpsertQuery(
+                environment: environment,
+                branch: branch,
+                annotate: annotate,
+                force: force,
+                commit: commit,
+                commitMessage: commitMessage,
+                allowEmpty: allowEmpty
+            ),
+            KnockManagementContracts1.V1.Workflows.Request.Upsert(workflow: workflow)
+        )
     }
 
     public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Workflows.Reply.Archive {

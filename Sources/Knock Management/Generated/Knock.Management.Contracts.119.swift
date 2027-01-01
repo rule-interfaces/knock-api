@@ -1,4 +1,4 @@
-public import Knock_Management_Contracts_2
+import Knock_Management_Contracts_2
 public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.Schema {
@@ -14,9 +14,15 @@ extension Knock.Management.Path.V1.Schema {
 
 extension Knock.Management.Path.V1.Schema.Validate {
     public func callAsFunction(
-        _ query: KnockManagementContracts2.V1.Schemas.Validate.RequestValues.CallAsFunctionQuery,
-        _ request: KnockManagementContracts2.V1.Schemas.Validate.RequestValues.CallAsFunction
+        schema: Knock.Management.ItemSchemaRequest,
+        collection: String? = nil,
+        environment: String? = nil,
+        branch: String? = nil
     ) async throws(Knock.Management.Failure) -> Knock.Management.ValidateItemSchemaResponse {
-        try await self.contract.v1.schemas.validate(itemType: self.itemType, query, request)
+        try await self.contract.v1.schemas.validate(
+            itemType: self.itemType,
+            KnockManagementContracts2.V1.Schemas.Validate.RequestValues.CallAsFunctionQuery(collection: collection, environment: environment, branch: branch),
+            KnockManagementContracts2.V1.Schemas.Validate.RequestValues.CallAsFunction(schema: schema)
+        )
     }
 }

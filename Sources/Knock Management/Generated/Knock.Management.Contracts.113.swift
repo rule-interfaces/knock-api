@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Translation: Sendable {
@@ -37,10 +36,34 @@ extension Knock.Management.Path.V1.Translation {
     }
 
     public func upsert(
-        _ query: KnockManagementContracts2.V1.Translations.Request.UpsertQuery,
-        _ request: KnockManagementContracts2.V1.Translations.Request.Upsert
+        namespace: String,
+        translation: Knock.Management.TranslationRequest,
+        environment: String? = nil,
+        branch: String? = nil,
+        tenant: String? = nil,
+        format: KnockManagementContracts2.V1.Translations.Request.UpsertQuery.Format? = nil,
+        annotate: Bool? = nil,
+        force: Bool? = nil,
+        commit: Bool? = nil,
+        commitMessage: String? = nil,
+        allowEmpty: Bool? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Translations.Reply.Upsert {
-        try await self.contract.v1.translations.upsert(localeCode: self.localeCode, query, request)
+        try await self.contract.v1.translations.upsert(
+            localeCode: self.localeCode,
+            KnockManagementContracts2.V1.Translations.Request.UpsertQuery(
+                namespace: namespace,
+                environment: environment,
+                branch: branch,
+                tenant: tenant,
+                format: format,
+                annotate: annotate,
+                force: force,
+                commit: commit,
+                commitMessage: commitMessage,
+                allowEmpty: allowEmpty
+            ),
+            KnockManagementContracts2.V1.Translations.Request.Upsert(translation: translation)
+        )
     }
 
     public func archive(environment: String? = nil, namespace: String? = nil, tenant: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Translations.Reply.Archive {

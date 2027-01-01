@@ -1,5 +1,5 @@
+public import JSON
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.Workflow {
     public struct Step: Sendable {
@@ -15,9 +15,18 @@ extension Knock.Management.Path.V1.Workflow {
 
 extension Knock.Management.Path.V1.Workflow.Step {
     public func previewTemplate(
-        _ query: KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplateQuery,
-        _ request: KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplate
+        recipient: Knock.Management.RecipientReference,
+        environment: String? = nil,
+        branch: String? = nil,
+        actor: KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplate.Actor? = nil,
+        data: JSON? = nil,
+        tenant: String? = nil
     ) async throws(Knock.Management.Failure) -> Knock.Management.PreviewWorkflowTemplateResponse {
-        try await self.contract.v1.workflows.steps.previewTemplate(workflowKey: self.workflowKey, stepRef: self.stepRef, query, request)
+        try await self.contract.v1.workflows.steps.previewTemplate(
+            workflowKey: self.workflowKey,
+            stepRef: self.stepRef,
+            KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplateQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Workflows.Steps.Request.PreviewTemplate(recipient: recipient, actor: actor, data: data, tenant: tenant)
+        )
     }
 }

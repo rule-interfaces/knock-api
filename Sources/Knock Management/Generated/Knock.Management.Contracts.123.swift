@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Webhook: Sendable {
@@ -19,11 +18,12 @@ extension Knock.Management.Path.V1.Webhook {
         try await self.contract.v1.webhooks.get(id: self.id, KnockManagementContracts2.V1.Webhooks.Request.GetQuery(environment: environment))
     }
 
-    public func update(
-        _ query: KnockManagementContracts2.V1.Webhooks.Request.UpdateQuery,
-        _ request: KnockManagementContracts2.V1.Webhooks.Request.Update
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Webhooks.Reply.Update {
-        try await self.contract.v1.webhooks.update(id: self.id, query, request)
+    public func update(webhook: Knock.Management.WebhookRequest, environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Webhooks.Reply.Update {
+        try await self.contract.v1.webhooks.update(
+            id: self.id,
+            KnockManagementContracts2.V1.Webhooks.Request.UpdateQuery(environment: environment),
+            KnockManagementContracts2.V1.Webhooks.Request.Update(webhook: webhook)
+        )
     }
 
     public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Webhooks.Reply.Archive {

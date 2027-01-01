@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.Workflow {
     public struct Activate: Sendable {
@@ -14,9 +13,14 @@ extension Knock.Management.Path.V1.Workflow {
 
 extension Knock.Management.Path.V1.Workflow.Activate {
     public func callAsFunction(
-        _ query: KnockManagementContracts1.V1.Workflows.Activate.RequestValues.CallAsFunctionQuery,
-        _ request: KnockManagementContracts1.V1.Workflows.Activate.RequestValues.CallAsFunction
+        status: Bool,
+        environment: String? = nil,
+        branch: String? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Workflows.Activate.Reply.CallAsFunction {
-        try await self.contract.v1.workflows.activate(workflowKey: self.workflowKey, query, request)
+        try await self.contract.v1.workflows.activate(
+            workflowKey: self.workflowKey,
+            KnockManagementContracts1.V1.Workflows.Activate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Workflows.Activate.RequestValues.CallAsFunction(status: status)
+        )
     }
 }

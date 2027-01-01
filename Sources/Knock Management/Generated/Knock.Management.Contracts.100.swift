@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.Audience {
     public struct Discard: Sendable {

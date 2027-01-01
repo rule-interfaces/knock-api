@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.Guide {
     public struct Validate: Sendable {
@@ -14,9 +13,14 @@ extension Knock.Management.Path.V1.Guide {
 
 extension Knock.Management.Path.V1.Guide.Validate {
     public func callAsFunction(
-        _ query: KnockManagementContracts2.V1.Guides.Validate.RequestValues.CallAsFunctionQuery,
-        _ request: KnockManagementContracts2.V1.Guides.Validate.RequestValues.CallAsFunction
+        guide: Knock.Management.GuideRequest,
+        environment: String? = nil,
+        branch: String? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Guides.Validate.Reply.CallAsFunction {
-        try await self.contract.v1.guides.validate(guideKey: self.guideKey, query, request)
+        try await self.contract.v1.guides.validate(
+            guideKey: self.guideKey,
+            KnockManagementContracts2.V1.Guides.Validate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts2.V1.Guides.Validate.RequestValues.CallAsFunction(guide: guide)
+        )
     }
 }

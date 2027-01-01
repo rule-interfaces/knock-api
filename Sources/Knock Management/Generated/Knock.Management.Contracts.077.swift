@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct GuideGroup: Sendable {
@@ -18,9 +17,14 @@ extension Knock.Management.Path.V1.GuideGroup {
     }
 
     public func update(
-        _ query: KnockManagementContracts1.V1.GuideGroups.Request.UpdateQuery,
-        _ request: KnockManagementContracts1.V1.GuideGroups.Request.Update
+        guideGroup: Knock.Management.GuideGroupRequest,
+        environment: String? = nil,
+        branch: String? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.GuideGroups.Reply.Update {
-        try await self.contract.v1.guideGroups.update(guideGroupKey: self.guideGroupKey, query, request)
+        try await self.contract.v1.guideGroups.update(
+            guideGroupKey: self.guideGroupKey,
+            KnockManagementContracts1.V1.GuideGroups.Request.UpdateQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.GuideGroups.Request.Update(guideGroup: guideGroup)
+        )
     }
 }

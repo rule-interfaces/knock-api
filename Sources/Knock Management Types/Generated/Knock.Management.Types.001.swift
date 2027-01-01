@@ -13,7 +13,7 @@ extension Knock.Management {
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var description: String?
         public var environment: String?
-        public var environmentValues: [String: String]?
+        public var environmentValues: [String: String?]?
         public var owner: Knock.Management.Variable.Owner?
         public var value: String?
 
@@ -24,7 +24,7 @@ extension Knock.Management {
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             description: String? = nil,
             environment: String? = nil,
-            environmentValues: [String: String]? = nil,
+            environmentValues: [String: String?]? = nil,
             owner: Knock.Management.Variable.Owner? = nil,
             value: String? = nil
         ) {

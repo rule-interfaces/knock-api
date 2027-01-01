@@ -69,7 +69,7 @@ extension KnockContracts.API.V1.Workflows.Request {
 }
 
 extension KnockContracts.API.V1.Workflows.Request {
-    public struct TriggerHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct TriggerHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

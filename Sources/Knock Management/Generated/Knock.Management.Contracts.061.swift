@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.Workflow {
     public struct Discard: Sendable {

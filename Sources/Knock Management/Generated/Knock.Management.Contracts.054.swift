@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.Goal {
     public struct Validate: Sendable {
@@ -14,9 +13,14 @@ extension Knock.Management.Path.V1.Goal {
 
 extension Knock.Management.Path.V1.Goal.Validate {
     public func callAsFunction(
-        _ query: KnockManagementContracts1.V1.Goals.Validate.RequestValues.CallAsFunctionQuery,
-        _ request: KnockManagementContracts1.V1.Goals.Validate.RequestValues.CallAsFunction
+        goal: Knock.Management.GoalRequest,
+        environment: String? = nil,
+        branch: String? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Validate.Reply.CallAsFunction {
-        try await self.contract.v1.goals.validate(goalKey: self.goalKey, query, request)
+        try await self.contract.v1.goals.validate(
+            goalKey: self.goalKey,
+            KnockManagementContracts1.V1.Goals.Validate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Goals.Validate.RequestValues.CallAsFunction(goal: goal)
+        )
     }
 }

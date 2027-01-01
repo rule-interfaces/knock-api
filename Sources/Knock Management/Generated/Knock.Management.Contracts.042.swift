@@ -1,5 +1,5 @@
+public import JSON
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct PreferenceCenter: Sendable {
@@ -16,10 +16,10 @@ extension Knock.Management.Path.V1.PreferenceCenter {
         try await self.contract.v1.preferenceCenter.get(KnockManagementContracts2.V1.PreferenceCenter.Request.GetQuery(environment: environment))
     }
 
-    public func upsert(
-        _ query: KnockManagementContracts2.V1.PreferenceCenter.Request.UpsertQuery,
-        _ request: KnockManagementContracts2.V1.PreferenceCenter.Request.Upsert
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.PreferenceCenter.Reply.Upsert {
-        try await self.contract.v1.preferenceCenter.upsert(query, request)
+    public func upsert(config: JSON, environment: String? = nil, enabled: Bool? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.PreferenceCenter.Reply.Upsert {
+        try await self.contract.v1.preferenceCenter.upsert(
+            KnockManagementContracts2.V1.PreferenceCenter.Request.UpsertQuery(environment: environment),
+            KnockManagementContracts2.V1.PreferenceCenter.Request.Upsert(config: config, enabled: enabled)
+        )
     }
 }

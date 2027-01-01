@@ -71,10 +71,10 @@ extension KnockManagementContracts1.V1.Variables.Request {
     public struct Upsert: Hashable, Sendable, JSON.Coded {
         public var type: KnockManagementContracts1.V1.Variables.Request.Upsert.TypeValue
         public var description: String?
-        public var environmentValues: [String: String]?
+        public var environmentValues: [String: String?]?
         public var value: String?
 
-        public init(type: KnockManagementContracts1.V1.Variables.Request.Upsert.TypeValue, description: String? = nil, environmentValues: [String: String]? = nil, value: String? = nil) {
+        public init(type: KnockManagementContracts1.V1.Variables.Request.Upsert.TypeValue, description: String? = nil, environmentValues: [String: String?]? = nil, value: String? = nil) {
             self.type = type
             self.description = description
             self.environmentValues = environmentValues

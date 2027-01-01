@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Webhooks: Sendable {
@@ -25,10 +24,10 @@ extension Knock.Management.Path.V1.Webhooks {
         )
     }
 
-    public func create(
-        _ query: KnockManagementContracts2.V1.Webhooks.Request.CreateQuery,
-        _ request: KnockManagementContracts2.V1.Webhooks.Request.Create
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Webhooks.Reply.Create {
-        try await self.contract.v1.webhooks.create(query, request)
+    public func create(webhook: Knock.Management.WebhookRequest, environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Webhooks.Reply.Create {
+        try await self.contract.v1.webhooks.create(
+            KnockManagementContracts2.V1.Webhooks.Request.CreateQuery(environment: environment),
+            KnockManagementContracts2.V1.Webhooks.Request.Create(webhook: webhook)
+        )
     }
 }

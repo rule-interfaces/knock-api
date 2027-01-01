@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.Goal {
     public struct Attachment: Sendable {
@@ -18,10 +17,16 @@ extension Knock.Management.Path.V1.Goal {
 
 extension Knock.Management.Path.V1.Goal.Attachment {
     public func attach(
-        _ query: KnockManagementContracts1.V1.Goals.Attachments.Request.AttachQuery,
-        _ request: KnockManagementContracts1.V1.Goals.Attachments.Request.Attach
+        attachment: Knock.Management.GoalAttachmentRequest,
+        environment: String? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Attachments.Reply.Attach {
-        try await self.contract.v1.goals.attachments.attach(goalKey: self.goalKey, resourceType: self.resourceType, resourceKey: self.resourceKey, query, request)
+        try await self.contract.v1.goals.attachments.attach(
+            goalKey: self.goalKey,
+            resourceType: self.resourceType,
+            resourceKey: self.resourceKey,
+            KnockManagementContracts1.V1.Goals.Attachments.Request.AttachQuery(environment: environment),
+            KnockManagementContracts1.V1.Goals.Attachments.Request.Attach(attachment: attachment)
+        )
     }
 
     public func detach(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Attachments.Reply.Detach {

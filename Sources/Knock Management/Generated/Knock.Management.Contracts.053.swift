@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Goal: Sendable {
@@ -21,20 +20,26 @@ extension Knock.Management.Path.V1.Goal {
     }
 
     public func upsert(
-        _ query: KnockManagementContracts1.V1.Goals.Request.UpsertQuery,
-        _ request: KnockManagementContracts1.V1.Goals.Request.Upsert
+        goal: Knock.Management.GoalRequest,
+        environment: String? = nil,
+        annotate: Bool? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Reply.Upsert {
-        try await self.contract.v1.goals.upsert(goalKey: self.goalKey, query, request)
+        try await self.contract.v1.goals.upsert(
+            goalKey: self.goalKey,
+            KnockManagementContracts1.V1.Goals.Request.UpsertQuery(environment: environment, annotate: annotate),
+            KnockManagementContracts1.V1.Goals.Request.Upsert(goal: goal)
+        )
     }
 
     public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Reply.Archive {
         try await self.contract.v1.goals.archive(goalKey: self.goalKey, KnockManagementContracts1.V1.Goals.Request.ArchiveQuery(environment: environment))
     }
 
-    public func clone(
-        _ query: KnockManagementContracts1.V1.Goals.Request.CloneQuery,
-        _ request: KnockManagementContracts1.V1.Goals.Request.Clone
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Reply.Clone {
-        try await self.contract.v1.goals.clone(goalKey: self.goalKey, query, request)
+    public func clone(clone: Knock.Management.CloneGoalRequest, environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Goals.Reply.Clone {
+        try await self.contract.v1.goals.clone(
+            goalKey: self.goalKey,
+            KnockManagementContracts1.V1.Goals.Request.CloneQuery(environment: environment),
+            KnockManagementContracts1.V1.Goals.Request.Clone(clone: clone)
+        )
     }
 }

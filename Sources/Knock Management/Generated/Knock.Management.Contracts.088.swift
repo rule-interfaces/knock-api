@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Broadcast: Sendable {
@@ -26,10 +25,16 @@ extension Knock.Management.Path.V1.Broadcast {
     }
 
     public func upsert(
-        _ query: KnockManagementContracts1.V1.Broadcasts.Request.UpsertQuery,
-        _ request: KnockManagementContracts1.V1.Broadcasts.Request.Upsert
+        broadcast: Knock.Management.BroadcastRequest,
+        environment: String? = nil,
+        branch: String? = nil,
+        annotate: Bool? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Reply.Upsert {
-        try await self.contract.v1.broadcasts.upsert(broadcastKey: self.broadcastKey, query, request)
+        try await self.contract.v1.broadcasts.upsert(
+            broadcastKey: self.broadcastKey,
+            KnockManagementContracts1.V1.Broadcasts.Request.UpsertQuery(environment: environment, branch: branch, annotate: annotate),
+            KnockManagementContracts1.V1.Broadcasts.Request.Upsert(broadcast: broadcast)
+        )
     }
 
     public func archive(environment: String? = nil, branch: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Broadcasts.Reply.Archive {

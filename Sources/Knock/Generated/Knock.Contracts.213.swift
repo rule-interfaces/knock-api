@@ -16,8 +16,12 @@ extension Knock.Path.V1.Audience.Members {
         try await self.contract.v1.audiences.members.list(key: self.key, KnockContracts.API.V1.Audiences.Members.Request.ListQuery(after: after, before: before, pageSize: pageSize))
     }
 
-    public func add(_ query: KnockContracts.API.V1.Audiences.Members.Request.AddQuery, _ request: KnockContracts.API.V1.Audiences.Members.Request.Add) async throws(Knock.Failure) {
-        try await self.contract.v1.audiences.members.add(key: self.key, query, request)
+    public func add(members: [Knock.AudienceMemberRequest], createAudience: Bool? = nil) async throws(Knock.Failure) {
+        try await self.contract.v1.audiences.members.add(
+            key: self.key,
+            KnockContracts.API.V1.Audiences.Members.Request.AddQuery(createAudience: createAudience),
+            KnockContracts.API.V1.Audiences.Members.Request.Add(members: members)
+        )
     }
 
     public func remove(members: [Knock.AudienceMemberRequest]) async throws(Knock.Failure) {

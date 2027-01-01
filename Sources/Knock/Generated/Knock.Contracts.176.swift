@@ -1,3 +1,4 @@
+public import JSON
 public import Knock_Types
 
 extension Knock.Path.V1 {
@@ -17,9 +18,18 @@ extension Knock.Path.V1.Workflow {
     }
 
     public func trigger(
-        _ headers: KnockContracts.API.V1.Workflows.Request.TriggerHeaders,
-        _ request: KnockContracts.API.V1.Workflows.Request.Trigger
+        recipients: [Knock.RecipientRequest],
+        actor: KnockContracts.API.V1.Workflows.Request.Trigger.Actor? = nil,
+        cancellationKey: String? = nil,
+        data: JSON? = nil,
+        settings: KnockContracts.API.V1.Workflows.Request.Trigger.Settings? = nil,
+        tenant: KnockContracts.API.V1.Workflows.Request.Trigger.Tenant? = nil,
+        idempotencyKey: String? = nil
     ) async throws(Knock.Failure) -> Knock.TriggerWorkflowResponse {
-        try await self.contract.v1.workflows.trigger(key: self.key, headers, request)
+        try await self.contract.v1.workflows.trigger(
+            key: self.key,
+            KnockContracts.API.V1.Workflows.Request.TriggerHeaders(idempotencyKey: idempotencyKey),
+            KnockContracts.API.V1.Workflows.Request.Trigger(recipients: recipients, actor: actor, cancellationKey: cancellationKey, data: data, settings: settings, tenant: tenant)
+        )
     }
 }

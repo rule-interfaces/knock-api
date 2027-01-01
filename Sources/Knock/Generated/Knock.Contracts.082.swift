@@ -39,7 +39,7 @@ extension KnockContracts.API.V1.Notify {
 }
 
 extension KnockContracts.API.V1.Notify.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

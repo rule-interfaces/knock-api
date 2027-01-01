@@ -184,6 +184,7 @@ let package = Package(
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "IETF RFC 9562", package: "ietf-rfc-9562"),
                 .product(name: "Interface", package: "interface"),
+                .product(name: "JSON", package: "json"),
             ]
         ),
         .target(

@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Warehouse: Sendable {
@@ -17,11 +16,12 @@ extension Knock.Management.Path.V1.Warehouse {
         try await self.contract.v1.warehouses.get(warehouseKey: self.warehouseKey, KnockManagementContracts2.V1.Warehouses.Request.GetQuery(environment: environment))
     }
 
-    public func upsert(
-        _ query: KnockManagementContracts2.V1.Warehouses.Request.UpsertQuery,
-        _ request: KnockManagementContracts2.V1.Warehouses.Request.Upsert
-    ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Warehouses.Reply.Upsert {
-        try await self.contract.v1.warehouses.upsert(warehouseKey: self.warehouseKey, query, request)
+    public func upsert(warehouse: Knock.Management.WarehouseRequest, environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Warehouses.Reply.Upsert {
+        try await self.contract.v1.warehouses.upsert(
+            warehouseKey: self.warehouseKey,
+            KnockManagementContracts2.V1.Warehouses.Request.UpsertQuery(environment: environment),
+            KnockManagementContracts2.V1.Warehouses.Request.Upsert(warehouse: warehouse)
+        )
     }
 
     public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.Warehouses.Reply.Archive {

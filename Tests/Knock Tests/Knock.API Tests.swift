@@ -58,8 +58,8 @@ extension `Knock.API Tests` {
         })
 
         let reply = try await Knock.Path(api).v1.workflow("dinosaurs-loose").trigger(
-            .init(idempotencyKey: "order-1"),
-            .init(recipients: [.text("dr_grant")])
+            recipients: [.text("dr_grant")],
+            idempotencyKey: "order-1"
         )
 
         let request = try #require(asked.withLock { $0.first })

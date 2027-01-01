@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct EmailLayout: Sendable {
@@ -26,10 +25,28 @@ extension Knock.Management.Path.V1.EmailLayout {
     }
 
     public func upsert(
-        _ query: KnockManagementContracts1.V1.EmailLayouts.Request.UpsertQuery,
-        _ request: KnockManagementContracts1.V1.EmailLayouts.Request.Upsert
+        emailLayout: Knock.Management.EmailLayoutRequest,
+        environment: String? = nil,
+        branch: String? = nil,
+        annotate: Bool? = nil,
+        force: Bool? = nil,
+        commit: Bool? = nil,
+        commitMessage: String? = nil,
+        allowEmpty: Bool? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Reply.Upsert {
-        try await self.contract.v1.emailLayouts.upsert(emailLayoutKey: self.emailLayoutKey, query, request)
+        try await self.contract.v1.emailLayouts.upsert(
+            emailLayoutKey: self.emailLayoutKey,
+            KnockManagementContracts1.V1.EmailLayouts.Request.UpsertQuery(
+                environment: environment,
+                branch: branch,
+                annotate: annotate,
+                force: force,
+                commit: commit,
+                commitMessage: commitMessage,
+                allowEmpty: allowEmpty
+            ),
+            KnockManagementContracts1.V1.EmailLayouts.Request.Upsert(emailLayout: emailLayout)
+        )
     }
 
     public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Reply.Archive {

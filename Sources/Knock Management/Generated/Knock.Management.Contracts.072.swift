@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Partial: Sendable {
@@ -21,10 +20,28 @@ extension Knock.Management.Path.V1.Partial {
     }
 
     public func upsert(
-        _ query: KnockManagementContracts1.V1.Partials.Request.UpsertQuery,
-        _ request: KnockManagementContracts1.V1.Partials.Request.Upsert
+        partial: Knock.Management.PartialRequest,
+        environment: String? = nil,
+        branch: String? = nil,
+        annotate: Bool? = nil,
+        force: Bool? = nil,
+        commit: Bool? = nil,
+        commitMessage: String? = nil,
+        allowEmpty: Bool? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Partials.Reply.Upsert {
-        try await self.contract.v1.partials.upsert(partialKey: self.partialKey, query, request)
+        try await self.contract.v1.partials.upsert(
+            partialKey: self.partialKey,
+            KnockManagementContracts1.V1.Partials.Request.UpsertQuery(
+                environment: environment,
+                branch: branch,
+                annotate: annotate,
+                force: force,
+                commit: commit,
+                commitMessage: commitMessage,
+                allowEmpty: allowEmpty
+            ),
+            KnockManagementContracts1.V1.Partials.Request.Upsert(partial: partial)
+        )
     }
 
     public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Partials.Reply.Archive {

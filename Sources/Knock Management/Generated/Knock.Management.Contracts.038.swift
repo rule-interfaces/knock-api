@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Channels: Sendable {

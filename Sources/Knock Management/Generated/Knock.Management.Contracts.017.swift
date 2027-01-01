@@ -1,5 +1,5 @@
+public import JSON
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.EmailLayouts {
     public struct Preview: Sendable {
@@ -13,9 +13,18 @@ extension Knock.Management.Path.V1.EmailLayouts {
 
 extension Knock.Management.Path.V1.EmailLayouts.Preview {
     public func callAsFunction(
-        _ query: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunctionQuery,
-        _ request: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction
+        emailLayout: Knock.Management.EmailLayoutRequest,
+        recipient: Knock.Management.RecipientReference,
+        environment: String? = nil,
+        branch: String? = nil,
+        actor: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Actor? = nil,
+        data: JSON? = nil,
+        tenant: String? = nil,
+        workflow: KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction.Workflow? = nil
     ) async throws(Knock.Management.Failure) -> Knock.Management.PreviewEmailLayoutResponse {
-        try await self.contract.v1.emailLayouts.preview(query, request)
+        try await self.contract.v1.emailLayouts.preview(
+            KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.EmailLayouts.Preview.RequestValues.CallAsFunction(emailLayout: emailLayout, recipient: recipient, actor: actor, data: data, tenant: tenant, workflow: workflow)
+        )
     }
 }

@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Variable: Sendable {
@@ -18,7 +17,7 @@ extension Knock.Management.Path.V1.Variable {
     public func upsert(
         type: KnockManagementContracts1.V1.Variables.Request.Upsert.TypeValue,
         description: String? = nil,
-        environmentValues: [String: String]? = nil,
+        environmentValues: [String: String?]? = nil,
         value: String? = nil
     ) async throws(Knock.Management.Failure) -> Knock.Management.Variable {
         try await self.contract.v1.variables.upsert(

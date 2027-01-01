@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct ReusableRequest: Sendable {
@@ -26,10 +25,28 @@ extension Knock.Management.Path.V1.ReusableRequest {
     }
 
     public func upsert(
-        _ query: KnockManagementContracts2.V1.ReusableRequests.Request.UpsertQuery,
-        _ request: KnockManagementContracts2.V1.ReusableRequests.Request.Upsert
+        reusableRequest: Knock.Management.ReusableRequestRequest,
+        environment: String? = nil,
+        branch: String? = nil,
+        annotate: Bool? = nil,
+        force: Bool? = nil,
+        commit: Bool? = nil,
+        commitMessage: String? = nil,
+        allowEmpty: Bool? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.ReusableRequests.Reply.Upsert {
-        try await self.contract.v1.reusableRequests.upsert(reusableRequestKey: self.reusableRequestKey, query, request)
+        try await self.contract.v1.reusableRequests.upsert(
+            reusableRequestKey: self.reusableRequestKey,
+            KnockManagementContracts2.V1.ReusableRequests.Request.UpsertQuery(
+                environment: environment,
+                branch: branch,
+                annotate: annotate,
+                force: force,
+                commit: commit,
+                commitMessage: commitMessage,
+                allowEmpty: allowEmpty
+            ),
+            KnockManagementContracts2.V1.ReusableRequests.Request.Upsert(reusableRequest: reusableRequest)
+        )
     }
 
     public func archive(environment: String? = nil) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.ReusableRequests.Reply.Archive {

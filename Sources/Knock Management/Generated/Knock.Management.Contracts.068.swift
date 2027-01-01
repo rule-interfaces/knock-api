@@ -1,5 +1,5 @@
+public import JSON
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1 {
     public struct Source: Sendable {
@@ -13,11 +13,12 @@ extension Knock.Management.Path.V1 {
 }
 
 extension Knock.Management.Path.V1.Source {
-    public func rehearse(
-        _ query: KnockManagementContracts1.V1.Sources.Request.RehearseQuery,
-        _ request: KnockManagementContracts1.V1.Sources.Request.Rehearse
-    ) async throws(Knock.Management.Failure) -> Knock.Management.SourceRehearseResponse {
-        try await self.contract.v1.sources.rehearse(key: self.key, query, request)
+    public func rehearse(payload: JSON, environment: String? = nil) async throws(Knock.Management.Failure) -> Knock.Management.SourceRehearseResponse {
+        try await self.contract.v1.sources.rehearse(
+            key: self.key,
+            KnockManagementContracts1.V1.Sources.Request.RehearseQuery(environment: environment),
+            KnockManagementContracts1.V1.Sources.Request.Rehearse(payload: payload)
+        )
     }
 
     public func get(environment: String? = nil, annotate: Bool? = nil) async throws(Knock.Management.Failure) -> Knock.Management.Source {
@@ -25,10 +26,15 @@ extension Knock.Management.Path.V1.Source {
     }
 
     public func upsert(
-        _ query: KnockManagementContracts1.V1.Sources.Request.UpsertQuery,
-        _ request: KnockManagementContracts1.V1.Sources.Request.Upsert
+        source: Knock.Management.SourceRequest,
+        environment: String? = nil,
+        annotate: Bool? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Sources.Reply.Upsert {
-        try await self.contract.v1.sources.upsert(key: self.key, query, request)
+        try await self.contract.v1.sources.upsert(
+            key: self.key,
+            KnockManagementContracts1.V1.Sources.Request.UpsertQuery(environment: environment, annotate: annotate),
+            KnockManagementContracts1.V1.Sources.Request.Upsert(source: source)
+        )
     }
 
     public func delete(environment: String? = nil) async throws(Knock.Management.Failure) {

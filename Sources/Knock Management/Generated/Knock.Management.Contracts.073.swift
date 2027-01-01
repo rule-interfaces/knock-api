@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.Partial {
     public struct Validate: Sendable {
@@ -14,9 +13,14 @@ extension Knock.Management.Path.V1.Partial {
 
 extension Knock.Management.Path.V1.Partial.Validate {
     public func callAsFunction(
-        _ query: KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunctionQuery,
-        _ request: KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunction
+        partial: Knock.Management.PartialRequest,
+        environment: String? = nil,
+        branch: String? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.Partials.Validate.Reply.CallAsFunction {
-        try await self.contract.v1.partials.validate(partialKey: self.partialKey, query, request)
+        try await self.contract.v1.partials.validate(
+            partialKey: self.partialKey,
+            KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.Partials.Validate.RequestValues.CallAsFunction(partial: partial)
+        )
     }
 }

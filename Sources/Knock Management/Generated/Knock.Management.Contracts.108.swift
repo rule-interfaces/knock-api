@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_2
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.WarehouseSync {
     public struct Validate: Sendable {
@@ -14,9 +13,13 @@ extension Knock.Management.Path.V1.WarehouseSync {
 
 extension Knock.Management.Path.V1.WarehouseSync.Validate {
     public func callAsFunction(
-        _ query: KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunctionQuery,
-        _ request: KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunction
+        warehouseSync: Knock.Management.WarehouseSyncRequest,
+        environment: String? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts2.V1.WarehouseSyncs.Validate.Reply.CallAsFunction {
-        try await self.contract.v1.warehouseSyncs.validate(warehouseSyncKey: self.warehouseSyncKey, query, request)
+        try await self.contract.v1.warehouseSyncs.validate(
+            warehouseSyncKey: self.warehouseSyncKey,
+            KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunctionQuery(environment: environment),
+            KnockManagementContracts2.V1.WarehouseSyncs.Validate.RequestValues.CallAsFunction(warehouseSync: warehouseSync)
+        )
     }
 }

@@ -1,5 +1,4 @@
 public import Knock_Management_Contracts_1
-public import Knock_Management_Types
 
 extension Knock.Management.Path.V1.EmailLayout {
     public struct Validate: Sendable {
@@ -14,9 +13,14 @@ extension Knock.Management.Path.V1.EmailLayout {
 
 extension Knock.Management.Path.V1.EmailLayout.Validate {
     public func callAsFunction(
-        _ query: KnockManagementContracts1.V1.EmailLayouts.Validate.RequestValues.CallAsFunctionQuery,
-        _ request: KnockManagementContracts1.V1.EmailLayouts.Validate.RequestValues.CallAsFunction
+        emailLayout: Knock.Management.EmailLayoutRequest,
+        environment: String? = nil,
+        branch: String? = nil
     ) async throws(Knock.Management.Failure) -> KnockManagementContracts1.V1.EmailLayouts.Validate.Reply.CallAsFunction {
-        try await self.contract.v1.emailLayouts.validate(emailLayoutKey: self.emailLayoutKey, query, request)
+        try await self.contract.v1.emailLayouts.validate(
+            emailLayoutKey: self.emailLayoutKey,
+            KnockManagementContracts1.V1.EmailLayouts.Validate.RequestValues.CallAsFunctionQuery(environment: environment, branch: branch),
+            KnockManagementContracts1.V1.EmailLayouts.Validate.RequestValues.CallAsFunction(emailLayout: emailLayout)
+        )
     }
 }
