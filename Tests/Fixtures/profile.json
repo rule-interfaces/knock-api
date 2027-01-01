@@ -1,5 +1,6 @@
 {
   "namespace": "Knock",
+  "description": "Tests/Fixtures/api.yml",
   "module": "Knock",
   "corrections": {
     "paths": {

@@ -1,5 +1,6 @@
 {
   "namespace": "Knock.Management",
+  "description": "Tests/Fixtures/mapi.yml",
   "module": "Knock Management",
   "steps": {
     "/v1/variables/{key}": "variable",
