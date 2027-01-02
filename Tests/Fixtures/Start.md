@@ -1,0 +1,3 @@
+`Knock` calls the API at `api.knock.app` and `Knock.Management` the Management API at `control.knock.app`, each also in the region `eu`. `Knock.client(at:key:user:branch:over:)` with `Knock.origin(in:)` sends an API key, with the user token and the branch where they are given. `Knock.Service.client(at:token:over:)` with `Knock.Service.origin(in:)` sends a service token.
+
+Neither description states a streamed reply. `swift run --traits Generator "Knock Generator" generate --description Tests/Fixtures/api.yml` writes the API again, and with `--description Tests/Fixtures/mapi.yml --profile Tests/Fixtures/profile-management.json --record Tests/Fixtures/record-management.json` the Management API; `coverage` in the place of `generate` lists what is missing.
