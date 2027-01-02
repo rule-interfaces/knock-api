@@ -14,11 +14,11 @@ import Testing
 
 extension `Knock.API Tests` {
     static func text(_ content: [Byte]?) -> Swift.String {
-        Swift::String(decoding: (content ?? []).map(\.bitPattern), as: UTF8.self)
+        Swift::String(decoding: content ?? [], as: UTF8.self)
     }
 
     static func json(_ text: Swift.String) throws -> JSON {
-        let bytes = text.utf8.map(Byte.init(bitPattern:))
+        let bytes = [Byte](utf8: text)
         return try JSON.coder.parse(bytes.span)
     }
 
@@ -29,7 +29,7 @@ extension `Knock.API Tests` {
     static func answering(_ status: IETF.RFC.`9110`.Status, _ body: Swift.String) -> Knock.Path {
         Knock.Path(
             Knock.API(sending: { _ in
-                HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
     }
@@ -53,7 +53,7 @@ extension `Knock.API Tests` {
             return HTTP.Router.Response(
                 status: .ok,
                 headers: [],
-                content: #"{"workflow_run_id":"05f6ed0c-0d1d-4d1f-9bd8-3c2f9f1c2d3e"}"#.utf8.map(Byte.init(bitPattern:))
+                content: [Byte](utf8: #"{"workflow_run_id":"05f6ed0c-0d1d-4d1f-9bd8-3c2f9f1c2d3e"}"#)
             )
         })
 
@@ -89,7 +89,7 @@ extension `Knock.API Tests` {
             #"{"code":"invalid_params","errors":[{"field":"workflow.name","message":"can't be blank","type":"required"},"not allowed"],"message":"One or more parameters supplied were invalid","status":422,"type":"invalid_request_error"}"#
         let knock = Knock.Management.Path(
             Knock.Management.API(sending: { _ in
-                HTTP.Router.Response(status: .unprocessableContent, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: .unprocessableContent, headers: [], content: [Byte](utf8: body))
             })
         )
         let expected = Knock.Failure.refused(

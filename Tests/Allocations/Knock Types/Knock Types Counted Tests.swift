@@ -23,7 +23,7 @@
 
         @Test
         func `A choice read from a span`() {
-            let bytes: [Byte] = #""a""#.utf8.map(Byte.init(bitPattern:))
+            let bytes: [Byte] = [Byte](utf8: #""a""#)
             let choice = Knock.Alternatives<String>(read: { _ in "a" }, write: { _ in .null })
             Self.record("Knock.Alternatives.parse(_:)", expected: 0) {
                 do throws(JSON.Error) {
